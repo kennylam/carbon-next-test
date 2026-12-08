@@ -1,0 +1,15 @@
+diff --git a/package.json b/package.json
+index d899dd2..849f340 100644
+--- a/package.json
++++ b/package.json
+@@ -7,8 +7,8 @@
+     "test": "vitest run"
+   },
+   "dependencies": {
+-    "@carbon/icons-react": "latest",
+-    "@carbon/react": "latest",
++    "@carbon/icons-react": "v12-alpha",
++    "@carbon/react": "v12-alpha",
+     "react": "latest",
+     "react-dom": "latest"
+   },

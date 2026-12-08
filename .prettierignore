@@ -14,6 +14,7 @@ carbon-release.json
 migration/examples/generated/
 migration/skills/*/data/
 **/v12.patch
+migration/examples/scenarios/**/result.json
 
 # Codemod fixtures are compared byte for byte
 **/__testfixtures__/

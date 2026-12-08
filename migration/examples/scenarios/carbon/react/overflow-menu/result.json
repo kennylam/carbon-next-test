@@ -1,0 +1,101 @@
+{
+  "scenario": "carbon/react/overflow-menu",
+  "ok": true,
+  "checks": {
+    "build": true,
+    "test": true,
+    "content": true,
+    "patchApplies": true,
+    "reproduces": true,
+    "onlyDependencyChanges": null,
+    "snapshotsUnchanged": null
+  },
+  "patch": {
+    "sha256": "ec3454ea1a76e1d474baeb4d13c98c977b16a8b530b9f19f0525bcfdcb25ae6e",
+    "files": [
+      "package.json",
+      "src/RowActions.test.tsx",
+      "src/RowActions.tsx"
+    ]
+  },
+  "versions": {
+    "@carbon/react": {
+      "tag": "v12-alpha",
+      "planned": "2.0.0-alpha.25",
+      "installed": "2.0.0-alpha.25"
+    }
+  },
+  "remedies": {
+    "src/RowActions.tsx:OverflowMenu[onOpen]": "remove",
+    "src/RowActions.tsx:OverflowMenu[menuOptionsClass]": "remove"
+  },
+  "notCovered": [],
+  "scriptedTestFixes": {
+    "classMap": [
+      {
+        "test": "marks the delete action as dangerous",
+        "ok": true,
+        "classes": [
+          "cds--overflow-menu-options__option--danger → cds--menu-item--danger"
+        ]
+      }
+    ],
+    "snapshots": []
+  },
+  "tasks": [
+    {
+      "kind": "test",
+      "title": "Test “opens the menu and runs an action”",
+      "where": "src/RowActions.test.tsx:16"
+    }
+  ],
+  "build": "pass",
+  "tests": {
+    "total": 2,
+    "failed": [
+      {
+        "file": "src/RowActions.test.tsx",
+        "test": "opens the menu and runs an action",
+        "task": "Test “opens the menu and runs an action”"
+      }
+    ]
+  },
+  "content": [
+    {
+      "kind": "mustContain",
+      "pattern": "MenuItemDivider",
+      "files": "src/RowActions.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustContain",
+      "pattern": "kind=\"danger\"",
+      "files": "src/RowActions.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustContain",
+      "pattern": "menuAlignment=\"bottom-end\"",
+      "files": "src/RowActions.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "<OverflowMenuItem\\b|import[^;]*\\bOverflowMenuItem\\b",
+      "files": "src/**/*.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "itemText=|isDelete|hasDivider|menuOptionsClass|\\sflipped",
+      "files": "src/**/*.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "ok": true
+    }
+  ]
+}

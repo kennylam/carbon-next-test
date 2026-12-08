@@ -1,0 +1,71 @@
+diff --git a/package.json b/package.json
+index a2a64f3..fb02140 100644
+--- a/package.json
++++ b/package.json
+@@ -7,7 +7,7 @@
+     "test": "vitest run"
+   },
+   "dependencies": {
+-    "@carbon/react": "latest",
++    "@carbon/react": "v12-alpha",
+     "react": "latest",
+     "react-dom": "latest"
+   },
+diff --git a/src/ProjectHeader.tsx b/src/ProjectHeader.tsx
+index 251c4c7..082878a 100644
+--- a/src/ProjectHeader.tsx
++++ b/src/ProjectHeader.tsx
+@@ -1,27 +1,30 @@
+ import {
+   Breadcrumb,
+   BreadcrumbItem,
+-  preview__PageHeader as PageHeader,
++  PageHeader,
++  PageHeaderBreadcrumbBar,
++  PageHeaderContent,
++  PageHeaderContentText,
+ } from '@carbon/react';
+ import './project-header.scss';
+ 
+ /** Uses the v11 deprecated PageHeader namespace, removed in v12. */
+ export function ProjectHeader() {
+   return (
+-    <PageHeader.Root className="project-header">
+-      <PageHeader.BreadcrumbBar>
++    <PageHeader className="project-header">
++      <PageHeaderBreadcrumbBar>
+         <Breadcrumb>
+           <BreadcrumbItem href="#">Projects</BreadcrumbItem>
+           <BreadcrumbItem href="#" isCurrentPage>
+             Project Alpha
+           </BreadcrumbItem>
+         </Breadcrumb>
+-      </PageHeader.BreadcrumbBar>
+-      <PageHeader.Content title="Project Alpha">
+-        <PageHeader.ContentText subtitle="Owned by the platform team">
++      </PageHeaderBreadcrumbBar>
++      <PageHeaderContent title="Project Alpha">
++        <PageHeaderContentText subtitle="Owned by the platform team">
+           Everything about Project Alpha in one place.
+-        </PageHeader.ContentText>
+-      </PageHeader.Content>
+-    </PageHeader.Root>
++        </PageHeaderContentText>
++      </PageHeaderContent>
++    </PageHeader>
+   );
+ }
+diff --git a/src/project-header.scss b/src/project-header.scss
+index dfd8592..0450d3a 100644
+--- a/src/project-header.scss
++++ b/src/project-header.scss
+@@ -1,8 +1,6 @@
+-@use '@carbon/react/scss/components/page-header/page-header';
++@use '@carbon/react/scss/components/page-header';
+ @use '@carbon/react/scss/spacing' as *;
+ 
+-@include page-header.page-header;
+-
+ // Override written against the deprecated PageHeader markup.
+ .project-header .cds--page-header__breadcrumb-bar {
+   padding-block: $spacing-03;

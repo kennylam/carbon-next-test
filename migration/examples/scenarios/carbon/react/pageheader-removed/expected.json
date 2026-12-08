@@ -56,5 +56,11 @@
   "verify": {
     "build": true,
     "test": true
+  },
+  "apply": {
+    "$comment": "Remedies run-scenario.mjs passes to apply.mjs (file:symbol = remedy id from plan.json blocked[]).",
+    "remedies": {
+      "src/project-header.scss:selector:.cds--page-header__breadcrumb-bar": "retarget"
+    }
   }
 }

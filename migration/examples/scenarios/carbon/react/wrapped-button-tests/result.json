@@ -1,0 +1,51 @@
+{
+  "scenario": "carbon/react/wrapped-button-tests",
+  "ok": true,
+  "checks": {
+    "build": true,
+    "test": true,
+    "content": true,
+    "patchApplies": true,
+    "reproduces": true,
+    "onlyDependencyChanges": null,
+    "snapshotsUnchanged": true
+  },
+  "patch": {
+    "sha256": "1d7fac6cb7c49346bc601833adf24e061e078191491db95122256042c1df0367",
+    "files": [
+      "package.json"
+    ]
+  },
+  "versions": {
+    "@carbon/icons-react": {
+      "tag": "v12-alpha",
+      "planned": "12.0.0-alpha.8",
+      "installed": "12.0.0-alpha.8"
+    },
+    "@carbon/react": {
+      "tag": "v12-alpha",
+      "planned": "2.0.0-alpha.25",
+      "installed": "2.0.0-alpha.25"
+    }
+  },
+  "remedies": {},
+  "notCovered": [],
+  "scriptedTestFixes": {
+    "classMap": [],
+    "snapshots": []
+  },
+  "tasks": [],
+  "build": "pass",
+  "tests": {
+    "total": 3,
+    "failed": []
+  },
+  "content": [
+    {
+      "kind": "mustNotContain",
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "ok": true
+    }
+  ]
+}

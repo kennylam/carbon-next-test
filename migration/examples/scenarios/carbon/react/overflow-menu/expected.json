@@ -76,7 +76,7 @@
   ],
   "mustNotContain": [
     {
-      "pattern": "OverflowMenuItem",
+      "pattern": "<OverflowMenuItem\\b|import[^;]*\\bOverflowMenuItem\\b",
       "files": "src/**/*.tsx",
       "reason": "replaced by MenuItem"
     },
@@ -108,5 +108,12 @@
   "verify": {
     "build": true,
     "test": "after-test-updates"
+  },
+  "apply": {
+    "$comment": "Remedies run-scenario.mjs passes to apply.mjs (file:symbol = remedy id from plan.json blocked[]).",
+    "remedies": {
+      "src/RowActions.tsx:OverflowMenu[onOpen]": "remove",
+      "src/RowActions.tsx:OverflowMenu[menuOptionsClass]": "remove"
+    }
   }
 }

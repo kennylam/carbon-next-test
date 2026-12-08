@@ -1,0 +1,77 @@
+{
+  "scenario": "carbon/react/deprecated-props",
+  "ok": true,
+  "checks": {
+    "build": true,
+    "test": true,
+    "content": true,
+    "patchApplies": true,
+    "reproduces": true,
+    "onlyDependencyChanges": null,
+    "snapshotsUnchanged": null
+  },
+  "patch": {
+    "sha256": "a07cb1d2b86c3fc3dae3804f018181d6335784e6f7adc5173fecb90cba8dce5d",
+    "files": [
+      "package.json",
+      "src/Filters.tsx"
+    ]
+  },
+  "versions": {
+    "@carbon/react": {
+      "tag": "v12-alpha",
+      "planned": "2.0.0-alpha.25",
+      "installed": "2.0.0-alpha.25"
+    }
+  },
+  "remedies": {},
+  "notCovered": [],
+  "scriptedTestFixes": {
+    "classMap": [],
+    "snapshots": []
+  },
+  "tasks": [],
+  "build": "pass",
+  "tests": {
+    "total": 2,
+    "failed": []
+  },
+  "content": [
+    {
+      "kind": "mustContain",
+      "pattern": "<Layer",
+      "files": "src/Filters.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustContain",
+      "pattern": "decorator=",
+      "files": "src/Filters.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "\\slight(\\s|/?>)",
+      "files": "src/**/*.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "\\sslug=",
+      "files": "src/**/*.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "ariaLabel=",
+      "files": "src/**/*.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "ok": true
+    }
+  ]
+}

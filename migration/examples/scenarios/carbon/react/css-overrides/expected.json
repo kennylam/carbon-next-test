@@ -86,5 +86,13 @@
   "verify": {
     "build": true,
     "test": false
+  },
+  "apply": {
+    "$comment": "Remedies run-scenario.mjs passes to apply.mjs (file:symbol = remedy id from plan.json blocked[]).",
+    "remedies": {
+      "src/overrides.scss:selector:.cds--btn[padding-inline-end]": "remove",
+      "src/overrides.scss:selector:.cds--btn__icon[position]": "remove",
+      "src/overrides.scss:selector:.cds--tag[border-radius]": "keep"
+    }
   }
 }

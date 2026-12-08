@@ -1,0 +1,102 @@
+diff --git a/package.json b/package.json
+index 4f3f179..15dd6d9 100644
+--- a/package.json
++++ b/package.json
+@@ -7,7 +7,7 @@
+     "test": "vitest run"
+   },
+   "dependencies": {
+-    "@carbon/react": "latest",
++    "@carbon/react": "v12-alpha",
+     "react": "latest",
+     "react-dom": "latest"
+   },
+diff --git a/src/Filters.tsx b/src/Filters.tsx
+index 4a1b275..8d34291 100644
+--- a/src/Filters.tsx
++++ b/src/Filters.tsx
+@@ -1,11 +1,4 @@
+-import {
+-  AILabel,
+-  AILabelContent,
+-  ComboBox,
+-  Dropdown,
+-  Search,
+-  TextInput,
+-} from '@carbon/react';
++import { AILabel, AILabelContent, ComboBox, Dropdown, Search, TextInput, Layer } from '@carbon/react';
+ 
+ const regions = ['Americas', 'Europe', 'Asia Pacific'];
+ const statuses = ['Active', 'Paused', 'Archived'];
+@@ -18,45 +11,37 @@ interface FiltersProps {
+ export function Filters({ onChange }: FiltersProps) {
+   return (
+     <form className="filters" aria-label="Filters">
+-      <ComboBox
+-        id="region"
+-        titleText="Region"
+-        items={regions}
+-        light
+-        onChange={({ selectedItem }) =>
+-          onChange('region', selectedItem ?? null)
+-        }
+-      />
+-      <Dropdown
+-        id="status"
+-        titleText="Status"
+-        label="Choose a status"
+-        items={statuses}
+-        light
+-        ariaLabel="Status filter"
+-        onChange={({ selectedItem }) =>
+-          onChange('status', selectedItem ?? null)
+-        }
+-      />
+-      <TextInput
+-        id="owner"
+-        labelText="Owner"
+-        light
+-        slug={
+-          <AILabel>
+-            <AILabelContent>Suggested by AI</AILabelContent>
+-          </AILabel>
+-        }
+-        onChange={(event) => onChange('owner', event.target.value)}
+-      />
++      <Layer><ComboBox
++          id="region"
++          titleText="Region"
++          items={regions}
++          onChange={({ selectedItem }) =>
++            onChange('region', selectedItem ?? null)
++          } /></Layer>
++      <Layer><Dropdown
++          id="status"
++          titleText="Status"
++          label="Choose a status"
++          items={statuses}
++          aria-label="Status filter"
++          onChange={({ selectedItem }) =>
++            onChange('status', selectedItem ?? null)
++          } /></Layer>
++      <Layer><TextInput
++          id="owner"
++          labelText="Owner"
++          decorator={
++            <AILabel>
++              <AILabelContent>Suggested by AI</AILabelContent>
++            </AILabel>
++          }
++          onChange={(event) => onChange('owner', event.target.value)} /></Layer>
+       <Search
+         labelText="Search"
+         placeholder="Search projects"
+-        role="searchbox"
+         onChange={(event) =>
+           onChange('query', (event.target as HTMLInputElement).value)
+-        }
+-      />
++        } />
+     </form>
+   );
+ }

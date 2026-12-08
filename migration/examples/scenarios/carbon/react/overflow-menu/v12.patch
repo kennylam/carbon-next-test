@@ -1,0 +1,63 @@
+diff --git a/package.json b/package.json
+index 58e2692..5160279 100644
+--- a/package.json
++++ b/package.json
+@@ -7,7 +7,7 @@
+     "test": "vitest run"
+   },
+   "dependencies": {
+-    "@carbon/react": "latest",
++    "@carbon/react": "v12-alpha",
+     "react": "latest",
+     "react-dom": "latest"
+   },
+diff --git a/src/RowActions.test.tsx b/src/RowActions.test.tsx
+index f9bb1de..44026a7 100644
+--- a/src/RowActions.test.tsx
++++ b/src/RowActions.test.tsx
+@@ -30,7 +30,7 @@ test('marks the delete action as dangerous', async () => {
+   );
+   // Relies on the v11 OverflowMenuItem markup.
+   const danger = document.querySelector(
+-    '.cds--overflow-menu-options__option--danger'
++    '.cds--menu-item--danger'
+   );
+   expect(danger).toHaveTextContent('Delete');
+ });
+diff --git a/src/RowActions.tsx b/src/RowActions.tsx
+index 0ddc89c..d78fae5 100644
+--- a/src/RowActions.tsx
++++ b/src/RowActions.tsx
+@@ -1,4 +1,4 @@
+-import { OverflowMenu, OverflowMenuItem } from '@carbon/react';
++import { OverflowMenu, MenuItem, MenuItemDivider } from '@carbon/react';
+ 
+ interface RowActionsProps {
+   name: string;
+@@ -15,21 +15,11 @@ export function RowActions({
+   onMenuOpen,
+ }: RowActionsProps) {
+   return (
+-    <OverflowMenu
+-      aria-label={`Actions for ${name}`}
+-      iconDescription={`Actions for ${name}`}
+-      flipped
+-      size="sm"
+-      menuOptionsClass="row-actions__menu"
+-      onOpen={onMenuOpen}>
+-      <OverflowMenuItem itemText="Edit" onClick={onEdit} />
+-      <OverflowMenuItem itemText="Duplicate" disabled />
+-      <OverflowMenuItem
+-        hasDivider
+-        isDelete
+-        itemText="Delete"
+-        onClick={onDelete}
+-      />
++    <OverflowMenu label={`Actions for ${name}`} menuAlignment="bottom-end" size="sm">
++      <MenuItem label="Edit" onClick={onEdit} />
++      <MenuItem label="Duplicate" disabled />
++      <MenuItemDivider />
++      <MenuItem kind="danger" label="Delete" onClick={onDelete} />
+     </OverflowMenu>
+   );
+ }

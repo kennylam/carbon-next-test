@@ -1,0 +1,74 @@
+{
+  "scenario": "carbon/react/pageheader-removed",
+  "ok": true,
+  "checks": {
+    "build": true,
+    "test": true,
+    "content": true,
+    "patchApplies": true,
+    "reproduces": true,
+    "onlyDependencyChanges": null,
+    "snapshotsUnchanged": null
+  },
+  "patch": {
+    "sha256": "3ac4bef3ff43ca3779632c4af9ced25092ae3470167dd48af891e436006a6a8c",
+    "files": [
+      "package.json",
+      "src/ProjectHeader.tsx",
+      "src/project-header.scss"
+    ]
+  },
+  "versions": {
+    "@carbon/react": {
+      "tag": "v12-alpha",
+      "planned": "2.0.0-alpha.25",
+      "installed": "2.0.0-alpha.25"
+    }
+  },
+  "remedies": {
+    "src/project-header.scss:selector:.cds--page-header__breadcrumb-bar": "retarget"
+  },
+  "notCovered": [],
+  "scriptedTestFixes": {
+    "classMap": [],
+    "snapshots": []
+  },
+  "tasks": [
+    {
+      "kind": "blocked",
+      "title": "selector:.cds--page-header__breadcrumb-bar: retarget",
+      "where": "src/project-header.scss:8"
+    }
+  ],
+  "build": "pass",
+  "tests": {
+    "total": 1,
+    "failed": []
+  },
+  "content": [
+    {
+      "kind": "mustContain",
+      "pattern": "PageHeaderContent",
+      "files": "src/ProjectHeader.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "preview__PageHeader|unstable__PageHeader",
+      "files": "src/**/*.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "page-header/page-header",
+      "files": "src/**/*.scss",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "ok": true
+    }
+  ]
+}

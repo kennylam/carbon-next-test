@@ -25,7 +25,7 @@ migration/
     │       └── v12.patch  result.json    # committed, written only by the migration runner
     └── scenarios/<ecosystem>/<framework>/<slug>/   # hand-authored, committed in full
         ├── scenario.json  expected.json  v11/
-        └── v12/  result.json                     # written by the migration runner
+        └── v12.patch  result.json                # committed, written only by run-scenario.mjs
 ```
 
 | Path                          | v11 source                            | `<id>`                  | Status    |
@@ -107,6 +107,7 @@ node migration/scripts/verify-examples.mjs --scenarios  # build and test every s
 node migration/scripts/new-scenario.mjs carbon/react my-slug   # scaffold a scenario
 node migration/scripts/refresh-data.mjs                 # API data for v11 latest vs v12 newest prerelease
 node migration/scripts/score-skill.mjs                  # score the skill's audit against scenario expectations
+node migration/scripts/run-scenario.mjs                 # migrate each scenario end to end; write v12.patch + result.json
 ```
 
 `generate-examples.mjs` takes `--source carbon/react`, `--only <story-id>` and
@@ -122,6 +123,15 @@ scope ones too, `--audit-only` to skip the preview). The preview applies every
 transform to a copy, and a finding a transform skipped comes back as
 `not-covered`, which fails the scenario. It writes
 `reports/migration-skill-score.json` and exits 1 on any failure.
+
+`run-scenario.mjs` then runs the migration itself on a copy of each in-scope
+scenario: apply (with the remedies in `expected.json` `apply.remedies`), one
+shared v12 install per source, the scripted test fixes, build and tests. It
+checks `verify`, `mustContain` and `mustNotContain`, that every failing test has
+a task, and that `v12.patch` reproduces the migrated tree on a clean `v11/`;
+then writes `v12.patch` and `result.json` beside `v11/`. `--check` compares with
+the committed files instead (exact versions excluded), `--only`, `--fresh` and
+`--keep` (keep the work copies) as above.
 
 ## The skill
 

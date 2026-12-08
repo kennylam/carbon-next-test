@@ -1,0 +1,35 @@
+diff --git a/package.json b/package.json
+index 67d3d05..103c642 100644
+--- a/package.json
++++ b/package.json
+@@ -6,8 +6,8 @@
+     "build": "tsc --noEmit && vite build"
+   },
+   "dependencies": {
+-    "@carbon/icons-react": "latest",
+-    "@carbon/react": "latest",
++    "@carbon/icons-react": "v12-alpha",
++    "@carbon/react": "v12-alpha",
+     "react": "latest",
+     "react-dom": "latest"
+   },
+diff --git a/src/overrides.scss b/src/overrides.scss
+index e72607b..26a6a09 100644
+--- a/src/overrides.scss
++++ b/src/overrides.scss
+@@ -1,15 +1,5 @@
+ @use '@carbon/react/scss/spacing' as *;
+ 
+-// Reserve room for an absolutely positioned icon (v11 Button structure).
+-.app-toolbar .cds--btn {
+-  padding-inline-end: $spacing-10;
+-}
+-
+-.app-toolbar .cds--btn__icon {
+-  position: absolute;
+-  inset-inline-end: $spacing-05;
+-}
+-
+ // Force the v11 pill shape on every tag.
+ .cds--tag {
+   border-radius: 1rem;

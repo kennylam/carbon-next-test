@@ -1,0 +1,46 @@
+{
+  "scenario": "carbon/react/clean-control",
+  "ok": true,
+  "checks": {
+    "build": true,
+    "test": true,
+    "content": true,
+    "patchApplies": true,
+    "reproduces": true,
+    "onlyDependencyChanges": true,
+    "snapshotsUnchanged": null
+  },
+  "patch": {
+    "sha256": "fb258333559d6e63fe444d6e24d937725fd5c04e71ccc5e5e2d012e2528bd4a0",
+    "files": [
+      "package.json"
+    ]
+  },
+  "versions": {
+    "@carbon/react": {
+      "tag": "v12-alpha",
+      "planned": "2.0.0-alpha.25",
+      "installed": "2.0.0-alpha.25"
+    }
+  },
+  "remedies": {},
+  "notCovered": [],
+  "scriptedTestFixes": {
+    "classMap": [],
+    "snapshots": []
+  },
+  "tasks": [],
+  "build": "pass",
+  "tests": {
+    "total": 1,
+    "failed": []
+  },
+  "content": [
+    {
+      "kind": "mustNotContain",
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "ok": true
+    }
+  ]
+}

@@ -30,9 +30,21 @@ committed in full.
 ├── scenario.json   # title, description, what it exercises
 ├── expected.json   # what the skill must report and produce
 ├── v11/            # the app: Vite + strict TypeScript (+ Vitest/RTL where it has tests)
-├── v12/            # written by the migration runner
-└── result.json     # written by the migration runner
+├── v12.patch       # written by run-scenario.mjs: what the migration changed in v11/
+└── result.json     # written by run-scenario.mjs: versions, checks, failing tests, tasks
 ```
+
+`node migration/scripts/run-scenario.mjs` migrates a copy of each `v11/` end to
+end (dry run; apply with `expected.json`'s `apply.remedies`; install v12;
+`update-tests.mjs --class-map --snapshots`; build; test) and writes `v12.patch`
+and `result.json`. There is no committed `v12/` tree: the patch is the migrated
+app, and `git apply v12.patch` in a copy of `v11/` reproduces it (each run
+checks this). `@carbon/*` versions in the patch are the dist-tag (`v12-alpha`,
+`v12-beta`); `result.json` keeps the exact planned and installed versions.
+Commit both files: a diff in `v12.patch` is a change in what the migration
+produces, either from the skill or from upstream (a re-recorded `.snap` shows
+new v12 markup). `--check` writes nothing and fails on a difference other than
+versions.
 
 `v11/` must build and pass its own tests on v11 `latest`:
 `node migration/scripts/verify-examples.mjs --scenarios`. Snapshot files are
@@ -76,8 +88,9 @@ New scenarios start from
   "mustNotContain": [{ "pattern": "regex", "files": "glob", "reason": "…" }],
   "mustContain": [{ "pattern": "regex", "files": "glob" }],
   "dependencies": { "keep": ["@carbon/ibm-products"], "note": "…" },
+  "apply": { "remedies": { "src/a.tsx:OverflowMenu[onOpen]": "remove" } }, // run-scenario.mjs's --remedy choices
   "verify": {
-    "build": true, // v12/ must build (tsc + vite)
+    "build": true, // the migrated app must build (tsc + vite)
     "test": true, // true | false | "after-test-updates"
     "snapshotsUnchanged": true, // optional
     "onlyDependencyChanges": true, // optional: the diff touches package.json only
@@ -118,9 +131,9 @@ file without tests, `file` is the source file. A missing expected entry fails
 the scenario. An extra one is a warning, except in `clean-control`, where any
 finding fails. When an extra finding is a real v12 change, add it here rather
 than tuning the skill to drop it. `mustNotContain`, `mustContain` and `verify`
-are checked against `v12/`. `test: "after-test-updates"` means the existing
-tests are expected to break and the run passes once the tests are updated as the
-`testGaps` entries describe.
+are checked against the migrated app by `run-scenario.mjs`.
+`test: "after-test-updates"` means the existing tests are expected to break and
+the run passes once the tests are updated as the `testGaps` entries describe.
 
 Expectations about codemod behaviour were written from the transform sources on
 carbon `next` and confirmed by running the transforms (`@carbon/upgrade`
