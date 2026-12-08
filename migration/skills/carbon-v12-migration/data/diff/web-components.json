@@ -1,0 +1,709 @@
+{
+  "package": "@carbon/web-components",
+  "from": "2.69.0",
+  "to": "3.0.0-alpha.26",
+  "elements": {
+    "removed": [
+      "cds-preview-checkbox",
+      "cds-preview-combo-box",
+      "cds-preview-dropdown",
+      "cds-preview-fluid-combo-box",
+      "cds-preview-fluid-dropdown",
+      "cds-preview-fluid-multi-select",
+      "cds-preview-fluid-search",
+      "cds-preview-fluid-select",
+      "cds-preview-fluid-text-input",
+      "cds-preview-fluid-time-picker",
+      "cds-preview-multi-select",
+      "cds-preview-number-input",
+      "cds-preview-password-input",
+      "cds-preview-radio-button-group",
+      "cds-preview-search",
+      "cds-preview-select",
+      "cds-preview-slider",
+      "cds-preview-text-input",
+      "cds-preview-textarea",
+      "cds-preview-time-picker",
+      "cds-preview-time-picker-select"
+    ],
+    "added": [
+      "cds-accordion-item-skeleton",
+      "cds-accordion-skeleton",
+      "cds-breadcrumb-skeleton",
+      "cds-button-skeleton",
+      "cds-checkbox-skeleton",
+      "cds-code-snippet-skeleton",
+      "cds-date-picker-input-skeleton",
+      "cds-dropdown-skeleton",
+      "cds-menu",
+      "cds-number-input-skeleton",
+      "cds-preview-date-picker-input-skeleton",
+      "cds-progress-indicator-skeleton",
+      "cds-progress-step-skeleton",
+      "cds-radio-button-skeleton",
+      "cds-search-skeleton",
+      "cds-section",
+      "cds-select-skeleton",
+      "cds-slider-skeleton",
+      "cds-structured-list-header-cell-skeleton"
+    ]
+  },
+  "elementChanges": {
+    "cds-actionable-notification-button": {
+      "addedAttributes": [
+        "autoalign"
+      ],
+      "addedProperties": [
+        "autoalign"
+      ]
+    },
+    "cds-ai-label": {
+      "deprecatedAttributesInV12": [
+        "slot"
+      ]
+    },
+    "cds-ai-label-action-button": {
+      "addedAttributes": [
+        "autoalign"
+      ],
+      "addedProperties": [
+        "autoalign"
+      ]
+    },
+    "cds-breadcrumb-overflow-menu": {
+      "deprecatedInV11": true,
+      "deprecatedInV12": true
+    },
+    "cds-button": {
+      "addedAttributes": [
+        "autoalign"
+      ],
+      "addedProperties": [
+        "autoalign"
+      ]
+    },
+    "cds-checkbox": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-clickable-tile": {
+      "deprecatedAttributesInV11": [
+        "slug"
+      ],
+      "deprecatedAttributesInV12": [
+        "slug"
+      ]
+    },
+    "cds-coachmark-header": {
+      "addedEvents": [
+        "cds-coachmark-request-close"
+      ]
+    },
+    "cds-combo-box": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-combo-box-item": {
+      "removedProperties": [
+        "id"
+      ]
+    },
+    "cds-date-picker": {
+      "removedProperties": [
+        "classNoBorder",
+        "defaultAriaDateFormat",
+        "defaultDateFormat",
+        "defaultLocale"
+      ]
+    },
+    "cds-date-picker-input": {
+      "removedProperties": [
+        "defaultPattern",
+        "defaultType"
+      ]
+    },
+    "cds-dialog": {
+      "addedEvents": [
+        "cds-dialog-on-loadingsuccess"
+      ]
+    },
+    "cds-dialog-footer-button": {
+      "addedAttributes": [
+        "autoalign"
+      ],
+      "addedProperties": [
+        "autoalign"
+      ]
+    },
+    "cds-dismissible-tag": {
+      "deprecatedAttributesInV12": [
+        "filter",
+        "title"
+      ]
+    },
+    "cds-dropdown": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-dropdown-item": {
+      "removedProperties": [
+        "id"
+      ]
+    },
+    "cds-file-uploader-item": {
+      "removedSlots": [
+        "validity"
+      ],
+      "addedSlots": [
+        "validity-message-supplement"
+      ],
+      "deprecatedAttributesInV12": [
+        "error-body"
+      ]
+    },
+    "cds-fluid-combo-box": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-fluid-date-picker": {
+      "removedProperties": [
+        "classNoBorder",
+        "defaultAriaDateFormat",
+        "defaultDateFormat",
+        "defaultLocale"
+      ]
+    },
+    "cds-fluid-date-picker-input": {
+      "removedProperties": [
+        "defaultPattern",
+        "defaultType"
+      ]
+    },
+    "cds-fluid-dropdown": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-fluid-multi-select": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-fluid-number-input": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ],
+      "deprecatedAttributesInV12": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ]
+    },
+    "cds-fluid-password-input": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ],
+      "deprecatedAttributesInV12": [
+        "show-password-visibility-toggle"
+      ]
+    },
+    "cds-fluid-search": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-fluid-select": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-fluid-text-input": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ],
+      "deprecatedAttributesInV12": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ]
+    },
+    "cds-fluid-textarea": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ],
+      "deprecatedAttributesInV12": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ]
+    },
+    "cds-fluid-time-picker": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-fluid-time-picker-select": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-guide-banner": {
+      "addedEvents": [
+        "cds-guidebanner-close",
+        "cds-guidebanner-toggle"
+      ]
+    },
+    "cds-header-global-action": {
+      "addedAttributes": [
+        "autoalign"
+      ],
+      "addedProperties": [
+        "autoalign"
+      ]
+    },
+    "cds-inline-loading": {
+      "deprecatedAttributesInV12": [
+        "assistive-text"
+      ]
+    },
+    "cds-interstitial-screen-footer": {
+      "addedEvents": [
+        "cds-request-close"
+      ]
+    },
+    "cds-interstitial-screen-header": {
+      "addedEvents": [
+        "cds-request-close"
+      ]
+    },
+    "cds-loading": {
+      "deprecatedAttributesInV12": [
+        "assistive-text",
+        "inactive",
+        "type"
+      ]
+    },
+    "cds-menu-item": {
+      "addedEvents": [
+        "cds-menu-close-root-request"
+      ]
+    },
+    "cds-menu-item-radio-group": {
+      "addedEvents": [
+        "cds-item-changed"
+      ]
+    },
+    "cds-menu-item-selectable": {
+      "addedEvents": [
+        "cds-item-changed"
+      ]
+    },
+    "cds-modal": {
+      "addedEvents": [
+        "cds-modal-on-loadingsuccess"
+      ]
+    },
+    "cds-modal-footer-button": {
+      "addedAttributes": [
+        "autoalign"
+      ],
+      "addedProperties": [
+        "autoalign"
+      ]
+    },
+    "cds-multi-select": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-multi-select-item": {
+      "removedProperties": [
+        "id"
+      ]
+    },
+    "cds-number-input": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ],
+      "deprecatedAttributesInV12": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ]
+    },
+    "cds-operational-tag": {
+      "addedEvents": [
+        "cds-operational-tag-beingselected"
+      ]
+    },
+    "cds-page-header": {
+      "addedEvents": [
+        "cds-page-header-content-actions-clipped",
+        "cds-page-header-fully-collapsed",
+        "cds-page-header-title-clipped"
+      ]
+    },
+    "cds-page-header-content": {
+      "addedEvents": [
+        "cds-page-header-content-actions-registered"
+      ]
+    },
+    "cds-password-input": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ],
+      "deprecatedAttributesInV12": [
+        "show-password-visibility-toggle"
+      ]
+    },
+    "cds-popover": {
+      "deprecatedAttributesInV12": [
+        "caret"
+      ]
+    },
+    "cds-preview-date-picker": {
+      "removedProperties": [
+        "classNoBorder",
+        "defaultDateFormat",
+        "formAssociated",
+        "formValueProperties"
+      ]
+    },
+    "cds-preview-date-picker-input": {
+      "removedProperties": [
+        "defaultPattern",
+        "defaultType"
+      ],
+      "addedEvents": [
+        "cds-preview-date-picker-icon-click",
+        "cds-preview-date-picker-input-blur",
+        "cds-preview-date-picker-input-click",
+        "cds-preview-date-picker-input-focus"
+      ]
+    },
+    "cds-preview-fluid-date-picker": {
+      "removedProperties": [
+        "classNoBorder",
+        "defaultAriaDateFormat",
+        "defaultDateFormat",
+        "defaultLocale",
+        "formAssociated",
+        "formValueProperties"
+      ],
+      "deprecatedInV11": true,
+      "deprecatedInV12": true
+    },
+    "cds-progress-indicator": {
+      "removedEvents": [
+        "change"
+      ]
+    },
+    "cds-progress-step": {
+      "addedEvents": [
+        "cds-progress-step-click"
+      ],
+      "deprecatedAttributesInV12": [
+        "secondary-label-text",
+        "state"
+      ]
+    },
+    "cds-radio-button-group": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-radio-tile": {
+      "deprecatedAttributesInV12": [
+        "name",
+        "value"
+      ]
+    },
+    "cds-search": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-select": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-selectable-tag": {
+      "addedEvents": [
+        "cds-selectable-tag-beingselected"
+      ]
+    },
+    "cds-selectable-tile": {
+      "deprecatedAttributesInV12": [
+        "name",
+        "value"
+      ]
+    },
+    "cds-side-nav-menu": {
+      "removedProperties": [
+        "attribItemHasIcon"
+      ]
+    },
+    "cds-skeleton-text": {
+      "deprecatedAttributesInV12": [
+        "type"
+      ]
+    },
+    "cds-slider": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-slug": {
+      "deprecatedInV11": true,
+      "deprecatedInV12": true
+    },
+    "cds-slug-action-button": {
+      "addedAttributes": [
+        "autoalign"
+      ],
+      "addedProperties": [
+        "autoalign"
+      ],
+      "deprecatedInV11": true,
+      "deprecatedInV12": true
+    },
+    "cds-structured-list": {
+      "removedProperties": [
+        "selectorRowsWithHeader"
+      ]
+    },
+    "cds-table": {
+      "deprecatedAttributesInV12": [
+        "with-row-slugs"
+      ]
+    },
+    "cds-table-body": {
+      "addedEvents": [
+        "cds-table-body-content-change"
+      ]
+    },
+    "cds-table-toolbar-search": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-tag": {
+      "deprecatedAttributesInV12": [
+        "filter",
+        "title"
+      ]
+    },
+    "cds-tearsheet": {
+      "addedEvents": [
+        "cds-tearsheet-opened"
+      ]
+    },
+    "cds-tearsheet-header-content": {
+      "addedEvents": [
+        "cds-tearsheet-header-close-button-clicked"
+      ]
+    },
+    "cds-tearsheet-scroller": {
+      "addedAttributes": [
+        "autoalign"
+      ],
+      "addedProperties": [
+        "autoalign"
+      ]
+    },
+    "cds-tearsheet-stack": {
+      "addedEvents": [
+        "cds-tearsheet-stack-connected",
+        "cds-tearsheet-stack-step-size-changed"
+      ]
+    },
+    "cds-text-input": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ],
+      "deprecatedAttributesInV12": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ]
+    },
+    "cds-textarea": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ],
+      "deprecatedAttributesInV12": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ]
+    },
+    "cds-tile": {
+      "deprecatedAttributesInV11": [
+        "color-scheme"
+      ],
+      "deprecatedAttributesInV12": [
+        "color-scheme"
+      ]
+    },
+    "cds-time-picker": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ]
+    },
+    "cds-time-picker-select": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ],
+      "addedEvents": [
+        "cds-select-selected"
+      ]
+    },
+    "cds-toggle": {
+      "addedProperties": [
+        "form",
+        "labels",
+        "validationMessage",
+        "validity",
+        "willValidate"
+      ],
+      "deprecatedAttributesInV11": [
+        "checked"
+      ],
+      "deprecatedAttributesInV12": [
+        "checked"
+      ]
+    },
+    "cds-tooltip": {
+      "deprecatedAttributesInV12": [
+        "caret"
+      ]
+    },
+    "cds-tree-node": {
+      "removedEvents": [
+        "eventSelected",
+        "eventToggled"
+      ],
+      "addedEvents": [
+        "cds-tree-node-selected",
+        "cds-tree-node-toggled"
+      ]
+    },
+    "feature-flags": {
+      "deprecatedAttributesInV11": [
+        "enable-experimental-focus-wrap-without-sentinels"
+      ],
+      "deprecatedAttributesInV12": [
+        "enable-experimental-focus-wrap-without-sentinels"
+      ]
+    }
+  }
+}

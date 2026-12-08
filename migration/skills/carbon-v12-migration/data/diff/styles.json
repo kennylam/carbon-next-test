@@ -1,0 +1,14 @@
+{
+  "package": "@carbon/styles",
+  "from": "1.121.0",
+  "to": "2.0.0-alpha.21",
+  "scssModules": {
+    "removed": [
+      "scss/components/page-header/page-header",
+      "scss/components/pagination/unstable_pagination"
+    ],
+    "added": [
+      "scss/components/side-panel/side-panel-next"
+    ]
+  }
+}

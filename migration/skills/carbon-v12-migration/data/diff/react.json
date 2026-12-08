@@ -1,0 +1,757 @@
+{
+  "package": "@carbon/react",
+  "from": "1.122.1",
+  "to": "2.0.0-alpha.25",
+  "exports": {
+    "removed": [
+      "preview_PageSelector",
+      "preview_Pagination",
+      "preview__PageHeader",
+      "unstable_PageSelector",
+      "unstable_Pagination",
+      "unstable__PageHeader"
+    ],
+    "added": [
+      "AddSelect",
+      "AddSelectData",
+      "ConditionBuilder",
+      "ConditionBuilderContext",
+      "EditInPlace",
+      "FullPageError",
+      "InterstitialScreen",
+      "InterstitialScreenView",
+      "NotificationsPanel",
+      "OptionsTile",
+      "ScrollGradient",
+      "SidePanel",
+      "TruncatedText",
+      "UserAvatar",
+      "getEmptyState",
+      "preview__BigNumber",
+      "preview__BigNumberSkeleton",
+      "preview__Guidebanner",
+      "preview__GuidebannerElement",
+      "preview__GuidebannerElementButton",
+      "preview__GuidebannerElementLink"
+    ]
+  },
+  "scssModules": {
+    "removed": [
+      "scss/components/page-header/page-header",
+      "scss/components/pagination/unstable_pagination"
+    ],
+    "added": []
+  },
+  "components": {
+    "AILabel": {
+      "deprecatedInV11": [
+        "aiTextLabel",
+        "align",
+        "caret",
+        "slugLabel"
+      ],
+      "deprecatedInV12": [
+        "aiTextLabel",
+        "align",
+        "caret",
+        "slugLabel"
+      ]
+    },
+    "AccordionItem": {
+      "deprecatedInV11": [
+        "renderExpando"
+      ],
+      "deprecatedInV12": [
+        "renderExpando"
+      ]
+    },
+    "ActionableNotification": {
+      "deprecatedInV11": [
+        "ariaLabel",
+        "hasFocus"
+      ],
+      "deprecatedInV12": [
+        "ariaLabel",
+        "hasFocus"
+      ]
+    },
+    "Callout": {
+      "deprecatedInV11": [
+        "kind"
+      ],
+      "deprecatedInV12": [
+        "kind"
+      ]
+    },
+    "Checkbox": {
+      "deprecatedInV11": [
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "slug"
+      ]
+    },
+    "CheckboxGroup": {
+      "deprecatedInV11": [
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "slug"
+      ]
+    },
+    "ClickableTile": {
+      "deprecatedInV11": [
+        "light"
+      ],
+      "deprecatedInV12": [
+        "light"
+      ]
+    },
+    "CodeSnippet": {
+      "deprecatedInV11": [
+        "align",
+        "ariaLabel",
+        "light"
+      ],
+      "deprecatedInV12": [
+        "align",
+        "ariaLabel",
+        "light"
+      ]
+    },
+    "ComboBox": {
+      "deprecatedInV11": [
+        "ariaLabel",
+        "light",
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "ariaLabel",
+        "light",
+        "slug"
+      ]
+    },
+    "ComboButton": {
+      "deprecatedInV11": [
+        "tooltipAlignment"
+      ],
+      "deprecatedInV12": [
+        "tooltipAlignment"
+      ]
+    },
+    "ComposedModal": {
+      "deprecatedInV11": [
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "slug"
+      ]
+    },
+    "ContentSwitcher": {
+      "deprecatedInV11": [
+        "light"
+      ],
+      "deprecatedInV12": [
+        "light"
+      ]
+    },
+    "ControlledPasswordInput": {
+      "deprecatedInV11": [
+        "light"
+      ],
+      "deprecatedInV12": [
+        "light"
+      ]
+    },
+    "Copy": {
+      "deprecatedInV11": [
+        "align"
+      ],
+      "deprecatedInV12": [
+        "align"
+      ]
+    },
+    "CopyButton": {
+      "deprecatedInV11": [
+        "align"
+      ],
+      "deprecatedInV12": [
+        "align"
+      ]
+    },
+    "DataTable": {
+      "deprecatedInV11": [
+        "render"
+      ],
+      "deprecatedInV12": [
+        "render"
+      ]
+    },
+    "DatePicker": {
+      "deprecatedInV11": [
+        "appendTo",
+        "disable",
+        "enable",
+        "inline",
+        "light",
+        "parseDate"
+      ],
+      "deprecatedInV12": [
+        "appendTo",
+        "disable",
+        "enable",
+        "inline",
+        "light",
+        "parseDate"
+      ]
+    },
+    "DatePickerInput": {
+      "deprecatedInV11": [
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "slug"
+      ]
+    },
+    "DefinitionTooltip": {
+      "deprecatedInV11": [
+        "tooltipText"
+      ],
+      "deprecatedInV12": [
+        "tooltipText"
+      ]
+    },
+    "DismissibleTag": {
+      "deprecatedInV11": [
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "slug"
+      ]
+    },
+    "Dropdown": {
+      "deprecatedInV11": [
+        "ariaLabel",
+        "light",
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "ariaLabel",
+        "light",
+        "slug"
+      ]
+    },
+    "ExpandableSearch": {
+      "deprecatedInV11": [
+        "light",
+        "role"
+      ],
+      "deprecatedInV12": [
+        "light",
+        "role"
+      ]
+    },
+    "ExpandableTile": {
+      "deprecatedInV11": [
+        "light",
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "light",
+        "slug"
+      ]
+    },
+    "FeatureFlags": {
+      "deprecatedInV11": [
+        "flags"
+      ],
+      "deprecatedInV12": [
+        "flags"
+      ]
+    },
+    "FileUploaderButton": {
+      "deprecatedInV11": [
+        "tabIndex"
+      ],
+      "deprecatedInV12": [
+        "tabIndex"
+      ]
+    },
+    "FileUploaderDropContainer": {
+      "deprecatedInV11": [
+        "role",
+        "tabIndex"
+      ],
+      "deprecatedInV12": [
+        "role",
+        "tabIndex"
+      ]
+    },
+    "FilterableMultiSelect": {
+      "deprecatedInV11": [
+        "aria-label",
+        "ariaLabel",
+        "light",
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "aria-label",
+        "ariaLabel",
+        "light",
+        "slug"
+      ]
+    },
+    "FluidDatePickerInput": {
+      "deprecatedInV11": [
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "slug"
+      ]
+    },
+    "FluidTextArea": {
+      "deprecatedInV11": [
+        "light"
+      ],
+      "deprecatedInV12": [
+        "light"
+      ]
+    },
+    "HeaderMenu": {
+      "deprecatedInV11": [
+        "isCurrentPage"
+      ],
+      "deprecatedInV12": [
+        "isCurrentPage"
+      ]
+    },
+    "HeaderMenuItem": {
+      "deprecatedInV11": [
+        "element",
+        "isCurrentPage"
+      ],
+      "deprecatedInV12": [
+        "element",
+        "isCurrentPage"
+      ]
+    },
+    "HeaderName": {
+      "deprecatedInV11": [
+        "element"
+      ],
+      "deprecatedInV12": [
+        "element"
+      ]
+    },
+    "IconButton": {
+      "deprecatedInV11": [
+        "align"
+      ],
+      "deprecatedInV12": [
+        "align"
+      ]
+    },
+    "InlineCheckbox": {
+      "deprecatedInV11": [
+        "ariaLabel"
+      ],
+      "deprecatedInV12": [
+        "ariaLabel"
+      ]
+    },
+    "Loading": {
+      "deprecatedInV11": [
+        "id"
+      ],
+      "deprecatedInV12": [
+        "id"
+      ]
+    },
+    "Menu": {
+      "deprecatedInV11": [
+        "mode"
+      ],
+      "deprecatedInV12": [
+        "mode"
+      ]
+    },
+    "Modal": {
+      "deprecatedInV11": [
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "slug"
+      ]
+    },
+    "MultiSelect": {
+      "deprecatedInV11": [
+        "light",
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "light",
+        "slug"
+      ]
+    },
+    "NotificationButton": {
+      "deprecatedInV11": [
+        "ariaLabel"
+      ],
+      "deprecatedInV12": [
+        "ariaLabel"
+      ]
+    },
+    "NumberInput": {
+      "deprecatedInV11": [
+        "light",
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "light",
+        "slug"
+      ]
+    },
+    "OverflowMenu": {
+      "deprecatedInV11": [
+        "align",
+        "ariaLabel",
+        "light"
+      ],
+      "deprecatedInV12": [
+        "align",
+        "ariaLabel",
+        "light"
+      ]
+    },
+    "PasswordInput": {
+      "deprecatedInV11": [
+        "light"
+      ],
+      "deprecatedInV12": [
+        "light"
+      ]
+    },
+    "Popover": {
+      "deprecatedInV11": [
+        "align",
+        "caret"
+      ],
+      "deprecatedInV12": [
+        "align",
+        "caret"
+      ]
+    },
+    "RadioButton": {
+      "deprecatedInV11": [
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "slug"
+      ]
+    },
+    "RadioButtonGroup": {
+      "deprecatedInV11": [
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "slug"
+      ]
+    },
+    "RadioTile": {
+      "deprecatedInV11": [
+        "light",
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "light",
+        "slug"
+      ]
+    },
+    "Search": {
+      "deprecatedInV11": [
+        "light",
+        "role"
+      ],
+      "deprecatedInV12": [
+        "light",
+        "role"
+      ]
+    },
+    "SearchSkeleton": {
+      "deprecatedInV11": [
+        "small"
+      ],
+      "deprecatedInV12": [
+        "small"
+      ]
+    },
+    "Select": {
+      "deprecatedInV11": [
+        "light",
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "light",
+        "slug"
+      ]
+    },
+    "SelectableTile": {
+      "deprecatedInV11": [
+        "light",
+        "name",
+        "slug",
+        "value"
+      ],
+      "deprecatedInV12": [
+        "light",
+        "name",
+        "slug",
+        "value"
+      ]
+    },
+    "SideNavLink": {
+      "deprecatedInV11": [
+        "element"
+      ],
+      "deprecatedInV12": [
+        "element"
+      ]
+    },
+    "Slider": {
+      "deprecatedInV11": [
+        "light"
+      ],
+      "deprecatedInV12": [
+        "light"
+      ]
+    },
+    "StructuredListInput": {
+      "deprecatedInV11": [
+        "defaultChecked",
+        "value"
+      ],
+      "deprecatedInV12": [
+        "defaultChecked",
+        "value"
+      ]
+    },
+    "StructuredListRow": {
+      "deprecatedInV11": [
+        "label"
+      ],
+      "deprecatedInV12": [
+        "label"
+      ]
+    },
+    "StructuredListWrapper": {
+      "deprecatedInV11": [
+        "ariaLabel"
+      ],
+      "deprecatedInV12": [
+        "ariaLabel"
+      ]
+    },
+    "TabList": {
+      "deprecatedInV11": [
+        "light"
+      ],
+      "deprecatedInV12": [
+        "light"
+      ]
+    },
+    "TableExpandHeader": {
+      "deprecatedInV11": [
+        "enableExpando"
+      ],
+      "deprecatedInV12": [
+        "enableExpando"
+      ]
+    },
+    "TableSelectAll": {
+      "deprecatedInV11": [
+        "ariaLabel"
+      ],
+      "deprecatedInV12": [
+        "ariaLabel"
+      ]
+    },
+    "TableSelectRow": {
+      "deprecatedInV11": [
+        "ariaLabel"
+      ],
+      "deprecatedInV12": [
+        "ariaLabel"
+      ]
+    },
+    "TableToolbar": {
+      "deprecatedInV11": [
+        "ariaLabel"
+      ],
+      "deprecatedInV12": [
+        "ariaLabel"
+      ]
+    },
+    "Tag": {
+      "deprecatedInV11": [
+        "filter",
+        "onClose",
+        "slug",
+        "title"
+      ],
+      "deprecatedInV12": [
+        "filter",
+        "onClose",
+        "slug",
+        "title"
+      ]
+    },
+    "TextArea": {
+      "deprecatedInV11": [
+        "light",
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "light",
+        "slug"
+      ]
+    },
+    "TextInput": {
+      "deprecatedInV11": [
+        "light",
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "light",
+        "slug"
+      ]
+    },
+    "Tile": {
+      "deprecatedInV11": [
+        "light",
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "light",
+        "slug"
+      ]
+    },
+    "TimePicker": {
+      "deprecatedInV11": [
+        "light"
+      ],
+      "deprecatedInV12": [
+        "light"
+      ]
+    },
+    "ToastNotification": {
+      "deprecatedInV11": [
+        "ariaLabel"
+      ],
+      "deprecatedInV12": [
+        "ariaLabel"
+      ]
+    },
+    "Toggletip": {
+      "deprecatedInV11": [
+        "align",
+        "caret"
+      ],
+      "deprecatedInV12": [
+        "align",
+        "caret"
+      ]
+    },
+    "TreeNode": {
+      "deprecatedInV11": [
+        "active",
+        "depth",
+        "onNodeFocusEvent",
+        "onTreeSelect",
+        "selected"
+      ],
+      "deprecatedInV12": [
+        "active",
+        "depth",
+        "onNodeFocusEvent",
+        "onTreeSelect",
+        "selected"
+      ]
+    },
+    "preview_FeatureFlags": {
+      "deprecatedInV11": [
+        "flags"
+      ],
+      "deprecatedInV12": [
+        "flags"
+      ]
+    },
+    "preview__FluidDatePickerInput": {
+      "deprecatedInV11": [
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "slug"
+      ]
+    },
+    "preview__FluidTextArea": {
+      "deprecatedInV11": [
+        "light"
+      ],
+      "deprecatedInV12": [
+        "light"
+      ]
+    },
+    "preview__Slug": {
+      "deprecatedInV11": [
+        "aiTextLabel",
+        "align",
+        "caret",
+        "slugLabel"
+      ],
+      "deprecatedInV12": [
+        "aiTextLabel",
+        "align",
+        "caret",
+        "slugLabel"
+      ]
+    },
+    "unstable_FeatureFlags": {
+      "deprecatedInV11": [
+        "flags"
+      ],
+      "deprecatedInV12": [
+        "flags"
+      ]
+    },
+    "unstable__FluidDatePickerInput": {
+      "deprecatedInV11": [
+        "slug"
+      ],
+      "deprecatedInV12": [
+        "slug"
+      ]
+    },
+    "unstable__FluidTextArea": {
+      "deprecatedInV11": [
+        "light"
+      ],
+      "deprecatedInV12": [
+        "light"
+      ]
+    },
+    "unstable__Slug": {
+      "deprecatedInV11": [
+        "aiTextLabel",
+        "align",
+        "caret",
+        "slugLabel"
+      ],
+      "deprecatedInV12": [
+        "aiTextLabel",
+        "align",
+        "caret",
+        "slugLabel"
+      ]
+    }
+  }
+}

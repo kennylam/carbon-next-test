@@ -1,0 +1,2121 @@
+{
+  "type": "stackblitz",
+  "package": {
+    "name": "@carbon/react",
+    "version": "1.122.1"
+  },
+  "gitTag": "v11.122.1",
+  "index": "https://react.carbondesignsystem.com/stackblitz/index.json",
+  "examples": {
+    "components-accordion--controlled": {
+      "hash": "372a0874208b0870"
+    },
+    "components-accordion--default": {
+      "hash": "01c1d03f710c28e0"
+    },
+    "components-accordion--skeleton": {
+      "hash": "2abaaf5745551285"
+    },
+    "components-accordion--with-layer": {
+      "hash": "8a37f833ee589b5d",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-ailabel--default": {
+      "hash": "113d678fecde2f42",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-ailabel--inline": {
+      "hash": "461d3fb3a36622be",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-ailabel--inline-with-content": {
+      "hash": "f55934a787688a0d",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-aspectratio--default": {
+      "hash": "5820f0a0ffe7fa01"
+    },
+    "components-breadcrumb--breadcrumb-with-overflow-menu": {
+      "hash": "8d493f2b6880c346"
+    },
+    "components-breadcrumb--breadcrumb-with-overflow-menu-size-small": {
+      "hash": "278f6838d23f6162"
+    },
+    "components-breadcrumb--breadcrumb-with-overflow-visual-snapshots": {
+      "hash": "d154404de13b0361"
+    },
+    "components-breadcrumb--default": {
+      "hash": "fc5b27fe7dd3ce1f"
+    },
+    "components-breadcrumb--skeleton": {
+      "hash": "1d942686d64ce4be"
+    },
+    "components-button--danger": {
+      "hash": "a08f4d894236cb2a"
+    },
+    "components-button--danger-ghost": {
+      "hash": "7b896c457ecc6aee"
+    },
+    "components-button--danger-tertiary": {
+      "hash": "cc3c1adf268a8de8"
+    },
+    "components-button--default": {
+      "hash": "9297d4bac9fe4871"
+    },
+    "components-button--ghost": {
+      "hash": "657728d5bfc93e5d"
+    },
+    "components-button--icon-button": {
+      "hash": "062d17276ee7c588"
+    },
+    "components-button--icon-button-with-badge": {
+      "hash": "4185e57ebf289e6b"
+    },
+    "components-button--radius": {
+      "hash": "12c6a0bb2edf20f2"
+    },
+    "components-button--secondary": {
+      "hash": "6d07c58d7102bba7"
+    },
+    "components-button--skeleton": {
+      "hash": "708325eb33b29dc4"
+    },
+    "components-button--tertiary": {
+      "hash": "d2893c53e71a949a"
+    },
+    "components-button-set-of-buttons--default": {
+      "hash": "9d24d7f6332c533d"
+    },
+    "components-button-set-of-buttons--fluid": {
+      "hash": "496e1a60e7e10952"
+    },
+    "components-button-set-of-buttons--fluid-four-narrow": {
+      "hash": "0746c38f7c576389"
+    },
+    "components-button-set-of-buttons--fluid-four-wide": {
+      "hash": "f7a0910e4297a4a5"
+    },
+    "components-button-set-of-buttons--fluid-four-wide-ghost": {
+      "hash": "58d0a8b1d03da2dd"
+    },
+    "components-button-set-of-buttons--fluid-one-narrow": {
+      "hash": "2c49e0b617349d5a"
+    },
+    "components-button-set-of-buttons--fluid-one-wide": {
+      "hash": "bdb154aa4b746c58"
+    },
+    "components-button-set-of-buttons--fluid-one-wide-ghost": {
+      "hash": "343e943e62b7594c"
+    },
+    "components-button-set-of-buttons--fluid-three-narrow": {
+      "hash": "3d30eddb31e64e22"
+    },
+    "components-button-set-of-buttons--fluid-three-wide": {
+      "hash": "fb79c46879f76453"
+    },
+    "components-button-set-of-buttons--fluid-three-wide-ghost": {
+      "hash": "7d32b3be89d3b87c"
+    },
+    "components-button-set-of-buttons--fluid-two-narrow": {
+      "hash": "de824fbd9291a888"
+    },
+    "components-button-set-of-buttons--fluid-two-wide": {
+      "hash": "ffa7f2e4f68465a8"
+    },
+    "components-button-set-of-buttons--fluid-two-wide-ghost": {
+      "hash": "8a7c81e6ff50bedb"
+    },
+    "components-checkbox--default": {
+      "hash": "6798b1a428baa3a9",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-checkbox--horizontal": {
+      "hash": "032ca70009f0e08c",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-checkbox--single": {
+      "hash": "6522de38c5392e20",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-checkbox--skeleton": {
+      "hash": "d97082964e020542",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-checkbox--with-ai-label": {
+      "hash": "3cf9cd53370da235",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-classprefix--default": {
+      "hash": "c24449439e4415a1"
+    },
+    "components-codesnippet--inline": {
+      "hash": "cf81073b02f9f223"
+    },
+    "components-codesnippet--inline-with-layer": {
+      "hash": "72fa431b33c82804",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-codesnippet--multiline": {
+      "hash": "71ec6e48c54275e9"
+    },
+    "components-codesnippet--multiline-with-layer": {
+      "hash": "0ba1db93d94eb7da",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-codesnippet--singleline": {
+      "hash": "af8017e6782e457c"
+    },
+    "components-codesnippet--singleline-with-layer": {
+      "hash": "09e3edd691c34aa0",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-codesnippet--skeleton": {
+      "hash": "ab27968d82beb5b5"
+    },
+    "components-combobox--allow-custom-value": {
+      "hash": "20493621e1da3381"
+    },
+    "components-combobox--autocomplete-with-typeahead": {
+      "hash": "ca19795b510f4755"
+    },
+    "components-combobox--controlled": {
+      "hash": "d035514cc4dbfa27"
+    },
+    "components-combobox--default": {
+      "hash": "48710a1fc823831b"
+    },
+    "components-combobox--experimental-auto-align": {
+      "hash": "0c88f4d72de722f0"
+    },
+    "components-combobox--with-ai-label": {
+      "hash": "e2840876ec171799"
+    },
+    "components-combobox--with-layer": {
+      "hash": "6e5dd4d5096ad26f",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-combobox-feature-flag--floating-styles": {
+      "hash": "0f1eb3c368de43aa"
+    },
+    "components-combobutton--default": {
+      "hash": "f8bffe8b2f232bf6"
+    },
+    "components-combobutton--experimental-auto-align": {
+      "hash": "65af47c737a076c0"
+    },
+    "components-combobutton--with-danger": {
+      "hash": "46f3f2c627fd0454"
+    },
+    "components-combobutton--with-icons": {
+      "hash": "978d153fec0b0a42"
+    },
+    "components-combobutton-feature-flag--floating-styles": {
+      "hash": "5ba2ff13c715cb01"
+    },
+    "components-composedmodal--default": {
+      "hash": "a3a2385f9bcf5645"
+    },
+    "components-composedmodal--full-width": {
+      "hash": "b59e21582926886a"
+    },
+    "components-composedmodal--passive-modal": {
+      "hash": "2abd39a448a9d43e"
+    },
+    "components-composedmodal--with-ai-label": {
+      "hash": "8e5533682de4e073"
+    },
+    "components-composedmodal--with-inline-loading": {
+      "hash": "6a1f17da3bbcb507"
+    },
+    "components-composedmodal--with-scrolling-content": {
+      "hash": "71abd7822537d9c4"
+    },
+    "components-composedmodal--with-state-manager": {
+      "hash": "4933852951bdff2e"
+    },
+    "components-composedmodal-feature-flags--enable-dialog-element": {
+      "hash": "ce005199d60435c3",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-composedmodal-feature-flags--enable-focus-wrap-without-sentinels": {
+      "hash": "38efd9caaaa60e0a",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-composedmodal-feature-flags--enable-presence": {
+      "hash": "83a5fde11671097e",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-containedlist--default": {
+      "hash": "7856e728353eb8fd"
+    },
+    "components-containedlist--disclosed": {
+      "hash": "fb1b3e90f04462bb"
+    },
+    "components-containedlist--usage-examples": {
+      "hash": "4a6f1e5dcc02ae7b"
+    },
+    "components-containedlist--with-actions": {
+      "hash": "48759f4618f6a074"
+    },
+    "components-containedlist--with-expandable-search": {
+      "hash": "d9578530d313661d"
+    },
+    "components-containedlist--with-icons": {
+      "hash": "eb976b0eadb458ef"
+    },
+    "components-containedlist--with-interactive-items": {
+      "hash": "552686454b3223fe"
+    },
+    "components-containedlist--with-interactive-items-and-actions": {
+      "hash": "12379c7566ddfb06"
+    },
+    "components-containedlist--with-layer": {
+      "hash": "59eae091301fe151",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-containedlist--with-list-title-decorators": {
+      "hash": "99c33c371805abf3"
+    },
+    "components-containedlist--with-persistent-search": {
+      "hash": "93355d2b753f67bf"
+    },
+    "components-contentswitcher--default": {
+      "hash": "a5c126824400a7f2"
+    },
+    "components-contentswitcher--icon-only": {
+      "hash": "a032393c489e0341"
+    },
+    "components-contentswitcher--icon-only-with-layer": {
+      "hash": "2df4d9defc8a1b09",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-contentswitcher--low-contrast": {
+      "hash": "f5e91532f6bf6a94"
+    },
+    "components-contentswitcher--low-contrast-icon-only": {
+      "hash": "995da61a810a5bb8"
+    },
+    "components-contentswitcher--with-layer": {
+      "hash": "e38d926397f0d5f5",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-copybutton--default": {
+      "hash": "ac9482d2d1392bfa"
+    },
+    "components-datatable-basic--default": {
+      "hash": "7792f7ef002799fe",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-basic--xl-with-two-lines": {
+      "hash": "5e91e4bd9b668fff",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-batch-actions--default": {
+      "hash": "1bddb3574c451668"
+    },
+    "components-datatable-dynamic--default": {
+      "hash": "f5f2a9f40925ac53",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-expansion--batch-expansion": {
+      "hash": "29e3bed0715c0427",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-expansion--batch-expansion-multiple-tables": {
+      "hash": "d56d87558f2e114d",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-expansion--default": {
+      "hash": "2017e7637152af81",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-expansion--sticky-header": {
+      "hash": "b2d9532e1ca84a40",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-filtering--default": {
+      "hash": "7d0cd9085e491a91",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-pagination--default": {
+      "hash": "b6c850ee4ba2e2d5",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-selection--default": {
+      "hash": "299997191e8ee447"
+    },
+    "components-datatable-selection--with-radio-selection": {
+      "hash": "1378d80c1f57522f"
+    },
+    "components-datatable-selection--with-selection-and-sorting": {
+      "hash": "82a4591c8a0e785a"
+    },
+    "components-datatable-skeleton--skeleton": {
+      "hash": "21e7fc546df2ad58"
+    },
+    "components-datatable-sorting--default": {
+      "hash": "7b60b327305e90c5"
+    },
+    "components-datatable-toolbar--default": {
+      "hash": "9cb8df0abe614919"
+    },
+    "components-datatable-toolbar--persistent-toolbar": {
+      "hash": "f36324b6ee528288"
+    },
+    "components-datatable-toolbar--small-persistent-toolbar": {
+      "hash": "e098be64cb060f2a"
+    },
+    "components-datatable-toolbar--with-overflow-menu": {
+      "hash": "f3ede1ce1c86c3df"
+    },
+    "components-datatable-withailabel--ai-label-with-expansion": {
+      "hash": "914c3a436fbf29dc",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-withailabel--ai-label-with-radio-selection": {
+      "hash": "fdc9ab0e92292ebe",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-withailabel--ai-label-with-selection": {
+      "hash": "e562f157de29daa9",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-withailabel--ai-label-with-selection-and-expansion": {
+      "hash": "1824646c950ea262",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-withailabel--column-ai-label-sort": {
+      "hash": "d1aca04b67c3bd52",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-withailabel--column-ai-label-with-selection-and-expansion": {
+      "hash": "5986245bbab0e3ce",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datatable-withailabel--full-table-ai": {
+      "hash": "b79a4d9f58e7b666",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datepicker--default": {
+      "hash": "c8cba4d3e61d4642"
+    },
+    "components-datepicker--range-with-calendar": {
+      "hash": "40cd2ef59433ee6c"
+    },
+    "components-datepicker--range-with-calendar-with-layer": {
+      "hash": "f1ed0130813c086d",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datepicker--simple": {
+      "hash": "ed8f40ea7ea64641"
+    },
+    "components-datepicker--simple-with-layer": {
+      "hash": "25185b09161a795e",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datepicker--single-with-calendar": {
+      "hash": "231577f9979d421f"
+    },
+    "components-datepicker--single-with-calendar-with-layer": {
+      "hash": "212d9d1553c207df",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-datepicker--skeleton": {
+      "hash": "c2bbd053480571ec"
+    },
+    "components-datepicker--with-ai-label": {
+      "hash": "9ed7d896fb654b1f"
+    },
+    "components-definitiontooltip--default": {
+      "hash": "ee6c6c799370f30a",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-definitiontooltip--with-large-text": {
+      "hash": "1bfbe9d8dd6700e9",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-dropdown--default": {
+      "hash": "e65b5f0570ab4d5d"
+    },
+    "components-dropdown--experimental-auto-align": {
+      "hash": "40636b2cb274a814"
+    },
+    "components-dropdown--inline": {
+      "hash": "5f6bea45f8d30f1a"
+    },
+    "components-dropdown--inline-with-layer": {
+      "hash": "65bb6875604fb96e",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-dropdown--skeleton": {
+      "hash": "57db645caa0d33b7"
+    },
+    "components-dropdown--test-invalid-text-no-overlap": {
+      "hash": "8edd27f98a6c8fa9"
+    },
+    "components-dropdown--with-ai-label": {
+      "hash": "58427fda4f446f28"
+    },
+    "components-dropdown--with-layer": {
+      "hash": "a1705fe867fc0745",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-dropdown-feature-flag--floating-styles": {
+      "hash": "0387c35a88b17a2e"
+    },
+    "components-errorboundary--default": {
+      "hash": "66207c399d2ba33e"
+    },
+    "components-errorboundary--with-custom-context": {
+      "hash": "cef0292a0ae9b971"
+    },
+    "components-fileuploader--default": {
+      "hash": "582f409680e6f219"
+    },
+    "components-fileuploader--drag-and-drop-upload-container-example-application": {
+      "hash": "762adc10869efa84"
+    },
+    "components-fileuploader--drag-and-drop-upload-single-container-example-application": {
+      "hash": "968d846c124b77d7"
+    },
+    "components-fileuploader--file-uploader-drop-container": {
+      "hash": "4f2a0133fef66a8a"
+    },
+    "components-fileuploader--file-uploader-item": {
+      "hash": "32bbac10b50fbe64"
+    },
+    "components-fileuploader--skeleton": {
+      "hash": "c49ee2f698f2a9cc"
+    },
+    "components-fileuploader-feature-flag--controlled-file-state": {
+      "hash": "c5607afa57210f52"
+    },
+    "components-fileuploader-feature-flag--enhanced-callbacks": {
+      "hash": "a9bf1a0cd0e88dad"
+    },
+    "components-fluid-components-fluidcombobox--condensed": {
+      "hash": "67509dad35dee280"
+    },
+    "components-fluid-components-fluidcombobox--default": {
+      "hash": "d039cf470b83d767"
+    },
+    "components-fluid-components-fluidcombobox--skeleton": {
+      "hash": "9f3efce77f11d227"
+    },
+    "components-fluid-components-fluidcombobox--with-ai-label": {
+      "hash": "925621c633b7de20"
+    },
+    "components-fluid-components-fluiddatepicker--range-with-calendar": {
+      "hash": "34cd3edabece593a"
+    },
+    "components-fluid-components-fluiddatepicker--simple": {
+      "hash": "8b015979bcb594c9"
+    },
+    "components-fluid-components-fluiddatepicker--single": {
+      "hash": "b8a2994220fc032a"
+    },
+    "components-fluid-components-fluiddatepicker--skeleton": {
+      "hash": "82e8aaa691811983"
+    },
+    "components-fluid-components-fluiddropdown--condensed": {
+      "hash": "64cef44b28c4a053"
+    },
+    "components-fluid-components-fluiddropdown--default": {
+      "hash": "60e306bfcd2d3af8"
+    },
+    "components-fluid-components-fluiddropdown--skeleton": {
+      "hash": "7c2b2e815fece453"
+    },
+    "components-fluid-components-fluiddropdown--with-ai-label": {
+      "hash": "6ea5f57642000e8d"
+    },
+    "components-fluid-components-fluidform--default": {
+      "hash": "5e1753e5691c5d49",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-fluid-components-fluidmultiselect--condensed": {
+      "hash": "1181bd93641e07b3"
+    },
+    "components-fluid-components-fluidmultiselect--default": {
+      "hash": "df4fe226bebbeee8"
+    },
+    "components-fluid-components-fluidmultiselect--filterable": {
+      "hash": "451e664acdce1570"
+    },
+    "components-fluid-components-fluidmultiselect--filterable-with-layer": {
+      "hash": "da826347e2f08568",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-fluid-components-fluidmultiselect--skeleton": {
+      "hash": "188c0787c073d58e"
+    },
+    "components-fluid-components-fluidmultiselect--with-ai-label": {
+      "hash": "b80062a2d3586f1c"
+    },
+    "components-fluid-components-fluidnumberinput--default": {
+      "hash": "bd5a63e482970691"
+    },
+    "components-fluid-components-fluidnumberinput--skeleton": {
+      "hash": "62d47b7b9fb0286b"
+    },
+    "components-fluid-components-fluidpasswordinput--default": {
+      "hash": "4dcdd9e92ab8030c"
+    },
+    "components-fluid-components-fluidsearch--default": {
+      "hash": "84435841ef532f8d"
+    },
+    "components-fluid-components-fluidsearch--skeleton": {
+      "hash": "9b6cd412b1286a20"
+    },
+    "components-fluid-components-fluidselect--default": {
+      "hash": "1ceb6eae303a8245"
+    },
+    "components-fluid-components-fluidselect--skeleton": {
+      "hash": "6d2bbc901412aa9c"
+    },
+    "components-fluid-components-fluidselect--with-ai-label": {
+      "hash": "5827cc748b4b8d31"
+    },
+    "components-fluid-components-fluidtextarea--default": {
+      "hash": "23ca5839f89968c3"
+    },
+    "components-fluid-components-fluidtextarea--default-with-layers": {
+      "hash": "b8c249644c5caa1a",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-fluid-components-fluidtextarea--default-with-toggletip": {
+      "hash": "4bd4612e2ec832bb"
+    },
+    "components-fluid-components-fluidtextarea--skeleton": {
+      "hash": "a6ba01abf6d47797"
+    },
+    "components-fluid-components-fluidtextinput--default": {
+      "hash": "5c1442e69978ed4c"
+    },
+    "components-fluid-components-fluidtextinput--default-with-toggletip": {
+      "hash": "2c646bbb59f1f474"
+    },
+    "components-fluid-components-fluidtextinput--skeleton": {
+      "hash": "0987c678607a7254"
+    },
+    "components-fluid-components-fluidtimepicker--default": {
+      "hash": "8ed05093e88df250"
+    },
+    "components-fluid-components-fluidtimepicker--skeleton": {
+      "hash": "60325c2611b094c3"
+    },
+    "components-form--default": {
+      "hash": "5801c3b61533d51c",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-form--with-ai-label": {
+      "hash": "7deef5bd983822ba",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-formgroup--default": {
+      "hash": "0bf24128c0ad161a"
+    },
+    "components-formlabel--default": {
+      "hash": "1e522d2d812b4035"
+    },
+    "components-formlabel--with-toggletip": {
+      "hash": "2cd03e07675b74ca"
+    },
+    "components-heading--custom-level": {
+      "hash": "5f064c4ab7686069"
+    },
+    "components-heading--default": {
+      "hash": "6260cb3cb4ff570a"
+    },
+    "components-iconbutton--default": {
+      "hash": "f5ccf1e6ba1265fa"
+    },
+    "components-iconbutton--with-badge-indicator": {
+      "hash": "d5c88bf924b646fd"
+    },
+    "components-idprefix--default": {
+      "hash": "ee8c6142e599d3de"
+    },
+    "components-inlineloading--default": {
+      "hash": "99d2df1a70c9f72f"
+    },
+    "components-inlineloading--ux-example": {
+      "hash": "aeb16c838dfe4090"
+    },
+    "components-layer--custom-level": {
+      "hash": "2661e14570e12bcb",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-layer--default": {
+      "hash": "db207d051cacc727",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-layer--use-layer": {
+      "hash": "7f65ab6dcbdb22d8",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-layer--with-background": {
+      "hash": "275191da25322e0e",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-link--default": {
+      "hash": "df047cbdd1c5cdd1"
+    },
+    "components-link--inline": {
+      "hash": "3b6101d0ba960f11"
+    },
+    "components-link--paired-with-icon": {
+      "hash": "59e727ac9fb3947c"
+    },
+    "components-loading--default": {
+      "hash": "e5a75630d8b524ff"
+    },
+    "components-loading--overlay-loading": {
+      "hash": "c72daa1eb0802205"
+    },
+    "components-loading--overlay-loading-behind-modal": {
+      "hash": "c5ccae77c5edd1f2"
+    },
+    "components-menu--default": {
+      "hash": "bad040812cf2f14d"
+    },
+    "components-menubutton--default": {
+      "hash": "d48d5df7faf27c7e"
+    },
+    "components-menubutton--experimental-auto-align": {
+      "hash": "58d4fa5a5f62b2bf"
+    },
+    "components-menubutton--with-danger": {
+      "hash": "085a73e5754daf22"
+    },
+    "components-menubutton--with-dividers": {
+      "hash": "3540295befae8148"
+    },
+    "components-menubutton--with-icons": {
+      "hash": "34b6aa48f7116cda"
+    },
+    "components-menubutton--with-menu-alignment": {
+      "hash": "71b4667a8d6cbd87"
+    },
+    "components-menubutton--with-nested-menu": {
+      "hash": "b4fe00ccf23a2cc3"
+    },
+    "components-menubutton-feature-flag--floating-styles": {
+      "hash": "a828363687b6199c"
+    },
+    "components-modal--danger-modal": {
+      "hash": "3cced252f3993cf8"
+    },
+    "components-modal--default": {
+      "hash": "dec89f58a207a62a"
+    },
+    "components-modal--full-width": {
+      "hash": "455d829e0839c5e2"
+    },
+    "components-modal--passive-modal": {
+      "hash": "b07672abbe1e4a66"
+    },
+    "components-modal--with-ai-label": {
+      "hash": "84e118bb3ae22766"
+    },
+    "components-modal--with-inline-loading": {
+      "hash": "f330fce006052c78"
+    },
+    "components-modal--with-scrolling-content": {
+      "hash": "3b97aacb349a3b5d"
+    },
+    "components-modal--with-state-manager": {
+      "hash": "9b1eac872b8e2e88"
+    },
+    "components-modal-feature-flags--enable-dialog-element": {
+      "hash": "6f5e6ba066cf4f9f",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-modal-feature-flags--enable-focus-wrap-without-sentinels": {
+      "hash": "4da7db1389e38411",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-modal-feature-flags--enable-presence": {
+      "hash": "4631c059a81a1852",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-multiselect--controlled": {
+      "hash": "7f39fb64824db3a3"
+    },
+    "components-multiselect--default": {
+      "hash": "fbbf66ea26a92f2d"
+    },
+    "components-multiselect--experimental-auto-align": {
+      "hash": "02642c095aae652d"
+    },
+    "components-multiselect--filterable": {
+      "hash": "e3585f6ab6af6e4b"
+    },
+    "components-multiselect--filterable-with-ai-label": {
+      "hash": "6f4e8f762ad1956c"
+    },
+    "components-multiselect--filterable-with-custom-search": {
+      "hash": "d5193035357dd933"
+    },
+    "components-multiselect--filterable-with-layer": {
+      "hash": "9c03d9e7431002b4",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-multiselect--filterable-with-select-all": {
+      "hash": "8da004c391c1d4ff"
+    },
+    "components-multiselect--select-all": {
+      "hash": "442ab7667d02b3ad"
+    },
+    "components-multiselect--select-all-with-dynamic-items": {
+      "hash": "4799ef287389f485"
+    },
+    "components-multiselect--with-ai-label": {
+      "hash": "fcc374a8e18209a5"
+    },
+    "components-multiselect--with-initial-selected-items": {
+      "hash": "cfeb1e78192ec9df"
+    },
+    "components-multiselect--with-layer-multi-select": {
+      "hash": "e7c83813d21fb515",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-multiselect-feature-flag--floating-styles": {
+      "hash": "76b513df79e6ced1"
+    },
+    "components-notifications-actionable--default": {
+      "hash": "f0ae0d58d6b808d2"
+    },
+    "components-notifications-actionable--inline": {
+      "hash": "5e92ffa3f7c4e11b"
+    },
+    "components-notifications-actionable-feature-flag--focus-wrap-without-sentinels": {
+      "hash": "98469513f43d7c41"
+    },
+    "components-notifications-callout--default": {
+      "hash": "d24a43ff52be74e6"
+    },
+    "components-notifications-callout--with-interactive-elements": {
+      "hash": "8625c6f9e117bd1f"
+    },
+    "components-notifications-inline--default": {
+      "hash": "62c04b1857f74810"
+    },
+    "components-notifications-toast--default": {
+      "hash": "ebccdd71cf247c24"
+    },
+    "components-numberinput--default": {
+      "hash": "9402c2f621633513"
+    },
+    "components-numberinput--skeleton": {
+      "hash": "743cc3a37e5424dc"
+    },
+    "components-numberinput--with-ai-label": {
+      "hash": "19b801e8e77e12b1"
+    },
+    "components-numberinput--with-type-of-custom-validation": {
+      "hash": "954211be894c4bab"
+    },
+    "components-numberinput--with-type-of-text": {
+      "hash": "2be39f55ec3adf4a"
+    },
+    "components-numberinput--with-type-of-text-controlled": {
+      "hash": "82e8a7e520190632"
+    },
+    "components-onboarding-coachmark--floating": {
+      "hash": "0a5ccf89fb338026",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-onboarding-coachmark--tooltip": {
+      "hash": "47538b465cc02192",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-orderedlist--default": {
+      "hash": "15ad27ba1f3460c3"
+    },
+    "components-orderedlist--native-list-styles": {
+      "hash": "b31d36379cb0d76d"
+    },
+    "components-orderedlist--nested": {
+      "hash": "0205743b4640fd6b"
+    },
+    "components-overflowmenu--default": {
+      "hash": "27fabd59e91c4254"
+    },
+    "components-overflowmenu--render-custom-icon": {
+      "hash": "991db60eb5d6a343"
+    },
+    "components-overflowmenu-feature-flag--auto-align": {
+      "hash": "3633ea59565c2e1d"
+    },
+    "components-overflowmenu-feature-flag--default": {
+      "hash": "10f4a177db5edcd9"
+    },
+    "components-overflowmenu-feature-flag--floating-styles": {
+      "hash": "9f5e3864dfa4445a"
+    },
+    "components-overflowmenu-feature-flag--nested": {
+      "hash": "cb1c4e53b84c0c8d"
+    },
+    "components-overflowmenu-feature-flag--with-menu-alignment": {
+      "hash": "1e5e111b56232c3a"
+    },
+    "components-pageheader--compact": {
+      "hash": "e7832d482c7a62e3",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-pageheader--content-with-contextual-actions": {
+      "hash": "a44ff30786c92b94",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-pageheader--content-with-contextual-actions-and-page-actions": {
+      "hash": "60d8d37e47b326b2",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-pageheader--content-with-hero-image": {
+      "hash": "708f34bb10e826bf",
+      "repairs": [
+        "restored-binary-assets",
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-pageheader--content-with-icon": {
+      "hash": "63e144f2795f73ac",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-pageheader--custom-render-with-callbacks": {
+      "hash": "7e089d9f5276ed40",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-pageheader--default": {
+      "hash": "63494d0dc297eb7e",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-pageheader--tab-bar-with-tabs-and-tags": {
+      "hash": "ab8212eb337750d7",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-pageheader--with-disabled-sticky-tab-bar": {
+      "hash": "54eacc694feede4b",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-pagination--default": {
+      "hash": "501a25f620e3ecec"
+    },
+    "components-pagination--multiple-pagination-components": {
+      "hash": "7b709ef86a8a7bc2"
+    },
+    "components-pagination--pagination-unknown-pages": {
+      "hash": "1379a5d48777fe51"
+    },
+    "components-pagination--pagination-with-custom-page-sizes-label": {
+      "hash": "cac4d23fea261b41"
+    },
+    "components-pagination--tooltip-hover": {
+      "hash": "e99ef98839ae768c"
+    },
+    "components-pagination--with-render-page-select": {
+      "hash": "4f671bc15795b1ff"
+    },
+    "components-pagination--without-page-sizes": {
+      "hash": "3377fdf74723b9d5"
+    },
+    "components-paginationnav--default": {
+      "hash": "5316f8621ff26b46"
+    },
+    "components-passwordinput--default": {
+      "hash": "bfaeb89bde3496db"
+    },
+    "components-popover--default": {
+      "hash": "e683bd123030b1ed"
+    },
+    "components-popover--experimental-auto-align": {
+      "hash": "71ca819be9c41d6c"
+    },
+    "components-popover--experimental-auto-align-boundary": {
+      "hash": "0aa1f451adfd8d93"
+    },
+    "components-popover--tab-tip": {
+      "hash": "340a80a22b3cdd02"
+    },
+    "components-popover--tab-tip-experimental-auto-align": {
+      "hash": "70c9daf2fe643ac3"
+    },
+    "components-popover-feature-flag--floating-styles": {
+      "hash": "428af26dd6cfc6a3",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-progressbar--default": {
+      "hash": "dc56b502561c7ba0"
+    },
+    "components-progressbar--determinate": {
+      "hash": "21a36961afa56533"
+    },
+    "components-progressbar--indeterminate": {
+      "hash": "1a01615e843b95a6"
+    },
+    "components-progressbar--with-layer": {
+      "hash": "60c410e2d35dd1dc",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-progressindicator--default": {
+      "hash": "6ee797639fdad98f"
+    },
+    "components-progressindicator--interactive": {
+      "hash": "e565905122f18905"
+    },
+    "components-progressindicator--skeleton": {
+      "hash": "1588e641e81f2c9f"
+    },
+    "components-radiobutton--default": {
+      "hash": "d7fc897dfcf203b0"
+    },
+    "components-radiobutton--skeleton": {
+      "hash": "dce4082b47b9e1eb"
+    },
+    "components-radiobutton--vertical": {
+      "hash": "18988a82918473b6"
+    },
+    "components-radiobutton--with-ai-label": {
+      "hash": "4db3320a71fd6be5"
+    },
+    "components-search--default": {
+      "hash": "34a7f75bc0be640c"
+    },
+    "components-search--expandable": {
+      "hash": "0bd5193cf6ed1df4"
+    },
+    "components-search--expandable-with-layer": {
+      "hash": "db64658bebb3d421",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-search--skeleton": {
+      "hash": "4b0af91cd3efc8ee"
+    },
+    "components-search--with-layer": {
+      "hash": "3de8174f51109779",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-select--default": {
+      "hash": "3644a759387b8f02"
+    },
+    "components-select--inline": {
+      "hash": "a1d8a7254d8411ae"
+    },
+    "components-select--skeleton": {
+      "hash": "a81874bb6ecf4bae"
+    },
+    "components-select--with-ai-label": {
+      "hash": "db85de08737da0e8"
+    },
+    "components-select--with-layer": {
+      "hash": "fb3d113236163f3e",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-skeleton-aiskeleton--ai-skeleton-icon": {
+      "hash": "914166cf8a00898d"
+    },
+    "components-skeleton-aiskeleton--ai-skeleton-placeholder": {
+      "hash": "a6b1825231dd7730"
+    },
+    "components-skeleton-aiskeleton--ai-skeleton-text": {
+      "hash": "0f4898a4f9cb0320"
+    },
+    "components-skeleton-skeletonicon--default": {
+      "hash": "539f10735ba30001"
+    },
+    "components-skeleton-skeletonplaceholder--default": {
+      "hash": "22a1a500e9d4d4c7"
+    },
+    "components-skeleton-skeletontext--default": {
+      "hash": "8b2151068ceb70c3"
+    },
+    "components-slider--controlled-slider": {
+      "hash": "47486e7954d7fe35"
+    },
+    "components-slider--controlled-slider-with-layer": {
+      "hash": "3a9fd3d6c9c85219",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-slider--default": {
+      "hash": "d30a8a360b587461"
+    },
+    "components-slider--skeleton": {
+      "hash": "5ddeec383c7e6306"
+    },
+    "components-slider--slider-with-custom-value-label": {
+      "hash": "5ecc46a69fd0212c"
+    },
+    "components-slider--slider-with-hidden-inputs": {
+      "hash": "ad07a10401e4ee3f"
+    },
+    "components-slider--two-handle-skeleton": {
+      "hash": "165978b6e49ace99"
+    },
+    "components-slider--two-handle-slider": {
+      "hash": "8465d557cd2785d6"
+    },
+    "components-slider--two-handle-slider-with-hidden-inputs": {
+      "hash": "e005e92d7b87aea4"
+    },
+    "components-slider--with-layer": {
+      "hash": "a0c572d7d3540e53",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-structuredlist--default": {
+      "hash": "7e102d15e2b55260"
+    },
+    "components-structuredlist--initial-selection": {
+      "hash": "373f6b9a84b7600b"
+    },
+    "components-structuredlist--selection": {
+      "hash": "31e398b0ea637fe4"
+    },
+    "components-structuredlist--skeleton": {
+      "hash": "eed460d245b67c50"
+    },
+    "components-structuredlist--with-background-layer": {
+      "hash": "b5bfcb9f2994d80e",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-structuredlist-feature-flag--selection": {
+      "hash": "5d5bf7a967329e1b"
+    },
+    "components-structuredlist-feature-flag--with-background-layer": {
+      "hash": "33dfb2ccdee624f9",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tabs--contained": {
+      "hash": "6aa336117dfdfbff"
+    },
+    "components-tabs--contained-full-width": {
+      "hash": "4f2db0c6feba898f"
+    },
+    "components-tabs--contained-with-icons": {
+      "hash": "21b74ff8b355aa29"
+    },
+    "components-tabs--contained-with-secondary-labels": {
+      "hash": "2f4fdd6340dfe486"
+    },
+    "components-tabs--contained-with-secondary-labels-and-icons": {
+      "hash": "d59ca1ece55e3f90"
+    },
+    "components-tabs--default": {
+      "hash": "0850ca8da4b15ea6"
+    },
+    "components-tabs--dismissable": {
+      "hash": "64eec832c1257651"
+    },
+    "components-tabs--dismissable-contained": {
+      "hash": "bde8185453fd84aa"
+    },
+    "components-tabs--dismissable-with-icons": {
+      "hash": "7de8cd5f935fa65a"
+    },
+    "components-tabs--icon-20-only": {
+      "hash": "c0019a8b21707dbb"
+    },
+    "components-tabs--icon-20-only-visual-snapshots": {
+      "hash": "31327a2828696e75"
+    },
+    "components-tabs--icon-only": {
+      "hash": "9cd06ba99e35f039"
+    },
+    "components-tabs--icon-only-visual-snapshots": {
+      "hash": "ed51ecb4013df350"
+    },
+    "components-tabs--manual": {
+      "hash": "fc77577bbcab2c9c"
+    },
+    "components-tabs--skeleton": {
+      "hash": "6f523d5bb4843292"
+    },
+    "components-tabs--vertical": {
+      "hash": "218f0eb8f2feaa0f"
+    },
+    "components-tabs--with-icons": {
+      "hash": "d7f5163a2acdc97e"
+    },
+    "components-tag--dismissible": {
+      "hash": "8b80842b09b8a4df"
+    },
+    "components-tag--operational": {
+      "hash": "031eb1f3249a3062"
+    },
+    "components-tag--read-only": {
+      "hash": "f398a67ccce9e4f3"
+    },
+    "components-tag--selectable": {
+      "hash": "34ae72b98972f33f"
+    },
+    "components-tag--skeleton": {
+      "hash": "29cc65d950858888"
+    },
+    "components-tag--with-ai-label": {
+      "hash": "e7a7c689f5fc112a"
+    },
+    "components-tearsheet--default": {
+      "hash": "85e063f988454061",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tearsheet--narrow-tearsheet": {
+      "hash": "b77e37bf065c148a",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tearsheet--stacking-narrow-tearsheets": {
+      "hash": "221e9d0784d6412a",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tearsheet--stacking-tearsheet": {
+      "hash": "6c91550f5b0c25d8",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tearsheet--stacking-with-different-sizes": {
+      "hash": "c0b89216c3f11ed9",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tearsheet--with-custom-footer-actions": {
+      "hash": "2617e1e42e05f3af",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tearsheet--with-influencer": {
+      "hash": "19aaa43888d2da4b",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tearsheet--with-steps": {
+      "hash": "d7d2d1dcfaa65c74",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tearsheet--with-steps-and-horizontal-progress-indicator": {
+      "hash": "99316f54cd640947",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tearsheet--with-tabs": {
+      "hash": "4f60995e1236296e",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-textarea--default": {
+      "hash": "0e476c117d89f0fb"
+    },
+    "components-textarea--skeleton": {
+      "hash": "801d008f0e015cd4"
+    },
+    "components-textarea--with-ai-label": {
+      "hash": "2b3113d916eded60"
+    },
+    "components-textarea--with-layer": {
+      "hash": "5395ae30a3d3cd98",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-textinput--default": {
+      "hash": "43e28be5bbb64f66"
+    },
+    "components-textinput--inline": {
+      "hash": "2fe509a41371d791"
+    },
+    "components-textinput--read-only": {
+      "hash": "98825c5d4a288aba"
+    },
+    "components-textinput--skeleton": {
+      "hash": "6c90d93b275ec7d2"
+    },
+    "components-textinput--test-invalid-text-no-overlap": {
+      "hash": "5e099183885d26ba"
+    },
+    "components-textinput--with-ai-label": {
+      "hash": "1e86d292a1083e11"
+    },
+    "components-textinput--with-layer": {
+      "hash": "909ef9e7facc7dcd",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-theme--default": {
+      "hash": "027e4e2d2b5135e1",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-theme--use-prefers-dark-scheme": {
+      "hash": "895e1cbe867ff1e9",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-theme--use-theme": {
+      "hash": "778a95423c1a7335",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-theme--with-layer": {
+      "hash": "e58a1c9fa4af49ff",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--clickable": {
+      "hash": "5b6df2080f64327d",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--clickable-with-custom-icon": {
+      "hash": "92a0df64a9e0fb58",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--clickable-with-layer": {
+      "hash": "f936dd95a464cd23",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--default": {
+      "hash": "491f4c37236bd04d",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--default-with-layer": {
+      "hash": "f9dc919075c89aab",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--expandable": {
+      "hash": "26d14127c4793629",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--expandable-with-interactive": {
+      "hash": "8d469745f03efb5d",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--expandable-with-layer": {
+      "hash": "b40236132bf98311",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--multi-select": {
+      "hash": "13ea9010598826c6",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--radio": {
+      "hash": "002e1ff5566b1fda",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--radio-with-layer": {
+      "hash": "3c7bc2f1c188e5ad",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--selectable": {
+      "hash": "a80e1cb72728d917",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile--with-ai-label": {
+      "hash": "e4badbcf5269a3cd",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile-feature-flag--clickable": {
+      "hash": "5d7af3680759894e",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile-feature-flag--clickable-with-layer": {
+      "hash": "0604c0f9b25a0a39",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile-feature-flag--expandable": {
+      "hash": "6103d65dd93b2054",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile-feature-flag--expandable-with-interactive": {
+      "hash": "8d6c763377ac9a9b",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile-feature-flag--expandable-with-layer": {
+      "hash": "b551cb81ee3604c1",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile-feature-flag--multi-select": {
+      "hash": "36ec6ac22a652c34",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile-feature-flag--radio": {
+      "hash": "391dc73f4b04f230",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile-feature-flag--radio-with-layer": {
+      "hash": "1eada98575477128",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile-feature-flag--selectable": {
+      "hash": "d1312c7f08e1a76f",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-tile-feature-flag--with-ai-label": {
+      "hash": "76f4e9c30262e268",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-timepicker--default": {
+      "hash": "870a79cb017924f1"
+    },
+    "components-timepicker--with-layer": {
+      "hash": "a8703cd35fdce2ac",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-toggle--default": {
+      "hash": "fac46d2ce7ef05a5"
+    },
+    "components-toggle--skeleton": {
+      "hash": "ad64e630819508ef"
+    },
+    "components-toggle--small-toggle": {
+      "hash": "7ee730897826b4fa"
+    },
+    "components-toggle--with-accessible-labels": {
+      "hash": "aedff35ddf8fee8f"
+    },
+    "components-toggle-feature-flag--toggle": {
+      "hash": "be85296a763c74b7"
+    },
+    "components-toggletip--default": {
+      "hash": "4b36e6983508e965"
+    },
+    "components-toggletip--experimental-auto-align": {
+      "hash": "298a1f733cf795a8"
+    },
+    "components-toggletip-feature-flag--floating-styles": {
+      "hash": "8655dfc5123e7cda"
+    },
+    "components-tooltip--alignment": {
+      "hash": "68e8a9e9d09ecd00"
+    },
+    "components-tooltip--default": {
+      "hash": "dc74337ff95bd622"
+    },
+    "components-tooltip--duration": {
+      "hash": "352e0854dbc48f0f"
+    },
+    "components-tooltip--experimental-auto-align": {
+      "hash": "0b377a6235bee938"
+    },
+    "components-tooltip-feature-flag--floating-styles": {
+      "hash": "5303d92c85fe2dd0",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "components-treeview--default": {
+      "hash": "a627719a252a0766"
+    },
+    "components-treeview--with-complex-nesting": {
+      "hash": "7ec274f5ff37bbe4"
+    },
+    "components-treeview--with-controlled-expansion": {
+      "hash": "ccf9594e8f6d352a"
+    },
+    "components-treeview--with-icons": {
+      "hash": "d8a8bb8bd4d6a054"
+    },
+    "components-treeview--with-links": {
+      "hash": "9c41626e62542184"
+    },
+    "components-treeview-feature-flag--default": {
+      "hash": "f9292ff29b5fc018"
+    },
+    "components-ui-shell-header--header-w-actions-and-right-panel": {
+      "hash": "cc69b711d1022953"
+    },
+    "components-ui-shell-header--header-w-actions-and-switcher": {
+      "hash": "a63cbf5b060bf144"
+    },
+    "components-ui-shell-header--header-w-navigation": {
+      "hash": "889c20009a66081c"
+    },
+    "components-ui-shell-header--header-w-navigation-actions-and-side-nav": {
+      "hash": "c0f50ca769b04f47"
+    },
+    "components-ui-shell-header--header-w-navigation-and-actions": {
+      "hash": "aaffa779c32f4d3a"
+    },
+    "components-ui-shell-header--header-w-side-nav": {
+      "hash": "58efd6300062f97c"
+    },
+    "components-ui-shell-sidenav--fixed-side-nav": {
+      "hash": "4a9b0c79802a9e90"
+    },
+    "components-ui-shell-sidenav--fixed-side-nav-w-divider": {
+      "hash": "1b6e56866a32289c"
+    },
+    "components-ui-shell-sidenav--fixed-side-nav-w-icons": {
+      "hash": "57275f04a40e46a7"
+    },
+    "components-ui-shell-sidenav--fixed-side-nav-w-mixed-links-and-buttons": {
+      "hash": "b5aed2329c09aa3a"
+    },
+    "components-ui-shell-sidenav--side-nav-rail-w-header": {
+      "hash": "c4364d712137f7e3"
+    },
+    "components-ui-shell-sidenav--side-nav-w-large-side-nav-items": {
+      "hash": "97148102d71fd7d7"
+    },
+    "components-unorderedlist--default": {
+      "hash": "d790860d6a2c34f4"
+    },
+    "components-unorderedlist--nested": {
+      "hash": "0b83f83e48e1bfdf"
+    },
+    "deprecated-modalwrapper--default": {
+      "hash": "ea715872b4dec88f"
+    },
+    "deprecated-preview-pageheader--default": {
+      "hash": "371846ce7a60e74b"
+    },
+    "deprecated-preview-staticnotification--default": {
+      "hash": "62f917ff68c285c8"
+    },
+    "elements-flexgrid--auto-columns": {
+      "hash": "5df9c50f2f7fc8ae",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-flexgrid--condensed": {
+      "hash": "2f6be21bf4656114",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-flexgrid--condensed-columns": {
+      "hash": "25d573abaa338063",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-flexgrid--default": {
+      "hash": "6dc39f887b38b812",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-flexgrid--full-width": {
+      "hash": "18fdbb501a9455ff",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-flexgrid--mixed-gutter-modes": {
+      "hash": "c5fc4324ac7e2ce4",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-flexgrid--narrow": {
+      "hash": "b2a72b1e340af3bf",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-flexgrid--narrow-columns": {
+      "hash": "f79e8ae6681f7e24",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-flexgrid--offset": {
+      "hash": "4d87543bb4bb052e",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-flexgrid--responsive-grid": {
+      "hash": "77e0ad1a92fc779f",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-flexgrid--with-row-gap": {
+      "hash": "b8039bb3b2fb5633",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--condensed": {
+      "hash": "d88a7e5cefebff41",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--default": {
+      "hash": "df8a4438c81c7ad9",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--full-width": {
+      "hash": "c694d48e3eb0d091",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--grid-start-end": {
+      "hash": "19adb3526bec3a2b",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--mixed-gutter-modes": {
+      "hash": "8da76fa626fe6912",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--narrow": {
+      "hash": "1e51caf8646519ba",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--offset": {
+      "hash": "bc78aaebb5633901",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--responsive": {
+      "hash": "6fc0009ce290dbaf",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--subgrid": {
+      "hash": "3837666485d69bcf",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--subgrid-with-row-gap": {
+      "hash": "f8f3e56a440d43c6",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--with-grid-settings": {
+      "hash": "2dbb221debb010aa",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-grid--with-row-gap": {
+      "hash": "49c13cd9fdac2201",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-ibm-plex--ibm-plex-mono": {
+      "hash": "2c8343c4b34bcb79",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-ibm-plex--ibm-plex-sans": {
+      "hash": "0f08c4cb08a1b319",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-ibm-plex--ibm-plex-sans-arabic": {
+      "hash": "4a00fbd122b39401",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-ibm-plex--ibm-plex-sans-devanagari": {
+      "hash": "1e56cdee378ab77b",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-ibm-plex--ibm-plex-sans-hebrew": {
+      "hash": "e8a277bef932e8f1",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-ibm-plex--ibm-plex-sans-thai": {
+      "hash": "b8a5190bb7e3c2af",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-ibm-plex--ibm-plex-sans-thai-looped": {
+      "hash": "97c2dfade40f93aa",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-ibm-plex--ibm-plex-serif": {
+      "hash": "225983ad5a43afc7",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "elements-icons--default": {
+      "hash": "7e142fe5118bd06d"
+    },
+    "elements-icons--with-relative-size": {
+      "hash": "4a6c7a6fe3587552"
+    },
+    "examples-emptystate--empty-state-in-ui": {
+      "hash": "f38bcad3904c1855",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "examples-emptystate--empty-state-isometric": {
+      "hash": "6dc4a9119345772d",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "examples-emptystate--empty-state-pictogram": {
+      "hash": "b05baef2c5996866",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "helpers-hideatbreakpoint--hide-at-breakpoint": {
+      "hash": "b5bb2d63a3137140",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "hooks-usecontextmenu--specific-element": {
+      "hash": "739c4401635b2dc4"
+    },
+    "hooks-usecontextmenu--use-context-menu": {
+      "hash": "4972e5b44094e83c"
+    },
+    "layout-stack--default": {
+      "hash": "062315a962bc836b"
+    },
+    "layout-stack--horizontal": {
+      "hash": "3d5a9e912123bcf2"
+    },
+    "preview-preview-card--clickable": {
+      "hash": "cda5f4177ecd4758",
+      "repairs": [
+        "restored-binary-assets",
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--default": {
+      "hash": "f51bd2c0cf003873",
+      "repairs": [
+        "restored-binary-assets",
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--disabled": {
+      "hash": "37e66ef3b12efc8e",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--minimal": {
+      "hash": "60142127e90db7b2",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-ai-label": {
+      "hash": "68674f8d26c7d509",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-densities": {
+      "hash": "ed7d04ad34cd45ee",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-flush-body": {
+      "hash": "699f66afa36fe96f",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-header-actions": {
+      "hash": "cee477e0ab5579f1",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-header-media": {
+      "hash": "575299956cf5ea41",
+      "repairs": [
+        "restored-binary-assets",
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-horizontal-media": {
+      "hash": "929c7655735e43b0",
+      "repairs": [
+        "restored-binary-assets",
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-icon": {
+      "hash": "eebd3531fd30d1f3",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-media": {
+      "hash": "88061040588646f7",
+      "repairs": [
+        "restored-binary-assets",
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-title-leading-icon": {
+      "hash": "301bb8e0d5f7b837",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-title-media": {
+      "hash": "3b636026abb84eac",
+      "repairs": [
+        "restored-binary-assets",
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-title-trailing-icon": {
+      "hash": "20e368acf2d0c033",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-truncated-title": {
+      "hash": "e3c330fe44baebc5",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-card--with-video": {
+      "hash": "b43d0a3964cef58d",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-chatbutton--default": {
+      "hash": "fd1e9db303b7b42d"
+    },
+    "preview-preview-chatbutton--skeleton": {
+      "hash": "05172a6de062ffaa"
+    },
+    "preview-preview-datepicker--default": {
+      "hash": "93aadf4480e927bd"
+    },
+    "preview-preview-datepicker--range-with-calendar": {
+      "hash": "5b31e8d88e0f4b76"
+    },
+    "preview-preview-datepicker--range-with-calendar-with-layer": {
+      "hash": "4fc4d2fc6eafe85c",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-datepicker--simple": {
+      "hash": "c45d0db3041ec2bb"
+    },
+    "preview-preview-datepicker--simple-with-layer": {
+      "hash": "3f79e9acfa838624",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-datepicker--single-with-calendar": {
+      "hash": "e099705d5ea96af6"
+    },
+    "preview-preview-datepicker--single-with-calendar-with-layer": {
+      "hash": "d8bb330faa1388e9",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-datepicker--skeleton": {
+      "hash": "1f3376900d64752d"
+    },
+    "preview-preview-datepicker--with-ai-label": {
+      "hash": "10488d7dacd08b11"
+    },
+    "preview-preview-dialog--danger-dialog": {
+      "hash": "f1e8710b72a338e6"
+    },
+    "preview-preview-dialog--modal": {
+      "hash": "6f3cdbe4a8dccf84"
+    },
+    "preview-preview-dialog--non-modal": {
+      "hash": "57c53e48e83fde8c"
+    },
+    "preview-preview-dialog--passive-dialog": {
+      "hash": "652b299556a1cd8b"
+    },
+    "preview-preview-dialog--with-scrolling-content": {
+      "hash": "a4d2a84faaa46d4b"
+    },
+    "preview-preview-layout--default": {
+      "hash": "8cd0bc7b707fcf6c"
+    },
+    "preview-preview-overflowmenuv2--overflow-menu-v-2": {
+      "hash": "f2b42ed48e55d542",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    },
+    "preview-preview-text--default": {
+      "hash": "ee348c0abb5ad9d9"
+    },
+    "preview-preview-text--layout-and-text": {
+      "hash": "d88b322a9cac0923"
+    },
+    "preview-preview-text--set-text-direction": {
+      "hash": "c950d3d233a428c4"
+    },
+    "preview-preview-text--usage-examples": {
+      "hash": "20787e1d8cd025ba"
+    },
+    "preview-statusindicators-preview-iconindicator--default": {
+      "hash": "30b00aa2fae6a55a"
+    },
+    "preview-statusindicators-preview-iconindicator--default-with-size-20": {
+      "hash": "c22ce3a5e6287593"
+    },
+    "preview-statusindicators-preview-shapeindicator--default": {
+      "hash": "6f6d1fdffa43a8f7"
+    },
+    "preview-statusindicators-preview-shapeindicator--default-with-text-size-14": {
+      "hash": "89f5938ed8996a45"
+    },
+    "utilities-overflowhandler--default": {
+      "hash": "323bb8223de98ca9",
+      "repairs": [
+        "declared-dependency:@carbon/styles"
+      ]
+    }
+  }
+}

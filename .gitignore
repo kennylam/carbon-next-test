@@ -20,3 +20,9 @@ playwright-report/
 # Unpublished packages downloaded by CI
 carbon-tarballs/
 .release/
+
+# Generated migration examples: regenerate with
+# `node migration/scripts/generate-examples.mjs`. inputs.lock.json, history/,
+# v12.patch and result.json beside them are committed.
+migration/examples/generated/*/*/*/v11/
+migration/examples/generated/*/*/*/example.json

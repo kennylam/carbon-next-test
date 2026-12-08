@@ -1,0 +1,9 @@
+{
+  "package": "@carbon/icons-react",
+  "from": "11.93.0",
+  "to": "12.0.0-alpha.8",
+  "exports": {
+    "removed": [],
+    "added": []
+  }
+}

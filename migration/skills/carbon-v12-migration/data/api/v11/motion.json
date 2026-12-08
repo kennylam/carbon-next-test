@@ -1,0 +1,28 @@
+{
+  "package": "@carbon/motion",
+  "version": "11.58.0",
+  "exports": [
+    "defineMotionSurface",
+    "describeSurface",
+    "durationFast01",
+    "durationFast02",
+    "durationModerate01",
+    "durationModerate02",
+    "durationSlow01",
+    "durationSlow02",
+    "easings",
+    "fast01",
+    "fast02",
+    "getMotionSurface",
+    "moderate01",
+    "moderate02",
+    "module.exports",
+    "motion",
+    "resolveDuration",
+    "resolveEasing",
+    "slow01",
+    "slow02",
+    "surfaces",
+    "unstable_tokens"
+  ]
+}

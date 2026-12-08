@@ -1,0 +1,5034 @@
+{
+  "package": "@carbon/react",
+  "version": "2.0.0-alpha.25",
+  "exports": [
+    "AILabel",
+    "AILabelActions",
+    "AILabelContent",
+    "AISkeletonIcon",
+    "AISkeletonPlaceholder",
+    "AISkeletonText",
+    "Accordion",
+    "AccordionItem",
+    "AccordionSkeleton",
+    "ActionableNotification",
+    "AddSelect",
+    "AddSelectData",
+    "AspectRatio",
+    "Breadcrumb",
+    "BreadcrumbItem",
+    "BreadcrumbSkeleton",
+    "Button",
+    "ButtonKinds",
+    "ButtonSet",
+    "ButtonSizes",
+    "ButtonSkeleton",
+    "ButtonTooltipAlignments",
+    "ButtonTooltipPositions",
+    "Callout",
+    "Checkbox",
+    "CheckboxGroup",
+    "CheckboxSkeleton",
+    "ClassPrefix",
+    "ClickableTile",
+    "Coachmark",
+    "CoachmarkBeacon",
+    "CoachmarkTagline",
+    "CodeSnippet",
+    "CodeSnippetSkeleton",
+    "Column",
+    "ColumnHang",
+    "ComboBox",
+    "ComboButton",
+    "ComposedModal",
+    "ComposedModalPresence",
+    "ConditionBuilder",
+    "ConditionBuilderContext",
+    "ContainedList",
+    "ContainedListItem",
+    "Content",
+    "ContentSwitcher",
+    "ControlledPasswordInput",
+    "Copy",
+    "CopyButton",
+    "DangerButton",
+    "DataTable",
+    "DataTableSkeleton",
+    "DatePicker",
+    "DatePickerInput",
+    "DatePickerSkeleton",
+    "DefinitionTooltip",
+    "DismissibleTag",
+    "Dropdown",
+    "DropdownSkeleton",
+    "EditInPlace",
+    "ErrorBoundary",
+    "ErrorBoundaryContext",
+    "ExpandableSearch",
+    "ExpandableTile",
+    "FeatureFlags",
+    "FileUploader",
+    "FileUploaderButton",
+    "FileUploaderDropContainer",
+    "FileUploaderItem",
+    "FileUploaderSkeleton",
+    "Filename",
+    "FilterableMultiSelect",
+    "FlexGrid",
+    "FluidComboBox",
+    "FluidComboBoxSkeleton",
+    "FluidDatePicker",
+    "FluidDatePickerInput",
+    "FluidDatePickerSkeleton",
+    "FluidDropdown",
+    "FluidDropdownSkeleton",
+    "FluidForm",
+    "FluidMultiSelect",
+    "FluidMultiSelectSkeleton",
+    "FluidNumberInput",
+    "FluidNumberInputSkeleton",
+    "FluidPasswordInput",
+    "FluidSearch",
+    "FluidSearchSkeleton",
+    "FluidSelect",
+    "FluidSelectSkeleton",
+    "FluidTextArea",
+    "FluidTextAreaSkeleton",
+    "FluidTextInput",
+    "FluidTextInputSkeleton",
+    "FluidTimePicker",
+    "FluidTimePickerSelect",
+    "FluidTimePickerSkeleton",
+    "Form",
+    "FormContext",
+    "FormGroup",
+    "FormItem",
+    "FormLabel",
+    "FullPageError",
+    "GlobalTheme",
+    "Grid",
+    "GridSettings",
+    "HStack",
+    "Header",
+    "HeaderContainer",
+    "HeaderGlobalAction",
+    "HeaderGlobalBar",
+    "HeaderMenu",
+    "HeaderMenuButton",
+    "HeaderMenuItem",
+    "HeaderName",
+    "HeaderNavigation",
+    "HeaderPanel",
+    "HeaderSideNavItems",
+    "Heading",
+    "IconButton",
+    "IconButtonKinds",
+    "IconSkeleton",
+    "IconSwitch",
+    "IconTab",
+    "IdPrefix",
+    "InlineCheckbox",
+    "InlineLoading",
+    "InlineNotification",
+    "InterstitialScreen",
+    "InterstitialScreenView",
+    "Layer",
+    "Link",
+    "ListItem",
+    "Loading",
+    "Menu",
+    "MenuButton",
+    "MenuItem",
+    "MenuItemDivider",
+    "MenuItemGroup",
+    "MenuItemRadioGroup",
+    "MenuItemSelectable",
+    "Modal",
+    "ModalBody",
+    "ModalFooter",
+    "ModalHeader",
+    "ModalPresence",
+    "ModalWrapper",
+    "MultiSelect",
+    "NotificationActionButton",
+    "NotificationButton",
+    "NotificationsPanel",
+    "NumberInput",
+    "NumberInputSkeleton",
+    "OperationalTag",
+    "OptionsTile",
+    "OrderedList",
+    "OverflowMenu",
+    "OverflowMenuItem",
+    "PageHeader",
+    "PageHeaderBreadcrumbBar",
+    "PageHeaderBreadcrumbOverflow",
+    "PageHeaderBreadcrumbPageActions",
+    "PageHeaderContent",
+    "PageHeaderContentPageActions",
+    "PageHeaderContentText",
+    "PageHeaderHeroImage",
+    "PageHeaderScrollButton",
+    "PageHeaderTabBar",
+    "PageHeaderTagOverflow",
+    "PageHeaderTitleBreadcrumb",
+    "Pagination",
+    "PaginationNav",
+    "PaginationSkeleton",
+    "PasswordInput",
+    "Popover",
+    "PopoverContent",
+    "PrefixContext",
+    "PrimaryButton",
+    "ProgressBar",
+    "ProgressIndicator",
+    "ProgressIndicatorSkeleton",
+    "ProgressStep",
+    "RadioButton",
+    "RadioButtonGroup",
+    "RadioButtonSkeleton",
+    "RadioTile",
+    "Row",
+    "ScrollGradient",
+    "Search",
+    "SearchSkeleton",
+    "SecondaryButton",
+    "Section",
+    "Select",
+    "SelectItem",
+    "SelectItemGroup",
+    "SelectSkeleton",
+    "SelectableTag",
+    "SelectableTile",
+    "SideNav",
+    "SideNavDetails",
+    "SideNavDivider",
+    "SideNavFooter",
+    "SideNavHeader",
+    "SideNavIcon",
+    "SideNavItem",
+    "SideNavItems",
+    "SideNavLink",
+    "SideNavLinkText",
+    "SideNavMenu",
+    "SideNavMenuItem",
+    "SideNavSwitcher",
+    "SidePanel",
+    "SkeletonIcon",
+    "SkeletonPlaceholder",
+    "SkeletonText",
+    "SkipToContent",
+    "Slider",
+    "SliderSkeleton",
+    "Stack",
+    "StackProvider",
+    "StaticNotification",
+    "StructuredListBody",
+    "StructuredListCell",
+    "StructuredListHead",
+    "StructuredListInput",
+    "StructuredListRow",
+    "StructuredListSkeleton",
+    "StructuredListWrapper",
+    "Switch",
+    "Switcher",
+    "SwitcherDivider",
+    "SwitcherItem",
+    "Tab",
+    "TabContent",
+    "TabList",
+    "TabListVertical",
+    "TabPanel",
+    "TabPanels",
+    "Table",
+    "TableActionList",
+    "TableBatchAction",
+    "TableBatchActions",
+    "TableBody",
+    "TableCell",
+    "TableContainer",
+    "TableDecoratorRow",
+    "TableExpandHeader",
+    "TableExpandRow",
+    "TableExpandedRow",
+    "TableHead",
+    "TableHeader",
+    "TableRow",
+    "TableSelectAll",
+    "TableSelectRow",
+    "TableSlugRow",
+    "TableToolbar",
+    "TableToolbarAction",
+    "TableToolbarContent",
+    "TableToolbarMenu",
+    "TableToolbarSearch",
+    "Tabs",
+    "TabsSkeleton",
+    "TabsVertical",
+    "Tag",
+    "TagSkeleton",
+    "Tearsheet",
+    "TextArea",
+    "TextAreaSkeleton",
+    "TextInput",
+    "TextInputSkeleton",
+    "Theme",
+    "ThemeContext",
+    "Tile",
+    "TileAboveTheFoldContent",
+    "TileBelowTheFoldContent",
+    "TileGroup",
+    "TimePicker",
+    "TimePickerSelect",
+    "ToastNotification",
+    "Toggle",
+    "ToggleSkeleton",
+    "ToggleSmallSkeleton",
+    "Toggletip",
+    "ToggletipActions",
+    "ToggletipButton",
+    "ToggletipContent",
+    "ToggletipLabel",
+    "Tooltip",
+    "TreeNode",
+    "TreeView",
+    "TruncatedText",
+    "UnorderedList",
+    "UserAvatar",
+    "VStack",
+    "getEmptyState",
+    "module.exports",
+    "preview_FeatureFlags",
+    "preview_Layout",
+    "preview_LayoutDirection",
+    "preview_OverflowMenuV2",
+    "preview_Text",
+    "preview_TextDirection",
+    "preview__AiSkeletonIcon",
+    "preview__AiSkeletonPlaceholder",
+    "preview__AiSkeletonText",
+    "preview__BigNumber",
+    "preview__BigNumberSkeleton",
+    "preview__Card",
+    "preview__ChatButton",
+    "preview__ChatButtonSkeleton",
+    "preview__DatePicker",
+    "preview__Dialog",
+    "preview__FluidComboBox",
+    "preview__FluidComboBoxSkeleton",
+    "preview__FluidDatePicker",
+    "preview__FluidDatePickerInput",
+    "preview__FluidDatePickerSkeleton",
+    "preview__FluidDropdown",
+    "preview__FluidDropdownSkeleton",
+    "preview__FluidMultiSelect",
+    "preview__FluidMultiSelectSkeleton",
+    "preview__FluidNumberInput",
+    "preview__FluidNumberInputSkeleton",
+    "preview__FluidSearch",
+    "preview__FluidSearchSkeleton",
+    "preview__FluidSelect",
+    "preview__FluidSelectSkeleton",
+    "preview__FluidTextArea",
+    "preview__FluidTextAreaSkeleton",
+    "preview__FluidTextInput",
+    "preview__FluidTextInputSkeleton",
+    "preview__FluidTimePicker",
+    "preview__FluidTimePickerSelect",
+    "preview__FluidTimePickerSkeleton",
+    "preview__Guidebanner",
+    "preview__GuidebannerElement",
+    "preview__GuidebannerElementButton",
+    "preview__GuidebannerElementLink",
+    "preview__IconIndicator",
+    "preview__ShapeIndicator",
+    "preview__Slug",
+    "preview__SlugActions",
+    "preview__SlugContent",
+    "preview_useFeatureFlag",
+    "preview_useFeatureFlags",
+    "preview_useLayoutDirection",
+    "unstable_FeatureFlags",
+    "unstable_Layout",
+    "unstable_LayoutDirection",
+    "unstable_OverflowMenuV2",
+    "unstable_Text",
+    "unstable_TextDirection",
+    "unstable__AiSkeletonIcon",
+    "unstable__AiSkeletonPlaceholder",
+    "unstable__AiSkeletonText",
+    "unstable__ChatButton",
+    "unstable__ChatButtonSkeleton",
+    "unstable__FluidComboBox",
+    "unstable__FluidComboBoxSkeleton",
+    "unstable__FluidDatePicker",
+    "unstable__FluidDatePickerInput",
+    "unstable__FluidDatePickerSkeleton",
+    "unstable__FluidDropdown",
+    "unstable__FluidDropdownSkeleton",
+    "unstable__FluidMultiSelect",
+    "unstable__FluidMultiSelectSkeleton",
+    "unstable__FluidNumberInput",
+    "unstable__FluidNumberInputSkeleton",
+    "unstable__FluidSearch",
+    "unstable__FluidSearchSkeleton",
+    "unstable__FluidSelect",
+    "unstable__FluidSelectSkeleton",
+    "unstable__FluidTextArea",
+    "unstable__FluidTextAreaSkeleton",
+    "unstable__FluidTextInput",
+    "unstable__FluidTextInputSkeleton",
+    "unstable__FluidTimePicker",
+    "unstable__FluidTimePickerSelect",
+    "unstable__FluidTimePickerSkeleton",
+    "unstable__IconIndicator",
+    "unstable__ShapeIndicator",
+    "unstable__Slug",
+    "unstable__SlugActions",
+    "unstable__SlugContent",
+    "unstable_useFeatureFlag",
+    "unstable_useFeatureFlags",
+    "unstable_useLayoutDirection",
+    "useContextMenu",
+    "useFeatureFlag",
+    "useFeatureFlags",
+    "useIdPrefix",
+    "useLayer",
+    "usePrefersDarkScheme",
+    "usePrefix",
+    "useStackContext",
+    "useTheme",
+    "validateNumberSeparators",
+    "withComposedModalPresence",
+    "withModalPresence"
+  ],
+  "components": {
+    "AILabel": {
+      "props": [
+        "AILabelContent",
+        "aiText",
+        "aiTextLabel",
+        "align",
+        "alignmentAxisOffset",
+        "aria-label",
+        "as",
+        "autoAlign",
+        "autoAlignBoundary",
+        "backgroundToken",
+        "border",
+        "caret",
+        "children",
+        "className",
+        "defaultOpen",
+        "dropShadow",
+        "highContrast",
+        "isTabTip",
+        "kind",
+        "onRequestClose",
+        "onRevertClick",
+        "revertActive",
+        "revertLabel",
+        "size",
+        "slugLabel",
+        "textLabel"
+      ],
+      "deprecatedProps": [
+        "aiTextLabel",
+        "align",
+        "caret",
+        "slugLabel"
+      ]
+    },
+    "AILabelActions": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "AILabelContent": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "AISkeletonIcon": {
+      "props": [
+        "className",
+        "style"
+      ]
+    },
+    "AISkeletonPlaceholder": {
+      "props": [
+        "className"
+      ]
+    },
+    "AISkeletonText": {
+      "props": [
+        "className",
+        "heading",
+        "lineCount",
+        "paragraph",
+        "width"
+      ]
+    },
+    "Accordion": {
+      "props": [
+        "align",
+        "children",
+        "className",
+        "disabled",
+        "isFlush",
+        "ordered",
+        "size"
+      ]
+    },
+    "AccordionItem": {
+      "props": [
+        "aria-label",
+        "children",
+        "className",
+        "disabled",
+        "onClick",
+        "onHeadingClick",
+        "open",
+        "renderExpando",
+        "renderToggle",
+        "title"
+      ],
+      "deprecatedProps": [
+        "renderExpando"
+      ]
+    },
+    "AccordionSkeleton": {
+      "props": [
+        "align",
+        "className",
+        "count",
+        "isFlush",
+        "open"
+      ]
+    },
+    "ActionableNotification": {
+      "props": [
+        "actionButtonLabel",
+        "aria-label",
+        "ariaLabel",
+        "caption",
+        "children",
+        "className",
+        "closeOnEscape",
+        "hasFocus",
+        "hideCloseButton",
+        "inline",
+        "kind",
+        "lowContrast",
+        "onActionButtonClick",
+        "onClose",
+        "onCloseButtonClick",
+        "role",
+        "statusIconDescription",
+        "subtitle",
+        "title"
+      ],
+      "deprecatedProps": [
+        "ariaLabel",
+        "hasFocus"
+      ]
+    },
+    "AspectRatio": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "ratio"
+      ]
+    },
+    "Breadcrumb": {
+      "props": [
+        "aria-label",
+        "children",
+        "className",
+        "noTrailingSlash",
+        "size"
+      ]
+    },
+    "BreadcrumbItem": {
+      "props": [
+        "aria-current",
+        "children",
+        "className",
+        "href",
+        "isCurrentPage"
+      ]
+    },
+    "BreadcrumbSkeleton": {
+      "props": [
+        "className",
+        "items",
+        "noTrailingSlash",
+        "size"
+      ]
+    },
+    "Button": {
+      "props": [
+        "as",
+        "autoAlign",
+        "badgeCount",
+        "children",
+        "className",
+        "dangerDescription",
+        "disabled",
+        "hasIconOnly",
+        "href",
+        "iconDescription",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "onBlur",
+        "onClick",
+        "onFocus",
+        "onMouseEnter",
+        "onMouseLeave",
+        "rel",
+        "renderIcon",
+        "role",
+        "size",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipDropShadow",
+        "tooltipHighContrast",
+        "tooltipPosition",
+        "type"
+      ]
+    },
+    "ButtonSet": {
+      "props": [
+        "children",
+        "className",
+        "fluid",
+        "stacked"
+      ]
+    },
+    "ButtonSkeleton": {
+      "props": [
+        "className",
+        "href",
+        "size",
+        "small"
+      ]
+    },
+    "Callout": {
+      "props": [
+        "actionButtonLabel",
+        "children",
+        "className",
+        "kind",
+        "lowContrast",
+        "onActionButtonClick",
+        "statusIconDescription",
+        "subtitle",
+        "title",
+        "titleId"
+      ],
+      "deprecatedProps": [
+        "kind"
+      ]
+    },
+    "Checkbox": {
+      "props": [
+        "checked",
+        "className",
+        "decorator",
+        "defaultChecked",
+        "disabled",
+        "helperText",
+        "hideLabel",
+        "id",
+        "indeterminate",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "onChange",
+        "readOnly",
+        "slug",
+        "title",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "slug"
+      ]
+    },
+    "CheckboxGroup": {
+      "props": [
+        "children",
+        "className",
+        "decorator",
+        "helperText",
+        "invalid",
+        "invalidText",
+        "legendId",
+        "legendText",
+        "orientation",
+        "readOnly",
+        "slug",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "slug"
+      ]
+    },
+    "CheckboxSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "ClassPrefix": {
+      "props": [
+        "children",
+        "prefix"
+      ]
+    },
+    "ClickableTile": {
+      "props": [
+        "children",
+        "className",
+        "clicked",
+        "decorator",
+        "disabled",
+        "hasRoundedCorners",
+        "href",
+        "light",
+        "onClick",
+        "onKeyDown",
+        "rel",
+        "renderIcon"
+      ],
+      "deprecatedProps": [
+        "light"
+      ]
+    },
+    "CodeSnippet": {
+      "props": [
+        "align",
+        "aria-label",
+        "ariaLabel",
+        "autoAlign",
+        "children",
+        "className",
+        "copyButtonDescription",
+        "copyText",
+        "disabled",
+        "feedback",
+        "feedbackTimeout",
+        "hideCopyButton",
+        "light",
+        "maxCollapsedNumberOfRows",
+        "maxExpandedNumberOfRows",
+        "minCollapsedNumberOfRows",
+        "minExpandedNumberOfRows",
+        "onClick",
+        "showLessText",
+        "showMoreText",
+        "type",
+        "wrapText"
+      ],
+      "deprecatedProps": [
+        "align",
+        "ariaLabel",
+        "light"
+      ]
+    },
+    "CodeSnippetSkeleton": {
+      "props": [
+        "className",
+        "type"
+      ]
+    },
+    "Column": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "lg",
+        "max",
+        "md",
+        "sm",
+        "span",
+        "xlg"
+      ]
+    },
+    "ColumnHang": {
+      "props": [
+        "as",
+        "children",
+        "className"
+      ]
+    },
+    "ComboBox": {
+      "props": [
+        "allowCustomValue",
+        "aria-label",
+        "ariaLabel",
+        "autoAlign",
+        "className",
+        "decorator",
+        "direction",
+        "disabled",
+        "downshiftActions",
+        "downshiftProps",
+        "helperText",
+        "id",
+        "initialSelectedItem",
+        "inputProps",
+        "invalid",
+        "invalidText",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "light",
+        "onChange",
+        "onInputChange",
+        "onToggleClick",
+        "placeholder",
+        "readOnly",
+        "selectedItem",
+        "shouldFilterItem",
+        "size",
+        "slug",
+        "titleText",
+        "translateWithId",
+        "typeahead",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "ariaLabel",
+        "light",
+        "slug"
+      ]
+    },
+    "ComboButton": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "label",
+        "menuAlignment",
+        "onClick",
+        "size",
+        "tooltipAlignment",
+        "translateWithId"
+      ],
+      "deprecatedProps": [
+        "tooltipAlignment"
+      ]
+    },
+    "ComposedModal": {
+      "props": [
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "children",
+        "className",
+        "containerClassName",
+        "danger",
+        "decorator",
+        "isFullWidth",
+        "launcherButtonRef",
+        "onClose",
+        "onKeyDown",
+        "open",
+        "preventCloseOnClickOutside",
+        "selectorPrimaryFocus",
+        "selectorsFloatingMenus",
+        "size",
+        "slug"
+      ],
+      "deprecatedProps": [
+        "slug"
+      ]
+    },
+    "ContainedList": {
+      "props": [
+        "action",
+        "children",
+        "className",
+        "isInset",
+        "kind",
+        "label",
+        "size"
+      ]
+    },
+    "ContainedListItem": {
+      "props": [
+        "action",
+        "children",
+        "className",
+        "disabled",
+        "onClick",
+        "renderIcon"
+      ]
+    },
+    "Content": {
+      "props": [
+        "children",
+        "className",
+        "tagName"
+      ]
+    },
+    "ContentSwitcher": {
+      "props": [
+        "children",
+        "className",
+        "light",
+        "lowContrast",
+        "onChange",
+        "selectedIndex",
+        "selectionMode",
+        "size"
+      ],
+      "deprecatedProps": [
+        "light"
+      ]
+    },
+    "ControlledPasswordInput": {
+      "props": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "helperText",
+        "hideLabel",
+        "hidePasswordLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "light",
+        "onChange",
+        "onClick",
+        "placeholder",
+        "showPasswordLabel",
+        "size",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "value"
+      ],
+      "deprecatedProps": [
+        "light"
+      ]
+    },
+    "Copy": {
+      "props": [
+        "align",
+        "autoAlign",
+        "children",
+        "className",
+        "feedback",
+        "feedbackTimeout",
+        "onAnimationEnd",
+        "onClick"
+      ],
+      "deprecatedProps": [
+        "align"
+      ]
+    },
+    "CopyButton": {
+      "props": [
+        "align",
+        "autoAlign",
+        "className",
+        "feedback",
+        "feedbackTimeout",
+        "iconDescription",
+        "onClick"
+      ],
+      "deprecatedProps": [
+        "align"
+      ]
+    },
+    "DataTable": {
+      "props": [
+        "children",
+        "experimentalAutoAlign",
+        "filterRows",
+        "headers",
+        "isSortable",
+        "locale",
+        "overflowMenuOnHover",
+        "radio",
+        "render",
+        "rows",
+        "size",
+        "sortRow",
+        "stickyHeader",
+        "translateWithId",
+        "useStaticWidth",
+        "useZebraStyles"
+      ],
+      "deprecatedProps": [
+        "render"
+      ]
+    },
+    "DataTableSkeleton": {
+      "props": [
+        "className",
+        "columnCount",
+        "headers",
+        "rowCount",
+        "showHeader",
+        "showToolbar",
+        "size",
+        "toolbarLabel",
+        "zebra"
+      ]
+    },
+    "DatePicker": {
+      "props": [
+        "allowInput",
+        "appendTo",
+        "children",
+        "className",
+        "closeOnSelect",
+        "dateFormat",
+        "datePickerType",
+        "disable",
+        "enable",
+        "inline",
+        "invalid",
+        "light",
+        "locale",
+        "maxDate",
+        "minDate",
+        "nextMonthAriaLabel",
+        "onChange",
+        "onClose",
+        "onOpen",
+        "parseDate",
+        "prevMonthAriaLabel",
+        "readOnly",
+        "short",
+        "value",
+        "warn"
+      ],
+      "deprecatedProps": [
+        "appendTo",
+        "disable",
+        "enable",
+        "inline",
+        "light",
+        "parseDate"
+      ]
+    },
+    "DatePickerInput": {
+      "props": [
+        "datePickerType",
+        "decorator",
+        "disabled",
+        "helperText",
+        "hideLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "onChange",
+        "onClick",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "size",
+        "slug",
+        "type",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "slug"
+      ]
+    },
+    "DatePickerSkeleton": {
+      "props": [
+        "className",
+        "hideLabel",
+        "id",
+        "range"
+      ]
+    },
+    "DefinitionTooltip": {
+      "props": [
+        "align",
+        "autoAlign",
+        "children",
+        "className",
+        "defaultOpen",
+        "definition",
+        "id",
+        "openOnHover",
+        "tooltipText",
+        "triggerClassName"
+      ],
+      "deprecatedProps": [
+        "tooltipText"
+      ]
+    },
+    "DismissibleTag": {
+      "props": [
+        "className",
+        "decorator",
+        "disabled",
+        "dismissTooltipAlignment",
+        "dismissTooltipLabel",
+        "id",
+        "onClose",
+        "renderIcon",
+        "size",
+        "slug",
+        "tagTitle",
+        "text",
+        "title",
+        "type"
+      ],
+      "deprecatedProps": [
+        "slug"
+      ]
+    },
+    "Dropdown": {
+      "props": [
+        "aria-label",
+        "ariaLabel",
+        "autoAlign",
+        "className",
+        "decorator",
+        "direction",
+        "disabled",
+        "downshiftProps",
+        "helperText",
+        "hideLabel",
+        "id",
+        "initialSelectedItem",
+        "invalid",
+        "invalidText",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "label",
+        "light",
+        "onChange",
+        "readOnly",
+        "renderSelectedItem",
+        "selectedItem",
+        "size",
+        "slug",
+        "titleText",
+        "translateWithId",
+        "type",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "ariaLabel",
+        "light",
+        "slug"
+      ]
+    },
+    "DropdownSkeleton": {
+      "props": [
+        "className",
+        "hideLabel",
+        "size"
+      ]
+    },
+    "ErrorBoundary": {
+      "props": [
+        "children",
+        "fallback"
+      ]
+    },
+    "ExpandableSearch": {
+      "props": [
+        "autoComplete",
+        "className",
+        "closeButtonLabelText",
+        "defaultValue",
+        "disabled",
+        "id",
+        "isExpanded",
+        "labelText",
+        "light",
+        "onChange",
+        "onClear",
+        "onExpand",
+        "onKeyDown",
+        "placeholder",
+        "renderIcon",
+        "role",
+        "size",
+        "tooltipAlignment",
+        "type",
+        "value"
+      ],
+      "deprecatedProps": [
+        "light",
+        "role"
+      ]
+    },
+    "ExpandableTile": {
+      "props": [
+        "children",
+        "className",
+        "decorator",
+        "expanded",
+        "hasRoundedCorners",
+        "id",
+        "light",
+        "onClick",
+        "onKeyUp",
+        "slug",
+        "tabIndex",
+        "tileCollapsedIconText",
+        "tileCollapsedLabel",
+        "tileExpandedIconText",
+        "tileExpandedLabel"
+      ],
+      "deprecatedProps": [
+        "light",
+        "slug"
+      ]
+    },
+    "FeatureFlags": {
+      "props": [
+        "children",
+        "enableDialogElement",
+        "enableEnhancedFileUploader",
+        "enableExperimentalFocusWrapWithoutSentinels",
+        "enableFocusWrapWithoutSentinels",
+        "enablePresence",
+        "enableTreeviewControllable",
+        "enableV12Autoalign",
+        "enableV12DynamicFloatingStyles",
+        "enableV12Overflowmenu",
+        "enableV12Release",
+        "enableV12TileDefaultIcons",
+        "enableV12TileRadioIcons",
+        "flags"
+      ],
+      "deprecatedProps": [
+        "flags"
+      ]
+    },
+    "FileUploader": {
+      "props": [
+        "accept",
+        "buttonKind",
+        "buttonLabel",
+        "className",
+        "disabled",
+        "filenameStatus",
+        "iconDescription",
+        "labelDescription",
+        "labelTitle",
+        "maxFileSize",
+        "multiple",
+        "name",
+        "onAddFiles",
+        "onChange",
+        "onClick",
+        "onDelete",
+        "size"
+      ]
+    },
+    "FileUploaderButton": {
+      "props": [
+        "accept",
+        "buttonKind",
+        "className",
+        "disableLabelChanges",
+        "disabled",
+        "id",
+        "labelText",
+        "multiple",
+        "name",
+        "onChange",
+        "onClick",
+        "role",
+        "size",
+        "tabIndex"
+      ],
+      "deprecatedProps": [
+        "tabIndex"
+      ]
+    },
+    "FileUploaderDropContainer": {
+      "props": [
+        "accept",
+        "className",
+        "disabled",
+        "id",
+        "labelText",
+        "maxFileSize",
+        "multiple",
+        "name",
+        "onAddFiles",
+        "onClick",
+        "pattern",
+        "required",
+        "role",
+        "tabIndex"
+      ],
+      "deprecatedProps": [
+        "role",
+        "tabIndex"
+      ]
+    },
+    "FileUploaderItem": {
+      "props": [
+        "align",
+        "autoAlign",
+        "errorBody",
+        "errorSubject",
+        "iconDescription",
+        "invalid",
+        "name",
+        "onDelete",
+        "size",
+        "status",
+        "uuid"
+      ]
+    },
+    "FileUploaderSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "Filename": {
+      "props": [
+        "aria-describedby",
+        "iconDescription",
+        "invalid",
+        "name",
+        "status",
+        "tabIndex"
+      ]
+    },
+    "FilterableMultiSelect": {
+      "props": [
+        "aria-label",
+        "ariaLabel",
+        "autoAlign",
+        "clearSelectionDescription",
+        "clearSelectionText",
+        "compareItems",
+        "decorator",
+        "direction",
+        "disabled",
+        "downshiftProps",
+        "filterItems",
+        "hideLabel",
+        "id",
+        "initialSelectedItems",
+        "inputProps",
+        "invalid",
+        "invalidText",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "light",
+        "locale",
+        "onChange",
+        "onInputValueChange",
+        "onMenuChange",
+        "open",
+        "placeholder",
+        "selectionFeedback",
+        "size",
+        "slug",
+        "sortItems",
+        "titleText",
+        "translateWithId",
+        "type",
+        "useTitleInItem",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "aria-label",
+        "ariaLabel",
+        "light",
+        "slug"
+      ]
+    },
+    "FlexGrid": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "condensed",
+        "fullWidth",
+        "narrow",
+        "withRowGap"
+      ]
+    },
+    "FluidComboBox": {
+      "props": [
+        "className",
+        "direction",
+        "disabled",
+        "id",
+        "initialSelectedItem",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "label",
+        "onChange",
+        "selectedItem",
+        "titleText",
+        "translateWithId",
+        "warn",
+        "warnText"
+      ]
+    },
+    "FluidComboBoxSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "FluidDatePicker": {
+      "props": [
+        "children",
+        "className",
+        "invalid",
+        "invalidText",
+        "readOnly",
+        "warn",
+        "warnText"
+      ]
+    },
+    "FluidDatePickerInput": {
+      "props": [
+        "datePickerType",
+        "decorator",
+        "disabled",
+        "helperText",
+        "hideLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "onChange",
+        "onClick",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "size",
+        "slug",
+        "type",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "slug"
+      ]
+    },
+    "FluidDatePickerSkeleton": {
+      "props": [
+        "className",
+        "datePickerType"
+      ]
+    },
+    "FluidDropdown": {
+      "props": [
+        "className",
+        "direction",
+        "disabled",
+        "id",
+        "initialSelectedItem",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "label",
+        "onChange",
+        "renderSelectedItem",
+        "selectedItem",
+        "titleText",
+        "translateWithId",
+        "warn",
+        "warnText"
+      ]
+    },
+    "FluidDropdownSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "FluidForm": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "FluidMultiSelect": {
+      "props": [
+        "className",
+        "clearSelectionDescription",
+        "clearSelectionText",
+        "compareItems",
+        "direction",
+        "disabled",
+        "downshiftProps",
+        "id",
+        "initialSelectedItems",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "isFilterable",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "label",
+        "locale",
+        "onChange",
+        "onInputValueChange",
+        "onMenuChange",
+        "readOnly",
+        "selectedItems",
+        "selectionFeedback",
+        "sortItems",
+        "titleText",
+        "translateWithId",
+        "useTitleInItem",
+        "warn",
+        "warnText"
+      ]
+    },
+    "FluidMultiSelectSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "FluidNumberInput": {
+      "props": [
+        "allowEmpty",
+        "className",
+        "defaultValue",
+        "disableWheel",
+        "disabled",
+        "formatOptions",
+        "iconDescription",
+        "id",
+        "inputMode",
+        "invalid",
+        "invalidText",
+        "label",
+        "locale",
+        "max",
+        "min",
+        "onChange",
+        "onClick",
+        "onKeyUp",
+        "pattern",
+        "readOnly",
+        "step",
+        "translateWithId",
+        "type",
+        "value",
+        "warn",
+        "warnText"
+      ]
+    },
+    "FluidNumberInputSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "FluidPasswordInput": {
+      "props": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "hidePasswordLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "isPassword",
+        "labelText",
+        "onChange",
+        "onClick",
+        "onTogglePasswordVisibility",
+        "placeholder",
+        "readOnly",
+        "showPasswordLabel",
+        "value",
+        "warn",
+        "warnText"
+      ]
+    },
+    "FluidSearch": {
+      "props": [
+        "autoComplete",
+        "className",
+        "closeButtonLabelText",
+        "defaultValue",
+        "disabled",
+        "id",
+        "labelText",
+        "onChange",
+        "onClear",
+        "onKeyDown",
+        "placeholder",
+        "role",
+        "type",
+        "value"
+      ]
+    },
+    "FluidSearchSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "FluidSelect": {
+      "props": [
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "onChange",
+        "readOnly",
+        "warn",
+        "warnText"
+      ]
+    },
+    "FluidSelectSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "FluidTextArea": {
+      "props": [
+        "className",
+        "cols",
+        "defaultValue",
+        "disabled",
+        "enableCounter",
+        "helperText",
+        "hideLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "light",
+        "maxCount",
+        "onChange",
+        "onClick",
+        "placeholder",
+        "readOnly",
+        "rows",
+        "translateWithId",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "light"
+      ]
+    },
+    "FluidTextAreaSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "FluidTextInput": {
+      "props": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "enableCounter",
+        "id",
+        "invalid",
+        "invalidText",
+        "isPassword",
+        "labelText",
+        "maxCount",
+        "onChange",
+        "onClick",
+        "placeholder",
+        "readOnly",
+        "translateWithId",
+        "value",
+        "warn",
+        "warnText"
+      ]
+    },
+    "FluidTextInputSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "FluidTimePicker": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "readOnly",
+        "warn",
+        "warnText"
+      ]
+    },
+    "FluidTimePickerSelect": {
+      "props": [
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "id",
+        "labelText",
+        "onChange",
+        "readOnly"
+      ]
+    },
+    "FluidTimePickerSkeleton": {
+      "props": [
+        "className",
+        "isOnlyTwo"
+      ]
+    },
+    "Form": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "FormGroup": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "invalid",
+        "legendId",
+        "legendText",
+        "message",
+        "messageText"
+      ]
+    },
+    "FormItem": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "FormLabel": {
+      "props": [
+        "children",
+        "className",
+        "id"
+      ]
+    },
+    "GlobalTheme": {
+      "props": [
+        "children",
+        "theme"
+      ]
+    },
+    "Grid": {
+      "props": [
+        "align",
+        "as",
+        "children",
+        "className",
+        "condensed",
+        "fullWidth",
+        "narrow",
+        "withRowGap"
+      ]
+    },
+    "GridSettings": {
+      "props": [
+        "children",
+        "mode",
+        "subgrid"
+      ]
+    },
+    "HStack": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "gap",
+        "orientation"
+      ]
+    },
+    "Header": {
+      "props": [
+        "aria-label",
+        "aria-labelledby",
+        "className"
+      ]
+    },
+    "HeaderContainer": {
+      "props": [
+        "isSideNavExpanded",
+        "render"
+      ]
+    },
+    "HeaderGlobalAction": {
+      "props": [
+        "aria-label",
+        "aria-labelledby",
+        "children",
+        "className",
+        "id",
+        "isActive",
+        "onClick",
+        "tooltipAlignment",
+        "tooltipDropShadow",
+        "tooltipHighContrast"
+      ]
+    },
+    "HeaderGlobalBar": {
+      "props": [
+        "className"
+      ]
+    },
+    "HeaderMenu": {
+      "props": [
+        "aria-label",
+        "aria-labelledby",
+        "className",
+        "focusRef",
+        "isActive",
+        "isCurrentPage",
+        "menuLinkName",
+        "onBlur",
+        "onClick",
+        "onKeyDown",
+        "renderMenuContent",
+        "tabIndex"
+      ],
+      "deprecatedProps": [
+        "isCurrentPage"
+      ]
+    },
+    "HeaderMenuButton": {
+      "props": [
+        "aria-label",
+        "aria-labelledby",
+        "className",
+        "isActive",
+        "isCollapsible",
+        "onClick"
+      ]
+    },
+    "HeaderMenuItem": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "element",
+        "isActive",
+        "isCurrentPage",
+        "isSideNavExpanded",
+        "role",
+        "tabIndex"
+      ],
+      "deprecatedProps": [
+        "element",
+        "isCurrentPage"
+      ]
+    },
+    "HeaderName": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "element",
+        "href",
+        "isSideNavExpanded",
+        "prefix"
+      ],
+      "deprecatedProps": [
+        "element"
+      ]
+    },
+    "HeaderNavigation": {
+      "props": [
+        "aria-label",
+        "aria-labelledby",
+        "children",
+        "className"
+      ]
+    },
+    "HeaderPanel": {
+      "props": [
+        "addFocusListeners",
+        "children",
+        "className",
+        "expanded",
+        "href",
+        "onHeaderPanelFocus"
+      ]
+    },
+    "HeaderSideNavItems": {
+      "props": [
+        "children",
+        "className",
+        "hasDivider"
+      ]
+    },
+    "Heading": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "IconButton": {
+      "props": [
+        "align",
+        "autoAlign",
+        "badgeCount",
+        "children",
+        "className",
+        "closeOnActivation",
+        "dangerDescription",
+        "defaultOpen",
+        "disabled",
+        "dropShadow",
+        "enterDelayMs",
+        "highContrast",
+        "href",
+        "isSelected",
+        "kind",
+        "label",
+        "leaveDelayMs",
+        "rel",
+        "size",
+        "target",
+        "wrapperClasses"
+      ],
+      "deprecatedProps": [
+        "align"
+      ]
+    },
+    "IconSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "IconSwitch": {
+      "props": [
+        "align",
+        "children",
+        "className",
+        "disabled",
+        "enterDelayMs",
+        "index",
+        "leaveDelayMs",
+        "name",
+        "onClick",
+        "onKeyDown",
+        "selected",
+        "size",
+        "text"
+      ]
+    },
+    "IconTab": {
+      "props": [
+        "badgeIndicator",
+        "children",
+        "className",
+        "defaultOpen",
+        "enterDelayMs",
+        "label",
+        "leaveDelayMs"
+      ]
+    },
+    "IdPrefix": {
+      "props": [
+        "children",
+        "prefix"
+      ]
+    },
+    "InlineCheckbox": {
+      "props": [
+        "aria-label",
+        "ariaLabel",
+        "checked",
+        "disabled",
+        "id",
+        "indeterminate",
+        "name",
+        "onChange",
+        "onClick",
+        "onKeyDown",
+        "title"
+      ],
+      "deprecatedProps": [
+        "ariaLabel"
+      ]
+    },
+    "InlineLoading": {
+      "props": [
+        "className",
+        "description",
+        "iconDescription",
+        "onSuccess",
+        "status",
+        "successDelay"
+      ]
+    },
+    "InlineNotification": {
+      "props": [
+        "aria-label",
+        "children",
+        "className",
+        "hideCloseButton",
+        "kind",
+        "lowContrast",
+        "onClose",
+        "onCloseButtonClick",
+        "role",
+        "statusIconDescription",
+        "subtitle",
+        "title"
+      ]
+    },
+    "Layer": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "level",
+        "withBackground"
+      ]
+    },
+    "Link": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "disabled",
+        "href",
+        "inline",
+        "renderIcon",
+        "size",
+        "visited"
+      ]
+    },
+    "ListItem": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "Loading": {
+      "props": [
+        "active",
+        "className",
+        "description",
+        "id",
+        "small",
+        "withOverlay"
+      ],
+      "deprecatedProps": [
+        "id"
+      ]
+    },
+    "Menu": {
+      "props": [
+        "backgroundToken",
+        "border",
+        "children",
+        "className",
+        "label",
+        "legacyAutoalign",
+        "menuAlignment",
+        "mode",
+        "onClose",
+        "onOpen",
+        "open",
+        "size",
+        "target",
+        "x",
+        "y"
+      ],
+      "deprecatedProps": [
+        "mode"
+      ]
+    },
+    "MenuButton": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "kind",
+        "label",
+        "menuAlignment",
+        "menuBackgroundToken",
+        "menuBorder",
+        "menuTarget",
+        "size",
+        "tabIndex"
+      ]
+    },
+    "MenuItem": {
+      "props": [
+        "children",
+        "className",
+        "dangerDescription",
+        "disabled",
+        "kind",
+        "label",
+        "onClick",
+        "renderIcon",
+        "shortcut"
+      ]
+    },
+    "MenuItemDivider": {
+      "props": [
+        "className"
+      ]
+    },
+    "MenuItemGroup": {
+      "props": [
+        "children",
+        "className",
+        "label"
+      ]
+    },
+    "MenuItemRadioGroup": {
+      "props": [
+        "className",
+        "defaultSelectedItem",
+        "itemToString",
+        "items",
+        "label",
+        "onChange",
+        "selectedItem"
+      ]
+    },
+    "MenuItemSelectable": {
+      "props": [
+        "className",
+        "defaultSelected",
+        "label",
+        "onChange",
+        "selected"
+      ]
+    },
+    "Modal": {
+      "props": [
+        "alert",
+        "aria-label",
+        "children",
+        "className",
+        "closeButtonLabel",
+        "danger",
+        "dangerDescription",
+        "decorator",
+        "hasScrollingContent",
+        "id",
+        "isFullWidth",
+        "launcherButtonRef",
+        "loadingDescription",
+        "loadingIconDescription",
+        "loadingStatus",
+        "modalAriaLabel",
+        "modalHeading",
+        "modalLabel",
+        "onKeyDown",
+        "onLoadingSuccess",
+        "onRequestClose",
+        "onRequestSubmit",
+        "onSecondarySubmit",
+        "open",
+        "passiveModal",
+        "preventCloseOnClickOutside",
+        "primaryButtonDisabled",
+        "primaryButtonText",
+        "secondaryButtonText",
+        "secondaryButtons",
+        "selectorPrimaryFocus",
+        "selectorsFloatingMenus",
+        "shouldSubmitOnEnter",
+        "size",
+        "slug"
+      ],
+      "deprecatedProps": [
+        "slug"
+      ]
+    },
+    "ModalBody": {
+      "props": [
+        "aria-label",
+        "aria-labelledby",
+        "children",
+        "className",
+        "hasForm",
+        "hasScrollingContent"
+      ]
+    },
+    "ModalFooter": {
+      "props": [
+        "children",
+        "className",
+        "closeModal",
+        "danger",
+        "dangerDescription",
+        "inputref",
+        "loadingDescription",
+        "loadingIconDescription",
+        "loadingStatus",
+        "onLoadingSuccess",
+        "onRequestClose",
+        "onRequestSubmit",
+        "primaryButtonDisabled",
+        "primaryButtonText",
+        "primaryClassName",
+        "secondaryButtonText",
+        "secondaryButtons",
+        "secondaryClassName"
+      ]
+    },
+    "ModalHeader": {
+      "props": [
+        "buttonOnClick",
+        "children",
+        "className",
+        "closeClassName",
+        "closeIconClassName",
+        "closeModal",
+        "iconDescription",
+        "label",
+        "labelClassName",
+        "title",
+        "titleClassName"
+      ]
+    },
+    "ModalWrapper": {
+      "props": [
+        "buttonTriggerClassName",
+        "buttonTriggerText",
+        "children",
+        "disabled",
+        "handleOpen",
+        "handleSubmit",
+        "id",
+        "modalBeforeContent",
+        "modalHeading",
+        "modalLabel",
+        "modalText",
+        "onKeyDown",
+        "passiveModal",
+        "preventCloseOnClickOutside",
+        "primaryButtonText",
+        "renderTriggerButtonIcon",
+        "secondaryButtonText",
+        "selectorPrimaryFocus",
+        "shouldCloseAfterSubmit",
+        "status",
+        "triggerButtonIconDescription",
+        "triggerButtonKind",
+        "withHeader"
+      ]
+    },
+    "MultiSelect": {
+      "props": [
+        "autoAlign",
+        "className",
+        "clearSelectionDescription",
+        "clearSelectionText",
+        "compareItems",
+        "decorator",
+        "direction",
+        "disabled",
+        "downshiftProps",
+        "helperText",
+        "hideLabel",
+        "id",
+        "initialSelectedItems",
+        "invalid",
+        "invalidText",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "label",
+        "light",
+        "locale",
+        "onChange",
+        "onMenuChange",
+        "open",
+        "readOnly",
+        "selectedItems",
+        "selectionFeedback",
+        "size",
+        "slug",
+        "sortItems",
+        "titleText",
+        "translateWithId",
+        "type",
+        "useTitleInItem",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "light",
+        "slug"
+      ]
+    },
+    "NotificationActionButton": {
+      "props": [
+        "children",
+        "className",
+        "inline",
+        "onClick"
+      ]
+    },
+    "NotificationButton": {
+      "props": [
+        "aria-label",
+        "ariaLabel",
+        "className",
+        "name",
+        "notificationType",
+        "renderIcon",
+        "type"
+      ],
+      "deprecatedProps": [
+        "ariaLabel"
+      ]
+    },
+    "NumberInput": {
+      "props": [
+        "allowEmpty",
+        "className",
+        "decorator",
+        "defaultValue",
+        "disableWheel",
+        "disabled",
+        "formatOptions",
+        "helperText",
+        "hideLabel",
+        "hideSteppers",
+        "iconDescription",
+        "id",
+        "inputMode",
+        "invalid",
+        "invalidText",
+        "label",
+        "light",
+        "locale",
+        "max",
+        "min",
+        "onBlur",
+        "onChange",
+        "onClick",
+        "onKeyUp",
+        "onStepperBlur",
+        "pattern",
+        "readOnly",
+        "size",
+        "slug",
+        "step",
+        "stepStartValue",
+        "translateWithId",
+        "type",
+        "validate",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "light",
+        "slug"
+      ]
+    },
+    "NumberInputSkeleton": {
+      "props": [
+        "className",
+        "hideLabel",
+        "size"
+      ]
+    },
+    "OperationalTag": {
+      "props": [
+        "className",
+        "disabled",
+        "id",
+        "renderIcon",
+        "size",
+        "text",
+        "type"
+      ]
+    },
+    "OrderedList": {
+      "props": [
+        "children",
+        "className",
+        "isExpressive",
+        "native",
+        "nested"
+      ]
+    },
+    "OverflowMenu": {
+      "props": [
+        "align",
+        "aria-label",
+        "ariaLabel",
+        "children",
+        "className",
+        "direction",
+        "flipped",
+        "focusTrap",
+        "iconClass",
+        "iconDescription",
+        "id",
+        "light",
+        "menuOffset",
+        "menuOffsetFlip",
+        "menuOptionsClass",
+        "onClick",
+        "onClose",
+        "onFocus",
+        "onKeyDown",
+        "onOpen",
+        "open",
+        "renderIcon",
+        "selectorPrimaryFocus",
+        "size"
+      ],
+      "deprecatedProps": [
+        "align",
+        "ariaLabel",
+        "light"
+      ]
+    },
+    "OverflowMenuItem": {
+      "props": [
+        "className",
+        "closeMenu",
+        "dangerDescription",
+        "disabled",
+        "handleOverflowMenuItemFocus",
+        "hasDivider",
+        "href",
+        "index",
+        "isDelete",
+        "itemText",
+        "onBlur",
+        "onClick",
+        "onFocus",
+        "onKeyDown",
+        "onKeyUp",
+        "onMouseDown",
+        "onMouseEnter",
+        "onMouseLeave",
+        "onMouseUp",
+        "requireTitle",
+        "title",
+        "wrapperClassName"
+      ]
+    },
+    "Pagination": {
+      "props": [
+        "backwardText",
+        "backwardTextTooltipPosition",
+        "className",
+        "disabled",
+        "forwardText",
+        "forwardTextTooltipPosition",
+        "id",
+        "isLastPage",
+        "itemRangeText",
+        "itemText",
+        "itemsPerPageText",
+        "onChange",
+        "page",
+        "pageInputDisabled",
+        "pageNumberText",
+        "pageRangeText",
+        "pageSelectLabelText",
+        "pageSize",
+        "pageSizeInputDisabled",
+        "pageSizes",
+        "pageText",
+        "pagesUnknown",
+        "renderPageSelect",
+        "size",
+        "totalItems"
+      ]
+    },
+    "PaginationNav": {
+      "props": [
+        "className",
+        "disableOverflow",
+        "itemsShown",
+        "loop",
+        "onChange",
+        "page",
+        "size",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "totalItems",
+        "translateWithId"
+      ]
+    },
+    "PaginationSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "PasswordInput": {
+      "props": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "helperText",
+        "hideLabel",
+        "hidePasswordLabel",
+        "id",
+        "inline",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "light",
+        "onChange",
+        "onClick",
+        "onTogglePasswordVisibility",
+        "placeholder",
+        "readOnly",
+        "showPasswordLabel",
+        "size",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "type",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "light"
+      ]
+    },
+    "Popover": {
+      "props": [
+        "align",
+        "alignmentAxisOffset",
+        "as",
+        "autoAlign",
+        "autoAlignBoundary",
+        "backgroundToken",
+        "border",
+        "caret",
+        "children",
+        "className",
+        "dropShadow",
+        "highContrast",
+        "isTabTip",
+        "onRequestClose",
+        "open"
+      ],
+      "deprecatedProps": [
+        "align",
+        "caret"
+      ]
+    },
+    "PopoverContent": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "ProgressBar": {
+      "props": [
+        "className",
+        "helperText",
+        "hideLabel",
+        "label",
+        "max",
+        "size",
+        "status",
+        "type",
+        "value"
+      ]
+    },
+    "ProgressIndicator": {
+      "props": [
+        "children",
+        "className",
+        "currentIndex",
+        "onChange",
+        "spaceEqually",
+        "vertical"
+      ]
+    },
+    "ProgressIndicatorSkeleton": {
+      "props": [
+        "className",
+        "vertical"
+      ]
+    },
+    "ProgressStep": {
+      "props": [
+        "className",
+        "complete",
+        "current",
+        "description",
+        "disabled",
+        "index",
+        "invalid",
+        "label",
+        "onClick",
+        "overflowTooltipProps",
+        "secondaryLabel",
+        "tooltipId",
+        "translateWithId"
+      ]
+    },
+    "RadioButton": {
+      "props": [
+        "checked",
+        "className",
+        "decorator",
+        "defaultChecked",
+        "disabled",
+        "hideLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelPosition",
+        "labelText",
+        "name",
+        "onChange",
+        "onClick",
+        "readOnly",
+        "required",
+        "slug",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "slug"
+      ]
+    },
+    "RadioButtonGroup": {
+      "props": [
+        "children",
+        "className",
+        "decorator",
+        "defaultSelected",
+        "disabled",
+        "helperText",
+        "invalid",
+        "invalidText",
+        "labelPosition",
+        "legendText",
+        "name",
+        "onChange",
+        "orientation",
+        "readOnly",
+        "required",
+        "slug",
+        "valueSelected",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "slug"
+      ]
+    },
+    "RadioButtonSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "RadioTile": {
+      "props": [
+        "checked",
+        "children",
+        "className",
+        "decorator",
+        "disabled",
+        "hasRoundedCorners",
+        "id",
+        "light",
+        "name",
+        "onChange",
+        "required",
+        "slug",
+        "tabIndex",
+        "value"
+      ],
+      "deprecatedProps": [
+        "light",
+        "slug"
+      ]
+    },
+    "Row": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "condensed",
+        "narrow"
+      ]
+    },
+    "Search": {
+      "props": [
+        "autoComplete",
+        "className",
+        "closeButtonLabelText",
+        "defaultValue",
+        "disabled",
+        "id",
+        "isExpanded",
+        "labelText",
+        "light",
+        "onChange",
+        "onClear",
+        "onExpand",
+        "onKeyDown",
+        "placeholder",
+        "renderIcon",
+        "role",
+        "size",
+        "tooltipAlignment",
+        "type",
+        "value"
+      ],
+      "deprecatedProps": [
+        "light",
+        "role"
+      ]
+    },
+    "SearchSkeleton": {
+      "props": [
+        "className",
+        "size",
+        "small"
+      ],
+      "deprecatedProps": [
+        "small"
+      ]
+    },
+    "Section": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "level"
+      ]
+    },
+    "Select": {
+      "props": [
+        "children",
+        "className",
+        "decorator",
+        "defaultValue",
+        "disabled",
+        "helperText",
+        "hideLabel",
+        "id",
+        "inline",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "light",
+        "noLabel",
+        "onChange",
+        "readOnly",
+        "size",
+        "slug",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "light",
+        "slug"
+      ]
+    },
+    "SelectItem": {
+      "props": [
+        "className",
+        "disabled",
+        "hidden",
+        "text",
+        "value"
+      ]
+    },
+    "SelectItemGroup": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "label"
+      ]
+    },
+    "SelectSkeleton": {
+      "props": [
+        "className",
+        "hideLabel"
+      ]
+    },
+    "SelectableTag": {
+      "props": [
+        "className",
+        "defaultSelected",
+        "disabled",
+        "id",
+        "onChange",
+        "onClick",
+        "renderIcon",
+        "selected",
+        "size",
+        "text"
+      ]
+    },
+    "SelectableTile": {
+      "props": [
+        "children",
+        "className",
+        "decorator",
+        "disabled",
+        "hasRoundedCorners",
+        "id",
+        "light",
+        "name",
+        "onChange",
+        "onClick",
+        "onKeyDown",
+        "selected",
+        "slug",
+        "tabIndex",
+        "title",
+        "value"
+      ],
+      "deprecatedProps": [
+        "light",
+        "name",
+        "slug",
+        "value"
+      ]
+    },
+    "SideNav": {
+      "props": [
+        "addFocusListeners",
+        "addMouseListeners",
+        "aria-label",
+        "aria-labelledby",
+        "className",
+        "defaultExpanded",
+        "enterDelayMs",
+        "expanded",
+        "href",
+        "isChildOfHeader",
+        "isFixedNav",
+        "isPersistent",
+        "isRail",
+        "onOverlayClick",
+        "onSideNavBlur",
+        "onToggle"
+      ]
+    },
+    "SideNavDetails": {
+      "props": [
+        "children",
+        "className",
+        "title"
+      ]
+    },
+    "SideNavDivider": {
+      "props": [
+        "className"
+      ]
+    },
+    "SideNavFooter": {
+      "props": [
+        "assistiveText",
+        "className",
+        "expanded",
+        "onToggle"
+      ]
+    },
+    "SideNavHeader": {
+      "props": [
+        "children",
+        "className",
+        "isSideNavExpanded",
+        "renderIcon"
+      ]
+    },
+    "SideNavIcon": {
+      "props": [
+        "children",
+        "className",
+        "small"
+      ]
+    },
+    "SideNavItem": {
+      "props": [
+        "children",
+        "className",
+        "large"
+      ]
+    },
+    "SideNavItems": {
+      "props": [
+        "children",
+        "className",
+        "isSideNavExpanded"
+      ]
+    },
+    "SideNavLink": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "element",
+        "isActive",
+        "isSideNavExpanded",
+        "large",
+        "renderIcon",
+        "tabIndex"
+      ],
+      "deprecatedProps": [
+        "element"
+      ]
+    },
+    "SideNavLinkText": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "SideNavMenu": {
+      "props": [
+        "children",
+        "className",
+        "defaultExpanded",
+        "isActive",
+        "isSideNavExpanded",
+        "large",
+        "renderIcon",
+        "tabIndex",
+        "title"
+      ]
+    },
+    "SideNavMenuItem": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "href",
+        "isActive"
+      ]
+    },
+    "SideNavSwitcher": {
+      "props": [
+        "className",
+        "labelText",
+        "onChange",
+        "options"
+      ]
+    },
+    "SkeletonIcon": {
+      "props": [
+        "className"
+      ]
+    },
+    "SkeletonPlaceholder": {
+      "props": [
+        "className"
+      ]
+    },
+    "SkeletonText": {
+      "props": [
+        "className",
+        "heading",
+        "lineCount",
+        "paragraph",
+        "width"
+      ]
+    },
+    "SkipToContent": {
+      "props": [
+        "children",
+        "className",
+        "href",
+        "tabIndex"
+      ]
+    },
+    "Slider": {
+      "props": [
+        "ariaLabelInput",
+        "children",
+        "className",
+        "disabled",
+        "formatLabel",
+        "hideLabel",
+        "hideTextInput",
+        "id",
+        "inputType",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "light",
+        "max",
+        "maxLabel",
+        "min",
+        "minLabel",
+        "name",
+        "onBlur",
+        "onChange",
+        "onInputKeyUp",
+        "onRelease",
+        "readOnly",
+        "required",
+        "step",
+        "stepMultiplier",
+        "translateWithId",
+        "unstable_ariaLabelInputUpper",
+        "unstable_nameUpper",
+        "unstable_valueUpper",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "light"
+      ]
+    },
+    "SliderSkeleton": {
+      "props": [
+        "ariaLabel",
+        "className",
+        "hideLabel",
+        "twoHandles",
+        "unstable_ariaLabelHandleUpper"
+      ]
+    },
+    "Stack": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "gap",
+        "orientation"
+      ]
+    },
+    "StructuredListBody": {
+      "props": [
+        "children",
+        "className",
+        "head",
+        "onKeyDown"
+      ]
+    },
+    "StructuredListCell": {
+      "props": [
+        "children",
+        "className",
+        "head",
+        "noWrap"
+      ]
+    },
+    "StructuredListHead": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "StructuredListInput": {
+      "props": [
+        "className",
+        "defaultChecked",
+        "id",
+        "name",
+        "onChange",
+        "title",
+        "value"
+      ],
+      "deprecatedProps": [
+        "defaultChecked",
+        "value"
+      ]
+    },
+    "StructuredListRow": {
+      "props": [
+        "children",
+        "className",
+        "head",
+        "id",
+        "label",
+        "onClick",
+        "onKeyDown",
+        "selection"
+      ],
+      "deprecatedProps": [
+        "label"
+      ]
+    },
+    "StructuredListSkeleton": {
+      "props": [
+        "className",
+        "rowCount"
+      ]
+    },
+    "StructuredListWrapper": {
+      "props": [
+        "aria-label",
+        "ariaLabel",
+        "children",
+        "className",
+        "isCondensed",
+        "isFlush",
+        "selectedInitialRow",
+        "selection"
+      ],
+      "deprecatedProps": [
+        "ariaLabel"
+      ]
+    },
+    "Switch": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "index",
+        "name",
+        "onClick",
+        "onKeyDown",
+        "selected",
+        "text"
+      ]
+    },
+    "Switcher": {
+      "props": [
+        "aria-label",
+        "aria-labelledby",
+        "children",
+        "className",
+        "expanded"
+      ]
+    },
+    "SwitcherDivider": {
+      "props": [
+        "className"
+      ]
+    },
+    "SwitcherItem": {
+      "props": [
+        "aria-label",
+        "aria-labelledby",
+        "children",
+        "className",
+        "handleSwitcherItemFocus",
+        "href",
+        "index",
+        "onClick",
+        "onKeyDown",
+        "rel",
+        "tabIndex",
+        "target"
+      ]
+    },
+    "Tab": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "disabled",
+        "onClick",
+        "onKeyDown",
+        "renderButton",
+        "renderIcon",
+        "secondaryLabel"
+      ]
+    },
+    "TabContent": {
+      "props": [
+        "children",
+        "className",
+        "selected"
+      ]
+    },
+    "TabList": {
+      "props": [
+        "activation",
+        "aria-label",
+        "children",
+        "className",
+        "contained",
+        "fullWidth",
+        "iconSize",
+        "leftOverflowButtonProps",
+        "light",
+        "rightOverflowButtonProps",
+        "scrollDebounceWait",
+        "scrollIntoView",
+        "size"
+      ],
+      "deprecatedProps": [
+        "light"
+      ]
+    },
+    "TabListVertical": {
+      "props": [
+        "activation",
+        "aria-label",
+        "children",
+        "className",
+        "size"
+      ]
+    },
+    "TabPanel": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "TabPanels": {
+      "props": [
+        "children"
+      ]
+    },
+    "Table": {
+      "props": [
+        "children",
+        "className",
+        "experimentalAutoAlign",
+        "isSortable",
+        "overflowMenuOnHover",
+        "size",
+        "stickyHeader",
+        "tabIndex",
+        "useStaticWidth",
+        "useZebraStyles"
+      ]
+    },
+    "TableActionList": {
+      "props": [
+        "className"
+      ]
+    },
+    "TableBatchAction": {
+      "props": [
+        "hasIconOnly",
+        "iconDescription",
+        "renderIcon"
+      ]
+    },
+    "TableBatchActions": {
+      "props": [
+        "children",
+        "className",
+        "onCancel",
+        "onSelectAll",
+        "shouldShowBatchActions",
+        "totalCount",
+        "totalSelected",
+        "translateWithId"
+      ]
+    },
+    "TableBody": {
+      "props": [
+        "aria-live",
+        "children",
+        "className"
+      ]
+    },
+    "TableCell": {
+      "props": [
+        "children",
+        "className",
+        "colSpan",
+        "hasAILabelHeader",
+        "headers"
+      ]
+    },
+    "TableContainer": {
+      "props": [
+        "aiEnabled",
+        "children",
+        "className",
+        "decorator",
+        "description",
+        "stickyHeader",
+        "title",
+        "useStaticWidth"
+      ]
+    },
+    "TableDecoratorRow": {
+      "props": [
+        "className",
+        "decorator"
+      ]
+    },
+    "TableExpandHeader": {
+      "props": [
+        "aria-controls",
+        "aria-label",
+        "ariaLabel",
+        "children",
+        "className",
+        "enableExpando",
+        "enableToggle",
+        "expandIconDescription",
+        "id",
+        "isExpanded",
+        "onExpand"
+      ],
+      "deprecatedProps": [
+        "enableExpando"
+      ]
+    },
+    "TableExpandRow": {
+      "props": [
+        "aria-controls",
+        "aria-label",
+        "ariaLabel",
+        "children",
+        "className",
+        "expandHeader",
+        "expandIconDescription",
+        "isExpanded",
+        "isSelected",
+        "onExpand"
+      ]
+    },
+    "TableExpandedRow": {
+      "props": [
+        "children",
+        "className",
+        "colSpan"
+      ]
+    },
+    "TableHead": {
+      "props": [
+        "className"
+      ]
+    },
+    "TableHeader": {
+      "props": [
+        "children",
+        "className",
+        "colSpan",
+        "id",
+        "isSortHeader",
+        "isSortable",
+        "onClick",
+        "scope",
+        "sortDirection",
+        "translateWithId"
+      ]
+    },
+    "TableRow": {
+      "props": [
+        "aria-controls",
+        "aria-label",
+        "ariaLabel",
+        "className",
+        "isExpanded",
+        "isSelected",
+        "onExpand"
+      ]
+    },
+    "TableSelectAll": {
+      "props": [
+        "aria-label",
+        "ariaLabel",
+        "checked",
+        "className",
+        "disabled",
+        "id",
+        "indeterminate",
+        "name",
+        "onSelect"
+      ],
+      "deprecatedProps": [
+        "ariaLabel"
+      ]
+    },
+    "TableSelectRow": {
+      "props": [
+        "aria-label",
+        "ariaLabel",
+        "checked",
+        "className",
+        "disabled",
+        "id",
+        "name",
+        "onChange",
+        "onSelect",
+        "radio"
+      ],
+      "deprecatedProps": [
+        "ariaLabel"
+      ]
+    },
+    "TableSlugRow": {
+      "props": [
+        "className",
+        "slug"
+      ]
+    },
+    "TableToolbar": {
+      "props": [
+        "aria-label",
+        "ariaLabel",
+        "children",
+        "size"
+      ],
+      "deprecatedProps": [
+        "ariaLabel"
+      ]
+    },
+    "TableToolbarAction": {
+      "props": [
+        "children",
+        "className",
+        "closeMenu",
+        "onClick"
+      ]
+    },
+    "TableToolbarContent": {
+      "props": [
+        "className"
+      ]
+    },
+    "TableToolbarMenu": {
+      "props": [
+        "children",
+        "className",
+        "iconDescription",
+        "menuOptionsClass",
+        "renderIcon",
+        "size"
+      ]
+    },
+    "TableToolbarSearch": {
+      "props": [
+        "children",
+        "className",
+        "defaultExpanded",
+        "defaultValue",
+        "disabled",
+        "expanded",
+        "id",
+        "labelText",
+        "onBlur",
+        "onChange",
+        "onClear",
+        "onExpand",
+        "onFocus",
+        "persistent",
+        "placeholder",
+        "searchContainerClass",
+        "size",
+        "tabIndex",
+        "translateWithId"
+      ]
+    },
+    "Tabs": {
+      "props": [
+        "children",
+        "defaultSelectedIndex",
+        "dismissable",
+        "onChange",
+        "onTabCloseRequest",
+        "selectedIndex"
+      ]
+    },
+    "TabsSkeleton": {
+      "props": [
+        "className",
+        "contained"
+      ]
+    },
+    "TabsVertical": {
+      "props": [
+        "children",
+        "defaultSelectedIndex",
+        "height",
+        "onChange",
+        "selectedIndex"
+      ]
+    },
+    "Tag": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "decorator",
+        "disabled",
+        "filter",
+        "id",
+        "onClose",
+        "renderIcon",
+        "size",
+        "slug",
+        "tabIndex",
+        "title",
+        "type"
+      ],
+      "deprecatedProps": [
+        "filter",
+        "onClose",
+        "slug",
+        "title"
+      ]
+    },
+    "TagSkeleton": {
+      "props": [
+        "className",
+        "size"
+      ]
+    },
+    "TextArea": {
+      "props": [
+        "className",
+        "cols",
+        "counterMode",
+        "decorator",
+        "defaultValue",
+        "disabled",
+        "enableCounter",
+        "helperText",
+        "hideLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "light",
+        "maxCount",
+        "onChange",
+        "onClick",
+        "onKeyDown",
+        "placeholder",
+        "readOnly",
+        "rows",
+        "slug",
+        "translateWithId",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "light",
+        "slug"
+      ]
+    },
+    "TextAreaSkeleton": {
+      "props": [
+        "className",
+        "hideLabel"
+      ]
+    },
+    "TextInput": {
+      "props": [
+        "className",
+        "decorator",
+        "defaultValue",
+        "disabled",
+        "enableCounter",
+        "helperText",
+        "hideLabel",
+        "id",
+        "inline",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "light",
+        "maxCount",
+        "onChange",
+        "onClick",
+        "placeholder",
+        "readOnly",
+        "size",
+        "slug",
+        "translateWithId",
+        "type",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "light",
+        "slug"
+      ]
+    },
+    "TextInputSkeleton": {
+      "props": [
+        "className",
+        "hideLabel",
+        "size"
+      ]
+    },
+    "Theme": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "theme"
+      ]
+    },
+    "Tile": {
+      "props": [
+        "children",
+        "className",
+        "decorator",
+        "hasRoundedCorners",
+        "light",
+        "slug"
+      ],
+      "deprecatedProps": [
+        "light",
+        "slug"
+      ]
+    },
+    "TileAboveTheFoldContent": {
+      "props": [
+        "children"
+      ]
+    },
+    "TileBelowTheFoldContent": {
+      "props": [
+        "children"
+      ]
+    },
+    "TileGroup": {
+      "props": [
+        "children",
+        "className",
+        "defaultSelected",
+        "disabled",
+        "legend",
+        "name",
+        "onChange",
+        "required",
+        "valueSelected"
+      ]
+    },
+    "TimePicker": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "hideLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "light",
+        "maxLength",
+        "onBlur",
+        "onChange",
+        "onClick",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "size",
+        "type",
+        "value",
+        "warning",
+        "warningText"
+      ],
+      "deprecatedProps": [
+        "light"
+      ]
+    },
+    "TimePickerSelect": {
+      "props": [
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "id"
+      ]
+    },
+    "ToastNotification": {
+      "props": [
+        "aria-label",
+        "ariaLabel",
+        "caption",
+        "children",
+        "className",
+        "hideCloseButton",
+        "kind",
+        "lowContrast",
+        "onClose",
+        "onCloseButtonClick",
+        "role",
+        "statusIconDescription",
+        "subtitle",
+        "timeout",
+        "title"
+      ],
+      "deprecatedProps": [
+        "ariaLabel"
+      ]
+    },
+    "Toggle": {
+      "props": [
+        "aria-labelledby",
+        "className",
+        "defaultToggled",
+        "disabled",
+        "hideLabel",
+        "id",
+        "labelA",
+        "labelB",
+        "labelText",
+        "onClick",
+        "onToggle",
+        "readOnly",
+        "size",
+        "toggled"
+      ]
+    },
+    "ToggleSkeleton": {
+      "props": [
+        "aria-label",
+        "className"
+      ]
+    },
+    "ToggleSmallSkeleton": {
+      "props": [
+        "aria-label",
+        "className",
+        "id",
+        "labelText"
+      ]
+    },
+    "Toggletip": {
+      "props": [
+        "align",
+        "alignmentAxisOffset",
+        "as",
+        "autoAlign",
+        "autoAlignBoundary",
+        "backgroundToken",
+        "border",
+        "caret",
+        "children",
+        "className",
+        "defaultOpen",
+        "dropShadow",
+        "highContrast",
+        "isTabTip",
+        "onRequestClose"
+      ],
+      "deprecatedProps": [
+        "align",
+        "caret"
+      ]
+    },
+    "ToggletipActions": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "ToggletipButton": {
+      "props": [
+        "children",
+        "className",
+        "label"
+      ]
+    },
+    "ToggletipContent": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "ToggletipLabel": {
+      "props": [
+        "as",
+        "children",
+        "className"
+      ]
+    },
+    "Tooltip": {
+      "props": [
+        "align",
+        "children",
+        "className",
+        "closeOnActivation",
+        "defaultOpen",
+        "description",
+        "dropShadow",
+        "enterDelayMs",
+        "highContrast",
+        "label",
+        "leaveDelayMs"
+      ]
+    },
+    "TreeNode": {
+      "props": [
+        "active",
+        "align",
+        "autoAlign",
+        "children",
+        "className",
+        "defaultIsExpanded",
+        "depth",
+        "disabled",
+        "href",
+        "id",
+        "isExpanded",
+        "label",
+        "onNodeFocusEvent",
+        "onSelect",
+        "onToggle",
+        "onTreeSelect",
+        "renderIcon",
+        "selected",
+        "value"
+      ],
+      "deprecatedProps": [
+        "active",
+        "depth",
+        "onNodeFocusEvent",
+        "onTreeSelect",
+        "selected"
+      ]
+    },
+    "TreeView": {
+      "props": [
+        "active",
+        "children",
+        "className",
+        "hideLabel",
+        "label",
+        "multiselect",
+        "onActivate",
+        "onSelect",
+        "selected",
+        "size"
+      ]
+    },
+    "UnorderedList": {
+      "props": [
+        "children",
+        "className",
+        "isExpressive",
+        "nested"
+      ]
+    },
+    "VStack": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "gap",
+        "orientation"
+      ]
+    },
+    "preview_FeatureFlags": {
+      "props": [
+        "children",
+        "enableDialogElement",
+        "enableEnhancedFileUploader",
+        "enableExperimentalFocusWrapWithoutSentinels",
+        "enableFocusWrapWithoutSentinels",
+        "enablePresence",
+        "enableTreeviewControllable",
+        "enableV12Autoalign",
+        "enableV12DynamicFloatingStyles",
+        "enableV12Overflowmenu",
+        "enableV12Release",
+        "enableV12TileDefaultIcons",
+        "enableV12TileRadioIcons",
+        "flags"
+      ],
+      "deprecatedProps": [
+        "flags"
+      ]
+    },
+    "preview_Layout": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "density",
+        "size"
+      ]
+    },
+    "preview_LayoutDirection": {
+      "props": [
+        "as",
+        "children",
+        "dir"
+      ]
+    },
+    "preview_Text": {
+      "props": [
+        "as",
+        "children",
+        "dir"
+      ]
+    },
+    "preview_TextDirection": {
+      "props": [
+        "children",
+        "dir",
+        "getTextDirection"
+      ]
+    },
+    "preview__AiSkeletonIcon": {
+      "props": [
+        "className",
+        "style"
+      ]
+    },
+    "preview__AiSkeletonPlaceholder": {
+      "props": [
+        "className"
+      ]
+    },
+    "preview__AiSkeletonText": {
+      "props": [
+        "className",
+        "heading",
+        "lineCount",
+        "paragraph",
+        "width"
+      ]
+    },
+    "preview__ChatButton": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "isQuickAction",
+        "isSelected",
+        "kind",
+        "renderIcon",
+        "size"
+      ]
+    },
+    "preview__ChatButtonSkeleton": {
+      "props": [
+        "className",
+        "size"
+      ]
+    },
+    "preview__FluidComboBox": {
+      "props": [
+        "className",
+        "direction",
+        "disabled",
+        "id",
+        "initialSelectedItem",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "label",
+        "onChange",
+        "selectedItem",
+        "titleText",
+        "translateWithId",
+        "warn",
+        "warnText"
+      ]
+    },
+    "preview__FluidComboBoxSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "preview__FluidDatePicker": {
+      "props": [
+        "children",
+        "className",
+        "invalid",
+        "invalidText",
+        "readOnly",
+        "warn",
+        "warnText"
+      ]
+    },
+    "preview__FluidDatePickerInput": {
+      "props": [
+        "datePickerType",
+        "decorator",
+        "disabled",
+        "helperText",
+        "hideLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "onChange",
+        "onClick",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "size",
+        "slug",
+        "type",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "slug"
+      ]
+    },
+    "preview__FluidDatePickerSkeleton": {
+      "props": [
+        "className",
+        "datePickerType"
+      ]
+    },
+    "preview__FluidDropdown": {
+      "props": [
+        "className",
+        "direction",
+        "disabled",
+        "id",
+        "initialSelectedItem",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "label",
+        "onChange",
+        "renderSelectedItem",
+        "selectedItem",
+        "titleText",
+        "translateWithId",
+        "warn",
+        "warnText"
+      ]
+    },
+    "preview__FluidDropdownSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "preview__FluidMultiSelect": {
+      "props": [
+        "className",
+        "clearSelectionDescription",
+        "clearSelectionText",
+        "compareItems",
+        "direction",
+        "disabled",
+        "downshiftProps",
+        "id",
+        "initialSelectedItems",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "isFilterable",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "label",
+        "locale",
+        "onChange",
+        "onInputValueChange",
+        "onMenuChange",
+        "readOnly",
+        "selectedItems",
+        "selectionFeedback",
+        "sortItems",
+        "titleText",
+        "translateWithId",
+        "useTitleInItem",
+        "warn",
+        "warnText"
+      ]
+    },
+    "preview__FluidMultiSelectSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "preview__FluidNumberInput": {
+      "props": [
+        "allowEmpty",
+        "className",
+        "defaultValue",
+        "disableWheel",
+        "disabled",
+        "formatOptions",
+        "iconDescription",
+        "id",
+        "inputMode",
+        "invalid",
+        "invalidText",
+        "label",
+        "locale",
+        "max",
+        "min",
+        "onChange",
+        "onClick",
+        "onKeyUp",
+        "pattern",
+        "readOnly",
+        "step",
+        "translateWithId",
+        "type",
+        "value",
+        "warn",
+        "warnText"
+      ]
+    },
+    "preview__FluidNumberInputSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "preview__FluidSearch": {
+      "props": [
+        "autoComplete",
+        "className",
+        "closeButtonLabelText",
+        "defaultValue",
+        "disabled",
+        "id",
+        "labelText",
+        "onChange",
+        "onClear",
+        "onKeyDown",
+        "placeholder",
+        "role",
+        "type",
+        "value"
+      ]
+    },
+    "preview__FluidSearchSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "preview__FluidSelect": {
+      "props": [
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "onChange",
+        "readOnly",
+        "warn",
+        "warnText"
+      ]
+    },
+    "preview__FluidSelectSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "preview__FluidTextArea": {
+      "props": [
+        "className",
+        "cols",
+        "defaultValue",
+        "disabled",
+        "enableCounter",
+        "helperText",
+        "hideLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "light",
+        "maxCount",
+        "onChange",
+        "onClick",
+        "placeholder",
+        "readOnly",
+        "rows",
+        "translateWithId",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "light"
+      ]
+    },
+    "preview__FluidTextAreaSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "preview__FluidTextInput": {
+      "props": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "enableCounter",
+        "id",
+        "invalid",
+        "invalidText",
+        "isPassword",
+        "labelText",
+        "maxCount",
+        "onChange",
+        "onClick",
+        "placeholder",
+        "readOnly",
+        "translateWithId",
+        "value",
+        "warn",
+        "warnText"
+      ]
+    },
+    "preview__FluidTextInputSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "preview__FluidTimePicker": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "readOnly",
+        "warn",
+        "warnText"
+      ]
+    },
+    "preview__FluidTimePickerSelect": {
+      "props": [
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "id",
+        "labelText",
+        "onChange",
+        "readOnly"
+      ]
+    },
+    "preview__FluidTimePickerSkeleton": {
+      "props": [
+        "className",
+        "isOnlyTwo"
+      ]
+    },
+    "preview__IconIndicator": {
+      "props": [
+        "align",
+        "autoAlign",
+        "className",
+        "compact",
+        "iconDescription",
+        "kind",
+        "label",
+        "size",
+        "tabIndex"
+      ]
+    },
+    "preview__ShapeIndicator": {
+      "props": [
+        "align",
+        "autoAlign",
+        "className",
+        "compact",
+        "kind",
+        "label",
+        "shapeDescription",
+        "tabIndex",
+        "textSize"
+      ]
+    },
+    "preview__Slug": {
+      "props": [
+        "AILabelContent",
+        "aiText",
+        "aiTextLabel",
+        "align",
+        "alignmentAxisOffset",
+        "aria-label",
+        "as",
+        "autoAlign",
+        "autoAlignBoundary",
+        "backgroundToken",
+        "border",
+        "caret",
+        "children",
+        "className",
+        "defaultOpen",
+        "dropShadow",
+        "highContrast",
+        "isTabTip",
+        "kind",
+        "onRequestClose",
+        "onRevertClick",
+        "revertActive",
+        "revertLabel",
+        "size",
+        "slugLabel",
+        "textLabel"
+      ],
+      "deprecatedProps": [
+        "aiTextLabel",
+        "align",
+        "caret",
+        "slugLabel"
+      ]
+    },
+    "preview__SlugActions": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "preview__SlugContent": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "unstable_FeatureFlags": {
+      "props": [
+        "children",
+        "enableDialogElement",
+        "enableEnhancedFileUploader",
+        "enableExperimentalFocusWrapWithoutSentinels",
+        "enableFocusWrapWithoutSentinels",
+        "enablePresence",
+        "enableTreeviewControllable",
+        "enableV12Autoalign",
+        "enableV12DynamicFloatingStyles",
+        "enableV12Overflowmenu",
+        "enableV12Release",
+        "enableV12TileDefaultIcons",
+        "enableV12TileRadioIcons",
+        "flags"
+      ],
+      "deprecatedProps": [
+        "flags"
+      ]
+    },
+    "unstable_Layout": {
+      "props": [
+        "as",
+        "children",
+        "className",
+        "density",
+        "size"
+      ]
+    },
+    "unstable_LayoutDirection": {
+      "props": [
+        "as",
+        "children",
+        "dir"
+      ]
+    },
+    "unstable_Text": {
+      "props": [
+        "as",
+        "children",
+        "dir"
+      ]
+    },
+    "unstable_TextDirection": {
+      "props": [
+        "children",
+        "dir",
+        "getTextDirection"
+      ]
+    },
+    "unstable__AiSkeletonIcon": {
+      "props": [
+        "className",
+        "style"
+      ]
+    },
+    "unstable__AiSkeletonPlaceholder": {
+      "props": [
+        "className"
+      ]
+    },
+    "unstable__AiSkeletonText": {
+      "props": [
+        "className",
+        "heading",
+        "lineCount",
+        "paragraph",
+        "width"
+      ]
+    },
+    "unstable__ChatButton": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "isQuickAction",
+        "isSelected",
+        "kind",
+        "renderIcon",
+        "size"
+      ]
+    },
+    "unstable__ChatButtonSkeleton": {
+      "props": [
+        "className",
+        "size"
+      ]
+    },
+    "unstable__FluidComboBox": {
+      "props": [
+        "className",
+        "direction",
+        "disabled",
+        "id",
+        "initialSelectedItem",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "label",
+        "onChange",
+        "selectedItem",
+        "titleText",
+        "translateWithId",
+        "warn",
+        "warnText"
+      ]
+    },
+    "unstable__FluidComboBoxSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "unstable__FluidDatePicker": {
+      "props": [
+        "children",
+        "className",
+        "invalid",
+        "invalidText",
+        "readOnly",
+        "warn",
+        "warnText"
+      ]
+    },
+    "unstable__FluidDatePickerInput": {
+      "props": [
+        "datePickerType",
+        "decorator",
+        "disabled",
+        "helperText",
+        "hideLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "onChange",
+        "onClick",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "size",
+        "slug",
+        "type",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "slug"
+      ]
+    },
+    "unstable__FluidDatePickerSkeleton": {
+      "props": [
+        "className",
+        "datePickerType"
+      ]
+    },
+    "unstable__FluidDropdown": {
+      "props": [
+        "className",
+        "direction",
+        "disabled",
+        "id",
+        "initialSelectedItem",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "label",
+        "onChange",
+        "renderSelectedItem",
+        "selectedItem",
+        "titleText",
+        "translateWithId",
+        "warn",
+        "warnText"
+      ]
+    },
+    "unstable__FluidDropdownSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "unstable__FluidMultiSelect": {
+      "props": [
+        "className",
+        "clearSelectionDescription",
+        "clearSelectionText",
+        "compareItems",
+        "direction",
+        "disabled",
+        "downshiftProps",
+        "id",
+        "initialSelectedItems",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "isFilterable",
+        "itemToElement",
+        "itemToString",
+        "items",
+        "label",
+        "locale",
+        "onChange",
+        "onInputValueChange",
+        "onMenuChange",
+        "readOnly",
+        "selectedItems",
+        "selectionFeedback",
+        "sortItems",
+        "titleText",
+        "translateWithId",
+        "useTitleInItem",
+        "warn",
+        "warnText"
+      ]
+    },
+    "unstable__FluidMultiSelectSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "unstable__FluidNumberInput": {
+      "props": [
+        "allowEmpty",
+        "className",
+        "defaultValue",
+        "disableWheel",
+        "disabled",
+        "formatOptions",
+        "iconDescription",
+        "id",
+        "inputMode",
+        "invalid",
+        "invalidText",
+        "label",
+        "locale",
+        "max",
+        "min",
+        "onChange",
+        "onClick",
+        "onKeyUp",
+        "pattern",
+        "readOnly",
+        "step",
+        "translateWithId",
+        "type",
+        "value",
+        "warn",
+        "warnText"
+      ]
+    },
+    "unstable__FluidNumberInputSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "unstable__FluidSearch": {
+      "props": [
+        "autoComplete",
+        "className",
+        "closeButtonLabelText",
+        "defaultValue",
+        "disabled",
+        "id",
+        "labelText",
+        "onChange",
+        "onClear",
+        "onKeyDown",
+        "placeholder",
+        "role",
+        "type",
+        "value"
+      ]
+    },
+    "unstable__FluidSearchSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "unstable__FluidSelect": {
+      "props": [
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "onChange",
+        "readOnly",
+        "warn",
+        "warnText"
+      ]
+    },
+    "unstable__FluidSelectSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "unstable__FluidTextArea": {
+      "props": [
+        "className",
+        "cols",
+        "defaultValue",
+        "disabled",
+        "enableCounter",
+        "helperText",
+        "hideLabel",
+        "id",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "light",
+        "maxCount",
+        "onChange",
+        "onClick",
+        "placeholder",
+        "readOnly",
+        "rows",
+        "translateWithId",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "deprecatedProps": [
+        "light"
+      ]
+    },
+    "unstable__FluidTextAreaSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "unstable__FluidTextInput": {
+      "props": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "enableCounter",
+        "id",
+        "invalid",
+        "invalidText",
+        "isPassword",
+        "labelText",
+        "maxCount",
+        "onChange",
+        "onClick",
+        "placeholder",
+        "readOnly",
+        "translateWithId",
+        "value",
+        "warn",
+        "warnText"
+      ]
+    },
+    "unstable__FluidTextInputSkeleton": {
+      "props": [
+        "className"
+      ]
+    },
+    "unstable__FluidTimePicker": {
+      "props": [
+        "children",
+        "className",
+        "disabled",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "readOnly",
+        "warn",
+        "warnText"
+      ]
+    },
+    "unstable__FluidTimePickerSelect": {
+      "props": [
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "id",
+        "labelText",
+        "onChange",
+        "readOnly"
+      ]
+    },
+    "unstable__FluidTimePickerSkeleton": {
+      "props": [
+        "className",
+        "isOnlyTwo"
+      ]
+    },
+    "unstable__IconIndicator": {
+      "props": [
+        "align",
+        "autoAlign",
+        "className",
+        "compact",
+        "iconDescription",
+        "kind",
+        "label",
+        "size",
+        "tabIndex"
+      ]
+    },
+    "unstable__ShapeIndicator": {
+      "props": [
+        "align",
+        "autoAlign",
+        "className",
+        "compact",
+        "kind",
+        "label",
+        "shapeDescription",
+        "tabIndex",
+        "textSize"
+      ]
+    },
+    "unstable__Slug": {
+      "props": [
+        "AILabelContent",
+        "aiText",
+        "aiTextLabel",
+        "align",
+        "alignmentAxisOffset",
+        "aria-label",
+        "as",
+        "autoAlign",
+        "autoAlignBoundary",
+        "backgroundToken",
+        "border",
+        "caret",
+        "children",
+        "className",
+        "defaultOpen",
+        "dropShadow",
+        "highContrast",
+        "isTabTip",
+        "kind",
+        "onRequestClose",
+        "onRevertClick",
+        "revertActive",
+        "revertLabel",
+        "size",
+        "slugLabel",
+        "textLabel"
+      ],
+      "deprecatedProps": [
+        "aiTextLabel",
+        "align",
+        "caret",
+        "slugLabel"
+      ]
+    },
+    "unstable__SlugActions": {
+      "props": [
+        "children",
+        "className"
+      ]
+    },
+    "unstable__SlugContent": {
+      "props": [
+        "children",
+        "className"
+      ]
+    }
+  },
+  "scssModules": [
+    "scss/border-radius",
+    "scss/breakpoint",
+    "scss/carbon-utilities",
+    "scss/colors",
+    "scss/compat/theme",
+    "scss/compat/themes",
+    "scss/components",
+    "scss/components/accordion",
+    "scss/components/accordion/accordion",
+    "scss/components/action-set",
+    "scss/components/action-set/action-set",
+    "scss/components/add-select",
+    "scss/components/add-select/add-select",
+    "scss/components/ai-label",
+    "scss/components/ai-label/ai-label",
+    "scss/components/aspect-ratio",
+    "scss/components/aspect-ratio/aspect-ratio",
+    "scss/components/badge-indicator",
+    "scss/components/badge-indicator/badge-indicator",
+    "scss/components/big-number",
+    "scss/components/big-number/big-number",
+    "scss/components/breadcrumb",
+    "scss/components/breadcrumb/breadcrumb",
+    "scss/components/button",
+    "scss/components/button/button",
+    "scss/components/button/tokens",
+    "scss/components/chat-button",
+    "scss/components/chat-button/chat-button",
+    "scss/components/checkbox",
+    "scss/components/checkbox/checkbox",
+    "scss/components/coachmark",
+    "scss/components/coachmark/coachmark",
+    "scss/components/code-snippet",
+    "scss/components/code-snippet/code-snippet",
+    "scss/components/combo-box",
+    "scss/components/combo-box/combo-box",
+    "scss/components/condition-builder",
+    "scss/components/condition-builder/condition-builder",
+    "scss/components/contained-list",
+    "scss/components/contained-list/contained-list",
+    "scss/components/content-switcher",
+    "scss/components/content-switcher/content-switcher",
+    "scss/components/content-switcher/tokens",
+    "scss/components/copy-button",
+    "scss/components/copy-button/copy-button",
+    "scss/components/data-table",
+    "scss/components/data-table/action",
+    "scss/components/data-table/action/data-table-action",
+    "scss/components/data-table/data-table",
+    "scss/components/data-table/expandable",
+    "scss/components/data-table/expandable/data-table-expandable",
+    "scss/components/data-table/skeleton",
+    "scss/components/data-table/skeleton/data-table-skeleton",
+    "scss/components/data-table/sort",
+    "scss/components/data-table/sort/data-table-sort",
+    "scss/components/date-picker",
+    "scss/components/date-picker/date-picker",
+    "scss/components/dialog",
+    "scss/components/dialog/dialog",
+    "scss/components/dropdown",
+    "scss/components/dropdown/dropdown",
+    "scss/components/edit-in-place",
+    "scss/components/edit-in-place/edit-in-place",
+    "scss/components/file-uploader",
+    "scss/components/file-uploader/file-uploader",
+    "scss/components/fluid-combo-box",
+    "scss/components/fluid-combo-box/fluid-combo-box",
+    "scss/components/fluid-date-picker",
+    "scss/components/fluid-date-picker/fluid-date-picker",
+    "scss/components/fluid-dropdown",
+    "scss/components/fluid-dropdown/fluid-dropdown",
+    "scss/components/fluid-list-box",
+    "scss/components/fluid-list-box/fluid-list-box",
+    "scss/components/fluid-multiselect",
+    "scss/components/fluid-multiselect/fluid-multiselect",
+    "scss/components/fluid-number-input",
+    "scss/components/fluid-number-input/fluid-number-input",
+    "scss/components/fluid-search",
+    "scss/components/fluid-search/fluid-search",
+    "scss/components/fluid-select",
+    "scss/components/fluid-select/fluid-select",
+    "scss/components/fluid-text-area",
+    "scss/components/fluid-text-area/fluid-text-area",
+    "scss/components/fluid-text-input",
+    "scss/components/fluid-text-input/fluid-text-input",
+    "scss/components/fluid-time-picker",
+    "scss/components/fluid-time-picker/fluid-time-picker",
+    "scss/components/form",
+    "scss/components/form/form",
+    "scss/components/full-page-error",
+    "scss/components/full-page-error/full-page-error",
+    "scss/components/guidebanner",
+    "scss/components/guidebanner/guidebanner",
+    "scss/components/icon-indicator",
+    "scss/components/icon-indicator/icon-indicator",
+    "scss/components/inline-loading",
+    "scss/components/inline-loading/inline-loading",
+    "scss/components/interstitial-screen",
+    "scss/components/interstitial-screen/interstitial-screen",
+    "scss/components/link",
+    "scss/components/link/link",
+    "scss/components/list",
+    "scss/components/list-box",
+    "scss/components/list-box/list-box",
+    "scss/components/list/list",
+    "scss/components/loading",
+    "scss/components/loading/loading",
+    "scss/components/menu",
+    "scss/components/menu/menu",
+    "scss/components/modal",
+    "scss/components/modal/modal",
+    "scss/components/multiselect",
+    "scss/components/multiselect/multiselect",
+    "scss/components/notification",
+    "scss/components/notification/actionable-notification",
+    "scss/components/notification/inline-notification",
+    "scss/components/notification/toast-notification",
+    "scss/components/notification/tokens",
+    "scss/components/notifications-panel",
+    "scss/components/notifications-panel/notifications-panel",
+    "scss/components/number-input",
+    "scss/components/number-input/number-input",
+    "scss/components/options-tile",
+    "scss/components/options-tile/options-tile",
+    "scss/components/overflow-menu",
+    "scss/components/overflow-menu/overflow-menu",
+    "scss/components/page-header",
+    "scss/components/page-header/page-header-next",
+    "scss/components/pagination",
+    "scss/components/pagination-nav",
+    "scss/components/pagination-nav/pagination-nav",
+    "scss/components/pagination/pagination",
+    "scss/components/popover",
+    "scss/components/popover/popover",
+    "scss/components/progress-bar",
+    "scss/components/progress-bar/progress-bar",
+    "scss/components/progress-indicator",
+    "scss/components/progress-indicator/progress-indicator",
+    "scss/components/radio-button",
+    "scss/components/radio-button/radio-button",
+    "scss/components/resizer",
+    "scss/components/resizer/resizer",
+    "scss/components/scroll-gradient",
+    "scss/components/scroll-gradient/scroll-gradient",
+    "scss/components/search",
+    "scss/components/search/search",
+    "scss/components/select",
+    "scss/components/select/select",
+    "scss/components/side-panel",
+    "scss/components/side-panel/side-panel",
+    "scss/components/skeleton-styles",
+    "scss/components/skeleton-styles/ai-skeleton-styles",
+    "scss/components/skeleton-styles/skeleton-styles",
+    "scss/components/slider",
+    "scss/components/slider/slider",
+    "scss/components/slug",
+    "scss/components/slug/slug",
+    "scss/components/stack",
+    "scss/components/stack/stack",
+    "scss/components/structured-list",
+    "scss/components/structured-list/structured-list",
+    "scss/components/tabs",
+    "scss/components/tabs/tabs",
+    "scss/components/tag",
+    "scss/components/tag-overflow",
+    "scss/components/tag-overflow/tag-overflow",
+    "scss/components/tag/tag",
+    "scss/components/tag/tokens",
+    "scss/components/tearsheet",
+    "scss/components/tearsheet/tearsheet",
+    "scss/components/text-area",
+    "scss/components/text-area/text-area",
+    "scss/components/text-input",
+    "scss/components/text-input/text-input",
+    "scss/components/tile",
+    "scss/components/tile/tile",
+    "scss/components/time-picker",
+    "scss/components/time-picker/time-picker",
+    "scss/components/toggle",
+    "scss/components/toggle/toggle",
+    "scss/components/toggletip",
+    "scss/components/toggletip/toggletip",
+    "scss/components/tooltip",
+    "scss/components/tooltip/tooltip",
+    "scss/components/treeview",
+    "scss/components/treeview/treeview",
+    "scss/components/truncated-text",
+    "scss/components/truncated-text/truncated-text",
+    "scss/components/ui-shell",
+    "scss/components/ui-shell/content",
+    "scss/components/ui-shell/content/content",
+    "scss/components/ui-shell/header",
+    "scss/components/ui-shell/header-panel",
+    "scss/components/ui-shell/header-panel/header-panel",
+    "scss/components/ui-shell/header/header",
+    "scss/components/ui-shell/side-nav",
+    "scss/components/ui-shell/side-nav/side-nav",
+    "scss/components/ui-shell/switcher",
+    "scss/components/ui-shell/switcher/switcher",
+    "scss/components/ui-shell/ui-shell",
+    "scss/components/user-avatar",
+    "scss/components/user-avatar/user-avatar",
+    "scss/config",
+    "scss/feature-flags",
+    "scss/fonts",
+    "scss/fonts/mono",
+    "scss/fonts/sans",
+    "scss/fonts/sans-arabic",
+    "scss/fonts/sans-devanagari",
+    "scss/fonts/sans-hebrew",
+    "scss/fonts/sans-thai",
+    "scss/fonts/sans-thai-looped",
+    "scss/fonts/serif",
+    "scss/fonts/src",
+    "scss/grid",
+    "scss/grid/css-grid",
+    "scss/grid/flexbox",
+    "scss/grid/mixins",
+    "scss/layer",
+    "scss/layout",
+    "scss/motion",
+    "scss/reset",
+    "scss/spacing",
+    "scss/theme",
+    "scss/themes",
+    "scss/type",
+    "scss/type/reset",
+    "scss/utilities",
+    "scss/utilities/ai-gradient",
+    "scss/utilities/box-shadow",
+    "scss/utilities/button-reset",
+    "scss/utilities/component-reset",
+    "scss/utilities/component-tokens",
+    "scss/utilities/convert",
+    "scss/utilities/custom-property",
+    "scss/utilities/focus-outline",
+    "scss/utilities/hide-at-breakpoint",
+    "scss/utilities/high-contrast-mode",
+    "scss/utilities/keyframes",
+    "scss/utilities/layout",
+    "scss/utilities/placeholder-colors",
+    "scss/utilities/rotate",
+    "scss/utilities/skeleton",
+    "scss/utilities/text-overflow",
+    "scss/utilities/text-truncate",
+    "scss/utilities/visually-hidden",
+    "scss/utilities/z-index",
+    "scss/zone"
+  ]
+}

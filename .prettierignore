@@ -9,3 +9,8 @@ carbon-tarballs/
 yarn.lock
 .yarnrc.yml
 carbon-release.json
+
+# Generated migration inputs and data
+migration/examples/generated/
+migration/skills/*/data/
+**/v12.patch

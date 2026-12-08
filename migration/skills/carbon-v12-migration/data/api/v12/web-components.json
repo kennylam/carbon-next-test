@@ -1,0 +1,7835 @@
+{
+  "package": "@carbon/web-components",
+  "version": "3.0.0-alpha.26",
+  "manifestFormat": "custom-elements-manifest",
+  "elements": {
+    "cds-accordion": {
+      "attributes": [
+        "alignment",
+        "disabled",
+        "isflush",
+        "size"
+      ],
+      "properties": [
+        "alignment",
+        "disabled",
+        "isFlush",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-accordion-item": {
+      "attributes": [
+        "disabled",
+        "open",
+        "title"
+      ],
+      "properties": [
+        "disabled",
+        "open",
+        "title"
+      ],
+      "events": [
+        "cds-accordion-item-beingtoggled",
+        "cds-accordion-item-toggled"
+      ],
+      "slots": []
+    },
+    "cds-accordion-item-skeleton": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-accordion-skeleton": {
+      "attributes": [
+        "alignment",
+        "count",
+        "isflush",
+        "open"
+      ],
+      "properties": [
+        "alignment",
+        "count",
+        "isFlush",
+        "open"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-action-set": {
+      "attributes": [
+        "actions",
+        "button-size",
+        "disable-stacking",
+        "size"
+      ],
+      "properties": [
+        "actions",
+        "buttonSize",
+        "disableStacking",
+        "size",
+        "stacked"
+      ],
+      "events": [],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-actionable-notification": {
+      "attributes": [
+        "action-button-label",
+        "aria-label",
+        "caption",
+        "close-on-escape",
+        "has-focus",
+        "hide-close-button",
+        "inline",
+        "kind",
+        "low-contrast",
+        "open",
+        "status-icon-description",
+        "subtitle",
+        "timeout",
+        "title"
+      ],
+      "properties": [
+        "actionButtonLabel",
+        "ariaLabel",
+        "caption",
+        "closeOnEscape",
+        "hasFocus",
+        "hideCloseButton",
+        "inline",
+        "kind",
+        "lowContrast",
+        "open",
+        "statusIconDescription",
+        "subtitle",
+        "timeout",
+        "title"
+      ],
+      "events": [
+        "cds-notification-beingclosed",
+        "cds-notification-closed"
+      ],
+      "slots": [
+        "subtitle",
+        "title"
+      ]
+    },
+    "cds-actionable-notification-button": {
+      "attributes": [
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "danger-description",
+        "disabled",
+        "download",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "link-role",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "dangerDescription",
+        "disabled",
+        "download",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "linkRole",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-add-select": {
+      "attributes": [
+        "multi"
+      ],
+      "properties": [
+        "multi"
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ]
+    },
+    "cds-add-select-body": {
+      "attributes": [
+        "global-search-label",
+        "global-search-placeholder",
+        "hide-search",
+        "item-count",
+        "items-label",
+        "layout",
+        "path",
+        "search-results-title"
+      ],
+      "properties": [
+        "globalSearchLabel",
+        "globalSearchPlaceholder",
+        "hideSearch",
+        "itemCount",
+        "itemsLabel",
+        "layout",
+        "path",
+        "searchResultsTitle"
+      ],
+      "events": [
+        "cds-add-select-body-breadcrumb-click",
+        "cds-add-select-body-search"
+      ],
+      "slots": [
+        "actions",
+        "default",
+        "header",
+        "sub-header-actions"
+      ]
+    },
+    "cds-add-select-column": {
+      "attributes": [
+        "all-indeterminate",
+        "all-selected",
+        "hide-search",
+        "item-count",
+        "multi",
+        "search-label",
+        "search-placeholder",
+        "show-select-all",
+        "title"
+      ],
+      "properties": [
+        "allIndeterminate",
+        "allSelected",
+        "hideSearch",
+        "itemCount",
+        "multi",
+        "searchLabel",
+        "searchPlaceholder",
+        "showSelectAll",
+        "title"
+      ],
+      "events": [
+        "cds-add-select-column-search",
+        "cds-add-select-column-select-all"
+      ],
+      "slots": [
+        "actions",
+        "default"
+      ]
+    },
+    "cds-add-select-item-panel": {
+      "attributes": [
+        "close-icon-description",
+        "open",
+        "show-close-button",
+        "title"
+      ],
+      "properties": [
+        "closeIconDescription",
+        "item",
+        "open",
+        "showCloseButton",
+        "title"
+      ],
+      "events": [
+        "cds-add-select-item-panel-close"
+      ],
+      "slots": [
+        "default",
+        "render-item"
+      ]
+    },
+    "cds-add-select-row": {
+      "attributes": [
+        "disabled",
+        "has-children",
+        "has-item-panel",
+        "indeterminate",
+        "item-id",
+        "item-panel-icon-description",
+        "item-panel-open",
+        "parent-id",
+        "selected",
+        "skeleton",
+        "subtitle",
+        "title",
+        "value"
+      ],
+      "properties": [
+        "disabled",
+        "hasChildren",
+        "hasItemPanel",
+        "indeterminate",
+        "itemId",
+        "itemPanelIconDescription",
+        "itemPanelOpen",
+        "parentId",
+        "selected",
+        "skeleton",
+        "subtitle",
+        "title",
+        "value"
+      ],
+      "events": [
+        "cds-add-select-row-item-panel-click",
+        "cds-add-select-row-navigate",
+        "cds-add-select-row-select"
+      ],
+      "slots": [
+        "default",
+        "icon",
+        "meta"
+      ]
+    },
+    "cds-add-select-selection-summary": {
+      "attributes": [
+        "edit-icon-description",
+        "selected-item-count",
+        "show-edit-icon",
+        "title"
+      ],
+      "properties": [
+        "editIconDescription",
+        "selectedItemCount",
+        "showEditIcon",
+        "title"
+      ],
+      "events": [
+        "cds-add-select-selection-summary-edit"
+      ],
+      "slots": [
+        "default",
+        "empty-state",
+        "header",
+        "header-actions"
+      ]
+    },
+    "cds-add-select-selection-summary-item": {
+      "attributes": [
+        "hide-remove-button",
+        "remove-button-label",
+        "use-accordion"
+      ],
+      "properties": [
+        "hideRemoveButton",
+        "item",
+        "removeButtonLabel",
+        "useAccordion"
+      ],
+      "events": [
+        "cds-add-select-selection-summary-item-remove"
+      ],
+      "slots": [
+        "accordion-body",
+        "accordion-title",
+        "default",
+        "render-item"
+      ]
+    },
+    "cds-ai-label": {
+      "attributes": [
+        "ai-text",
+        "ai-text-label",
+        "alignment",
+        "alignment-axis-offset",
+        "autoalign",
+        "button-label",
+        "default-open",
+        "kind",
+        "open",
+        "previousvalue",
+        "revert-active",
+        "revert-label",
+        "size",
+        "slot"
+      ],
+      "properties": [
+        "aiText",
+        "aiTextLabel",
+        "alignment",
+        "alignmentAxisOffset",
+        "autoalign",
+        "buttonLabel",
+        "defaultOpen",
+        "kind",
+        "open",
+        "previousValue",
+        "revertActive",
+        "revertLabel",
+        "size",
+        "slot"
+      ],
+      "events": [],
+      "slots": [],
+      "deprecatedAttributes": [
+        "slot"
+      ],
+      "deprecatedProperties": [
+        "slot"
+      ]
+    },
+    "cds-ai-label-action-button": {
+      "attributes": [
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "danger-description",
+        "disabled",
+        "download",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "link-role",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "slot",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "dangerDescription",
+        "disabled",
+        "download",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "linkRole",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "slot",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-ai-skeleton-icon": {
+      "attributes": [
+        "custom-styles"
+      ],
+      "properties": [
+        "customStyles"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-ai-skeleton-placeholder": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-ai-skeleton-text": {
+      "attributes": [
+        "heading",
+        "linecount",
+        "paragraph",
+        "width"
+      ],
+      "properties": [
+        "heading",
+        "lineCount",
+        "paragraph",
+        "width"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-badge-indicator": {
+      "attributes": [
+        "count",
+        "slot"
+      ],
+      "properties": [
+        "count",
+        "slot"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-big-number": {
+      "attributes": [
+        "fraction-digits",
+        "label",
+        "loading",
+        "locale",
+        "percentage",
+        "size",
+        "total",
+        "trending",
+        "truncate",
+        "value"
+      ],
+      "properties": [
+        "fractionDigits",
+        "label",
+        "loading",
+        "locale",
+        "percentage",
+        "size",
+        "total",
+        "trending",
+        "truncate",
+        "value"
+      ],
+      "events": [],
+      "slots": [
+        "icon-button",
+        "label",
+        "trending-icon"
+      ]
+    },
+    "cds-big-number-skeleton": {
+      "attributes": [
+        "size"
+      ],
+      "properties": [
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-breadcrumb": {
+      "attributes": [
+        "no-trailing-slash",
+        "size"
+      ],
+      "properties": [
+        "noTrailingSlash",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-breadcrumb-item": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-breadcrumb-link": {
+      "attributes": [
+        "aria-current",
+        "disabled",
+        "download",
+        "href",
+        "hreflang",
+        "inline",
+        "is-currentpage",
+        "link-role",
+        "ping",
+        "rel",
+        "size",
+        "target",
+        "type",
+        "visited"
+      ],
+      "properties": [
+        "ariaCurrent",
+        "disabled",
+        "download",
+        "href",
+        "hreflang",
+        "inline",
+        "isCurrentPage",
+        "linkRole",
+        "ping",
+        "rel",
+        "size",
+        "target",
+        "type",
+        "visited"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-breadcrumb-overflow-menu": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "breadcrumb",
+        "button-class-name",
+        "close-on-activation",
+        "danger-description",
+        "data-table",
+        "defaultopen",
+        "disabled",
+        "download",
+        "enable-v12-overflowmenu",
+        "enter-delay-ms",
+        "flipped",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "index",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "label",
+        "leave-delay-ms",
+        "link-role",
+        "menu-alignment",
+        "open",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "tab-index",
+        "target",
+        "toolbar-action",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "breadcrumb",
+        "buttonClassName",
+        "closeOnActivation",
+        "dangerDescription",
+        "dataTable",
+        "defaultOpen",
+        "disabled",
+        "download",
+        "enableV12Overflowmenu",
+        "enterDelayMs",
+        "flipped",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "index",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "label",
+        "leaveDelayMs",
+        "linkRole",
+        "menuAlignment",
+        "open",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "tabIndex",
+        "target",
+        "toolbarAction",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "triggerPosition",
+        "type"
+      ],
+      "events": [
+        "focus",
+        "focusout"
+      ],
+      "slots": [
+        "icon"
+      ],
+      "deprecated": true
+    },
+    "cds-breadcrumb-skeleton": {
+      "attributes": [
+        "items",
+        "no-trailing-slash",
+        "size"
+      ],
+      "properties": [
+        "items",
+        "noTrailingSlash",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-button": {
+      "attributes": [
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "danger-description",
+        "disabled",
+        "download",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "link-role",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "dangerDescription",
+        "disabled",
+        "download",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "linkRole",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-button-set": {
+      "attributes": [
+        "stacked"
+      ],
+      "properties": [
+        "stacked"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-button-set-base": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-button-skeleton": {
+      "attributes": [
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "danger-description",
+        "disabled",
+        "download",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "link-role",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "dangerDescription",
+        "disabled",
+        "download",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "linkRole",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-callout-notification": {
+      "attributes": [
+        "action-button-label",
+        "aria-label",
+        "caption",
+        "close-on-escape",
+        "has-focus",
+        "hide-close-button",
+        "inline",
+        "kind",
+        "low-contrast",
+        "open",
+        "status-icon-description",
+        "subtitle",
+        "timeout",
+        "title",
+        "title-id"
+      ],
+      "properties": [
+        "actionButtonLabel",
+        "ariaLabel",
+        "caption",
+        "closeOnEscape",
+        "hasFocus",
+        "hideCloseButton",
+        "inline",
+        "kind",
+        "lowContrast",
+        "open",
+        "statusIconDescription",
+        "subtitle",
+        "timeout",
+        "title",
+        "titleId"
+      ],
+      "events": [
+        "cds-notification-beingclosed",
+        "cds-notification-closed"
+      ],
+      "slots": [
+        "(default)",
+        "action",
+        "subtitle",
+        "title"
+      ]
+    },
+    "cds-card": {
+      "attributes": [
+        "clickable",
+        "density",
+        "disabled",
+        "download",
+        "horizontal",
+        "href",
+        "hreflang",
+        "inline",
+        "link-role",
+        "media-position",
+        "ping",
+        "rel",
+        "size",
+        "target",
+        "type",
+        "visited"
+      ],
+      "properties": [
+        "cardContext",
+        "clickable",
+        "density",
+        "disabled",
+        "download",
+        "horizontal",
+        "href",
+        "hreflang",
+        "inline",
+        "linkRole",
+        "mediaPosition",
+        "ping",
+        "rel",
+        "size",
+        "target",
+        "type",
+        "visited"
+      ],
+      "events": [],
+      "slots": [
+        "(default)",
+        "decorator",
+        "footer-icon"
+      ]
+    },
+    "cds-card-action": {
+      "attributes": [
+        "label"
+      ],
+      "properties": [
+        "label"
+      ],
+      "events": [],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-card-actions": {
+      "attributes": [
+        "overflow-menu-label"
+      ],
+      "properties": [
+        "overflowMenuLabel"
+      ],
+      "events": [],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-card-body": {
+      "attributes": [
+        "is-flush"
+      ],
+      "properties": [
+        "isFlush"
+      ],
+      "events": [],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-card-footer": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-card-header": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": [
+        "(default)",
+        "actions",
+        "decorator",
+        "header-media"
+      ]
+    },
+    "cds-card-media": {
+      "attributes": [
+        "media-width",
+        "ratio"
+      ],
+      "properties": [
+        "mediaWidth",
+        "ratio"
+      ],
+      "events": [],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-card-title": {
+      "attributes": [
+        "description",
+        "description-truncate",
+        "label",
+        "label-truncate",
+        "max-width",
+        "title-truncate"
+      ],
+      "properties": [
+        "description",
+        "descriptionTruncate",
+        "label",
+        "labelTruncate",
+        "maxWidth",
+        "titleTruncate"
+      ],
+      "events": [],
+      "slots": [
+        "(default)",
+        "description",
+        "label",
+        "title-end",
+        "title-media",
+        "title-start"
+      ]
+    },
+    "cds-chat-button": {
+      "attributes": [
+        "disabled",
+        "is-quick-action",
+        "is-selected",
+        "kind",
+        "size"
+      ],
+      "properties": [
+        "disabled",
+        "isQuickAction",
+        "isSelected",
+        "kind",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-chat-button-skeleton": {
+      "attributes": [
+        "size"
+      ],
+      "properties": [
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-checkbox": {
+      "attributes": [
+        "checked",
+        "data-table",
+        "default-checked",
+        "disabled",
+        "helper-text",
+        "hide-checkbox",
+        "hide-label",
+        "id",
+        "indeterminate",
+        "invalid",
+        "invalid-text",
+        "label-text",
+        "name",
+        "readonly",
+        "title",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "checked",
+        "dataTable",
+        "defaultChecked",
+        "disabled",
+        "form",
+        "helperText",
+        "hideCheckbox",
+        "hideLabel",
+        "id",
+        "indeterminate",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "labels",
+        "name",
+        "readonly",
+        "title",
+        "validationMessage",
+        "validity",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-checkbox-changed"
+      ],
+      "slots": []
+    },
+    "cds-checkbox-group": {
+      "attributes": [
+        "aria-labelledby",
+        "disabled",
+        "helper-text",
+        "invalid",
+        "invalid-text",
+        "legend-id",
+        "legend-text",
+        "orientation",
+        "readonly",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "ariaLabelledBy",
+        "disabled",
+        "helperText",
+        "invalid",
+        "invalidText",
+        "legendId",
+        "legendText",
+        "orientation",
+        "readonly",
+        "warn",
+        "warnText"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-checkbox-skeleton": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-clickable-tile": {
+      "attributes": [
+        "ai-label",
+        "color-scheme",
+        "disabled",
+        "download",
+        "has-rounded-corners",
+        "href",
+        "hreflang",
+        "inline",
+        "link-role",
+        "ping",
+        "rel",
+        "size",
+        "slug",
+        "target",
+        "type",
+        "visited"
+      ],
+      "properties": [
+        "aiLabel",
+        "colorScheme",
+        "disabled",
+        "download",
+        "hasRoundedCorners",
+        "href",
+        "hreflang",
+        "inline",
+        "linkRole",
+        "ping",
+        "rel",
+        "size",
+        "slug",
+        "target",
+        "type",
+        "visited"
+      ],
+      "events": [],
+      "slots": [],
+      "deprecatedAttributes": [
+        "slug"
+      ],
+      "deprecatedProperties": [
+        "slug"
+      ]
+    },
+    "cds-coachmark": {
+      "attributes": [
+        "align",
+        "caret",
+        "drag-aria-label",
+        "dropshadow",
+        "floating",
+        "highcontrast",
+        "open",
+        "position",
+        "selector-primary-focus"
+      ],
+      "properties": [
+        "align",
+        "caret",
+        "dragAriaLabel",
+        "dropShadow",
+        "floating",
+        "highContrast",
+        "open",
+        "position",
+        "selectorPrimaryFocus"
+      ],
+      "events": [
+        "cds-coachmark-closed",
+        "cds-coachmark-opened"
+      ],
+      "slots": []
+    },
+    "cds-coachmark-beacon": {
+      "attributes": [
+        "expanded",
+        "id",
+        "kind",
+        "label"
+      ],
+      "properties": [
+        "expanded",
+        "id",
+        "kind",
+        "label"
+      ],
+      "events": [
+        "cds-coachmark-beacon-clicked"
+      ],
+      "slots": []
+    },
+    "cds-coachmark-body": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-coachmark-header": {
+      "attributes": [
+        "closeicondescription",
+        "dragicondescription"
+      ],
+      "properties": [
+        "closeIconDescription",
+        "dragIconDescription"
+      ],
+      "events": [
+        "cds-coachmark-request-close"
+      ],
+      "slots": []
+    },
+    "cds-coachmark-tagline": {
+      "attributes": [
+        "close-icon-description",
+        "open",
+        "title"
+      ],
+      "properties": [
+        "closeIconDescription",
+        "open",
+        "title"
+      ],
+      "events": [
+        "cds-coachmark-tagline-close",
+        "cds-coachmark-tagline-cta-click"
+      ],
+      "slots": []
+    },
+    "cds-code-snippet": {
+      "attributes": [
+        "copy-text",
+        "disabled",
+        "feedback",
+        "feedback-timeout",
+        "hide-copy-button",
+        "maxcollapsednumberofrows",
+        "maxexpandednumberofrows",
+        "mincollapsednumberofrows",
+        "minexpandednumberofrows",
+        "show-less-text",
+        "show-more-text",
+        "tooltip-content",
+        "type",
+        "wrap-text"
+      ],
+      "properties": [
+        "copyText",
+        "disabled",
+        "feedback",
+        "feedbackTimeout",
+        "hideCopyButton",
+        "maxCollapsedNumberOfRows",
+        "maxExpandedNumberOfRows",
+        "minCollapsedNumberOfRows",
+        "minExpandedNumberOfRows",
+        "showLessText",
+        "showMoreText",
+        "tooltipContent",
+        "type",
+        "wrapText"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-code-snippet-skeleton": {
+      "attributes": [
+        "type"
+      ],
+      "properties": [
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-column": {
+      "attributes": [
+        "lg",
+        "max",
+        "md",
+        "sm",
+        "span",
+        "xlg"
+      ],
+      "properties": [
+        "lg",
+        "max",
+        "md",
+        "sm",
+        "span",
+        "xlg"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-column-hang": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-combo-box": {
+      "attributes": [
+        "allow-custom-value",
+        "aria-label",
+        "autoalign",
+        "clear-selection-label",
+        "direction",
+        "disabled",
+        "helper-text",
+        "hide-label",
+        "input-label",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label",
+        "name",
+        "open",
+        "read-only",
+        "required",
+        "required-validity-message",
+        "should-filter-item",
+        "size",
+        "title-text",
+        "toggle-label-closed",
+        "toggle-label-open",
+        "type",
+        "typeahead",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "allowCustomValue",
+        "ariaLabel",
+        "autoalign",
+        "clearSelectionLabel",
+        "direction",
+        "disabled",
+        "form",
+        "helperText",
+        "hideLabel",
+        "inputLabel",
+        "inputProps",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "itemMatches",
+        "label",
+        "labels",
+        "name",
+        "open",
+        "readOnly",
+        "required",
+        "requiredValidityMessage",
+        "shouldFilterItem",
+        "size",
+        "titleText",
+        "toggleLabel",
+        "toggleLabelClosed",
+        "toggleLabelOpen",
+        "type",
+        "typeahead",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-combo-box-beingselected",
+        "cds-combo-box-beingtoggled",
+        "cds-combo-box-selected",
+        "cds-combo-box-toggled",
+        "cds-dropdown-beingselected",
+        "cds-dropdown-beingtoggled",
+        "cds-dropdown-selected",
+        "cds-dropdown-toggled",
+        "input",
+        "invalid"
+      ],
+      "slots": []
+    },
+    "cds-combo-box-item": {
+      "attributes": [
+        "disabled",
+        "size",
+        "value"
+      ],
+      "properties": [
+        "disabled",
+        "size",
+        "value"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-combo-button": {
+      "attributes": [
+        "disabled",
+        "label",
+        "menu-alignment",
+        "onclick",
+        "size",
+        "tooltip-alignment",
+        "tooltip-content"
+      ],
+      "properties": [
+        "disabled",
+        "label",
+        "menuAlignment",
+        "onClick",
+        "size",
+        "tooltipAlignment",
+        "tooltipContent"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-contained-list": {
+      "attributes": [
+        "is-inset",
+        "kind",
+        "label",
+        "size"
+      ],
+      "properties": [
+        "isInset",
+        "kind",
+        "label",
+        "size"
+      ],
+      "events": [],
+      "slots": [
+        "(default)",
+        "action",
+        "label"
+      ]
+    },
+    "cds-contained-list-description": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-contained-list-item": {
+      "attributes": [
+        "clickable",
+        "disabled"
+      ],
+      "properties": [
+        "clickable",
+        "disabled"
+      ],
+      "events": [
+        "cds-contained-list-item-click"
+      ],
+      "slots": [
+        "(default)",
+        "action",
+        "icon"
+      ]
+    },
+    "cds-content-switcher": {
+      "attributes": [
+        "icon",
+        "low-contrast",
+        "selected-index",
+        "selection-mode",
+        "size",
+        "value"
+      ],
+      "properties": [
+        "iconOnly",
+        "lowContrast",
+        "selectedIndex",
+        "selectionMode",
+        "size",
+        "value"
+      ],
+      "events": [
+        "cds-content-switcher-beingselected",
+        "cds-content-switcher-selected"
+      ],
+      "slots": []
+    },
+    "cds-content-switcher-item": {
+      "attributes": [
+        "align",
+        "close-on-activation",
+        "disabled",
+        "icon",
+        "low-contrast",
+        "target",
+        "value"
+      ],
+      "properties": [
+        "align",
+        "closeOnActivation",
+        "disabled",
+        "enterDelayMs",
+        "icon",
+        "leaveDelayMs",
+        "lowContrast",
+        "target",
+        "value"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-copy": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "close-on-activation",
+        "danger-description",
+        "defaultopen",
+        "disabled",
+        "download",
+        "enter-delay-ms",
+        "feedback",
+        "feedback-timeout",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "leave-delay-ms",
+        "link-role",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "closeOnActivation",
+        "dangerDescription",
+        "defaultOpen",
+        "disabled",
+        "download",
+        "enterDelayMs",
+        "feedback",
+        "feedbackTimeout",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "leaveDelayMs",
+        "linkRole",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-copy-button": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "button-class-name",
+        "disabled",
+        "feedback",
+        "feedback-timeout",
+        "icon-description",
+        "kind",
+        "size"
+      ],
+      "properties": [
+        "align",
+        "autoAlign",
+        "buttonClassName",
+        "disabled",
+        "feedback",
+        "feedbackTimeout",
+        "iconDescription",
+        "kind",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-date-picker": {
+      "attributes": [
+        "allow-input",
+        "close-on-select",
+        "date-format",
+        "disabled",
+        "enabled-range",
+        "max-date",
+        "min-date",
+        "name",
+        "open",
+        "readonly",
+        "value"
+      ],
+      "properties": [
+        "allowInput",
+        "calendar",
+        "closeOnSelect",
+        "dateFormat",
+        "disabled",
+        "enabledRange",
+        "locale",
+        "maxDate",
+        "minDate",
+        "name",
+        "open",
+        "readonly",
+        "value"
+      ],
+      "events": [
+        "cds-date-picker-changed",
+        "cds-date-picker-flatpickr-error"
+      ],
+      "slots": []
+    },
+    "cds-date-picker-input": {
+      "attributes": [
+        "color-scheme",
+        "disabled",
+        "hide-label",
+        "invalid",
+        "invalid-text",
+        "is-fluid",
+        "kind",
+        "label-text",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "short",
+        "size",
+        "type",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "colorScheme",
+        "disabled",
+        "hideLabel",
+        "input",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "kind",
+        "labelText",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "short",
+        "size",
+        "type",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-date-picker-input-skeleton": {
+      "attributes": [
+        "hide-label",
+        "kind",
+        "range"
+      ],
+      "properties": [
+        "hideLabel",
+        "kind",
+        "range"
+      ],
+      "events": [],
+      "slots": [],
+      "deprecatedAttributes": [
+        "kind"
+      ],
+      "deprecatedProperties": [
+        "kind"
+      ]
+    },
+    "cds-definition-tooltip": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "default-open",
+        "open-on-hover"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "defaultOpen",
+        "open",
+        "openOnHover"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-dialog": {
+      "attributes": [
+        "alert",
+        "aria-describedby",
+        "aria-label",
+        "aria-labelledby",
+        "loading-description",
+        "loading-icon-description",
+        "loading-status",
+        "loading-success-delay",
+        "managed-focus",
+        "modal",
+        "open",
+        "prevent-close",
+        "prevent-close-on-click-outside",
+        "role"
+      ],
+      "properties": [
+        "alert",
+        "ariaDescribedBy",
+        "ariaLabel",
+        "ariaLabelledBy",
+        "loadingDescription",
+        "loadingIconDescription",
+        "loadingStatus",
+        "loadingSuccessDelay",
+        "managedFocus",
+        "modal",
+        "open",
+        "preventClose",
+        "preventCloseOnClickOutside",
+        "role"
+      ],
+      "events": [
+        "cds-dialog-beingclosed",
+        "cds-dialog-closed",
+        "cds-dialog-on-loadingsuccess"
+      ],
+      "slots": []
+    },
+    "cds-dialog-body": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-dialog-close-button": {
+      "attributes": [
+        "close-button-label"
+      ],
+      "properties": [
+        "closeButtonLabel"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-dialog-controls": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-dialog-footer": {
+      "attributes": [
+        "has-three-buttons"
+      ],
+      "properties": [
+        "hasThreeButtons"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-dialog-footer-button": {
+      "attributes": [
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "danger-description",
+        "disabled",
+        "download",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "link-role",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "dangerDescription",
+        "disabled",
+        "download",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "linkRole",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-dialog-header": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-dialog-subtitle": {
+      "attributes": [
+        "id"
+      ],
+      "properties": [
+        "id"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-dialog-title": {
+      "attributes": [
+        "id"
+      ],
+      "properties": [
+        "id"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-dismissible-tag": {
+      "attributes": [
+        "disabled",
+        "dismiss-tooltip-alignment",
+        "dismiss-tooltip-label",
+        "filter",
+        "has-custom-icon",
+        "open",
+        "size",
+        "tag-title",
+        "text",
+        "title",
+        "type"
+      ],
+      "properties": [
+        "disabled",
+        "dismissTooltipAlignment",
+        "dismissTooltipLabel",
+        "filter",
+        "hasCustomIcon",
+        "open",
+        "size",
+        "tagTitle",
+        "text",
+        "title",
+        "type"
+      ],
+      "events": [
+        "cds-dismissible-tag-beingclosed",
+        "cds-dismissible-tag-closed",
+        "cds-tag-beingclosed",
+        "cds-tag-closed"
+      ],
+      "slots": [],
+      "deprecatedAttributes": [
+        "filter",
+        "title"
+      ],
+      "deprecatedProperties": [
+        "filter",
+        "title"
+      ]
+    },
+    "cds-dropdown": {
+      "attributes": [
+        "aria-label",
+        "autoalign",
+        "direction",
+        "disabled",
+        "helper-text",
+        "hide-label",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label",
+        "name",
+        "open",
+        "read-only",
+        "required",
+        "required-validity-message",
+        "size",
+        "title-text",
+        "toggle-label-closed",
+        "toggle-label-open",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "ariaLabel",
+        "autoalign",
+        "direction",
+        "disabled",
+        "form",
+        "helperText",
+        "hideLabel",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "label",
+        "labels",
+        "name",
+        "open",
+        "readOnly",
+        "required",
+        "requiredValidityMessage",
+        "size",
+        "titleText",
+        "toggleLabel",
+        "toggleLabelClosed",
+        "toggleLabelOpen",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-dropdown-beingselected",
+        "cds-dropdown-beingtoggled",
+        "cds-dropdown-selected",
+        "cds-dropdown-toggled",
+        "input",
+        "invalid"
+      ],
+      "slots": []
+    },
+    "cds-dropdown-item": {
+      "attributes": [
+        "disabled",
+        "size",
+        "value"
+      ],
+      "properties": [
+        "disabled",
+        "size",
+        "value"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-dropdown-skeleton": {
+      "attributes": [
+        "hide-label",
+        "size"
+      ],
+      "properties": [
+        "hideLabel",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-edit-in-place": {
+      "attributes": [
+        "cancel-label",
+        "default-value",
+        "edit-always-visible",
+        "edit-label",
+        "id",
+        "inherit-typography",
+        "invalid",
+        "invalid-text",
+        "label-text",
+        "placeholder",
+        "read-only",
+        "read-only-label",
+        "read-only-toggletip-text",
+        "save-label",
+        "size",
+        "toggletip-alignment",
+        "tooltip-alignment",
+        "value"
+      ],
+      "properties": [
+        "cancelLabel",
+        "defaultValue",
+        "editAlwaysVisible",
+        "editLabel",
+        "id",
+        "inheritTypography",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "placeholder",
+        "readOnly",
+        "readOnlyLabel",
+        "readOnlyToggleTipText",
+        "saveLabel",
+        "size",
+        "toggleTipAlignment",
+        "tooltipAlignment",
+        "value"
+      ],
+      "events": [
+        "cds-edit-in-place-blur",
+        "cds-edit-in-place-cancel",
+        "cds-edit-in-place-change",
+        "cds-edit-in-place-save"
+      ],
+      "slots": []
+    },
+    "cds-expandable-tile": {
+      "attributes": [
+        "color-scheme",
+        "expanded",
+        "has-rounded-corners",
+        "with-interactive"
+      ],
+      "properties": [
+        "colorScheme",
+        "expanded",
+        "hasRoundedCorners",
+        "withInteractive"
+      ],
+      "events": [
+        "cds-expandable-tile-beingtoggled",
+        "cds-expandable-tile-toggled"
+      ],
+      "slots": []
+    },
+    "cds-file-uploader": {
+      "attributes": [
+        "disabled",
+        "label-description",
+        "label-title"
+      ],
+      "properties": [
+        "disabled",
+        "labelDescription",
+        "labelTitle"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-file-uploader-button": {
+      "attributes": [
+        "accept",
+        "button-kind",
+        "disabled",
+        "multiple",
+        "name",
+        "size",
+        "slot"
+      ],
+      "properties": [
+        "accept",
+        "buttonKind",
+        "disabled",
+        "multiple",
+        "name",
+        "size",
+        "slot"
+      ],
+      "events": [
+        "cds-file-uploader-button-changed"
+      ],
+      "slots": []
+    },
+    "cds-file-uploader-drop-container": {
+      "attributes": [
+        "accept",
+        "disabled",
+        "multiple",
+        "name",
+        "slot"
+      ],
+      "properties": [
+        "accept",
+        "disabled",
+        "multiple",
+        "name",
+        "slot"
+      ],
+      "events": [
+        "cds-file-uploader-drop-container-changed"
+      ],
+      "slots": []
+    },
+    "cds-file-uploader-item": {
+      "attributes": [
+        "disabled",
+        "error-body",
+        "error-subject",
+        "icon-description",
+        "invalid",
+        "size",
+        "state"
+      ],
+      "properties": [
+        "disabled",
+        "errorBody",
+        "errorSubject",
+        "iconDescription",
+        "invalid",
+        "size",
+        "state"
+      ],
+      "events": [
+        "cds-file-uploader-item-beingdeleted",
+        "cds-file-uploader-item-deleted"
+      ],
+      "slots": [
+        "validity-message",
+        "validity-message-supplement"
+      ],
+      "deprecatedAttributes": [
+        "error-body"
+      ],
+      "deprecatedProperties": [
+        "errorBody"
+      ]
+    },
+    "cds-file-uploader-skeleton": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-combo-box": {
+      "attributes": [
+        "allow-custom-value",
+        "aria-label",
+        "autoalign",
+        "clear-selection-label",
+        "direction",
+        "disabled",
+        "helper-text",
+        "hide-label",
+        "input-label",
+        "invalid",
+        "invalid-text",
+        "is-condensed",
+        "isfluid",
+        "label",
+        "name",
+        "open",
+        "read-only",
+        "required",
+        "required-validity-message",
+        "should-filter-item",
+        "size",
+        "title-text",
+        "toggle-label-closed",
+        "toggle-label-open",
+        "type",
+        "typeahead",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "allowCustomValue",
+        "ariaLabel",
+        "autoalign",
+        "clearSelectionLabel",
+        "direction",
+        "disabled",
+        "form",
+        "helperText",
+        "hideLabel",
+        "inputLabel",
+        "inputProps",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "isFluid",
+        "itemMatches",
+        "label",
+        "labels",
+        "name",
+        "open",
+        "readOnly",
+        "required",
+        "requiredValidityMessage",
+        "shouldFilterItem",
+        "size",
+        "titleText",
+        "toggleLabel",
+        "toggleLabelClosed",
+        "toggleLabelOpen",
+        "type",
+        "typeahead",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-combo-box-beingselected",
+        "cds-combo-box-beingtoggled",
+        "cds-combo-box-selected",
+        "cds-combo-box-toggled",
+        "cds-dropdown-beingselected",
+        "cds-dropdown-beingtoggled",
+        "cds-dropdown-selected",
+        "cds-dropdown-toggled",
+        "input",
+        "invalid"
+      ],
+      "slots": []
+    },
+    "cds-fluid-combo-box-skeleton": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-date-picker": {
+      "attributes": [
+        "allow-input",
+        "close-on-select",
+        "date-format",
+        "disabled",
+        "enabled-range",
+        "max-date",
+        "min-date",
+        "name",
+        "open",
+        "readonly",
+        "value"
+      ],
+      "properties": [
+        "allowInput",
+        "calendar",
+        "closeOnSelect",
+        "dateFormat",
+        "disabled",
+        "enabledRange",
+        "locale",
+        "maxDate",
+        "minDate",
+        "name",
+        "open",
+        "readonly",
+        "value"
+      ],
+      "events": [
+        "cds-date-picker-changed",
+        "cds-date-picker-flatpickr-error"
+      ],
+      "slots": []
+    },
+    "cds-fluid-date-picker-input": {
+      "attributes": [
+        "color-scheme",
+        "disabled",
+        "hide-label",
+        "invalid",
+        "invalid-text",
+        "is-fluid",
+        "kind",
+        "label-text",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "short",
+        "size",
+        "type",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "colorScheme",
+        "disabled",
+        "hideLabel",
+        "input",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "kind",
+        "labelText",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "short",
+        "size",
+        "type",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-date-picker-skeleton": {
+      "attributes": [
+        "date-picker-type"
+      ],
+      "properties": [
+        "datePickerType"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-dropdown": {
+      "attributes": [
+        "aria-label",
+        "autoalign",
+        "direction",
+        "disabled",
+        "helper-text",
+        "hide-label",
+        "invalid",
+        "invalid-text",
+        "is-condensed",
+        "isfluid",
+        "label",
+        "name",
+        "open",
+        "read-only",
+        "required",
+        "required-validity-message",
+        "size",
+        "title-text",
+        "toggle-label-closed",
+        "toggle-label-open",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "ariaLabel",
+        "autoalign",
+        "direction",
+        "disabled",
+        "form",
+        "helperText",
+        "hideLabel",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "isFluid",
+        "label",
+        "labels",
+        "name",
+        "open",
+        "readOnly",
+        "required",
+        "requiredValidityMessage",
+        "size",
+        "titleText",
+        "toggleLabel",
+        "toggleLabelClosed",
+        "toggleLabelOpen",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-dropdown-beingselected",
+        "cds-dropdown-beingtoggled",
+        "cds-dropdown-selected",
+        "cds-dropdown-toggled",
+        "input",
+        "invalid"
+      ],
+      "slots": []
+    },
+    "cds-fluid-dropdown-skeleton": {
+      "attributes": [
+        "hide-label",
+        "size"
+      ],
+      "properties": [
+        "hideLabel",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-form": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-multi-select": {
+      "attributes": [
+        "aria-label",
+        "autoalign",
+        "autocomplete",
+        "clear-selection-description",
+        "clear-selection-label",
+        "clear-selection-text",
+        "direction",
+        "disabled",
+        "filterable",
+        "helper-text",
+        "hide-label",
+        "invalid",
+        "invalid-text",
+        "is-condensed",
+        "isfluid",
+        "label",
+        "locale",
+        "name",
+        "open",
+        "read-only",
+        "required",
+        "required-validity-message",
+        "select-all",
+        "selection-feedback",
+        "size",
+        "title-text",
+        "toggle-label-closed",
+        "toggle-label-open",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "ariaLabel",
+        "autoalign",
+        "autocomplete",
+        "clearSelectionDescription",
+        "clearSelectionLabel",
+        "clearSelectionText",
+        "compareItems",
+        "direction",
+        "disabled",
+        "filterable",
+        "form",
+        "helperText",
+        "hideLabel",
+        "invalid",
+        "invalidText",
+        "isCondensed",
+        "isFluid",
+        "label",
+        "labels",
+        "locale",
+        "name",
+        "open",
+        "readOnly",
+        "required",
+        "requiredValidityMessage",
+        "selectAll",
+        "selectionFeedback",
+        "size",
+        "sortItems",
+        "titleText",
+        "toggleLabel",
+        "toggleLabelClosed",
+        "toggleLabelOpen",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-dropdown-beingselected",
+        "cds-dropdown-beingtoggled",
+        "cds-dropdown-selected",
+        "cds-dropdown-toggled",
+        "cds-multi-select-beingselected",
+        "cds-multi-select-beingtoggled",
+        "cds-multi-select-selected",
+        "cds-multi-select-toggled",
+        "input",
+        "invalid"
+      ],
+      "slots": []
+    },
+    "cds-fluid-multi-select-skeleton": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-number-input": {
+      "attributes": [
+        "allow-empty",
+        "autocomplete",
+        "autofocus",
+        "decrement-button-assistive-text",
+        "default-value",
+        "disable-wheel",
+        "disabled",
+        "enable-counter",
+        "format-options",
+        "helper-text",
+        "hide-label",
+        "hide-steppers",
+        "hidepasswordlabel",
+        "icon-description",
+        "increment-button-assistive-text",
+        "inline",
+        "input-mode",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label",
+        "locale",
+        "max",
+        "max-count",
+        "min",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "show-password-visibility-toggle",
+        "showpasswordlabel",
+        "size",
+        "step",
+        "step-start-value",
+        "tooltipalignment",
+        "tooltipdirection",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "allowEmpty",
+        "autocomplete",
+        "autofocus",
+        "decrementButtonAssistiveText",
+        "defaultValue",
+        "disableWheel",
+        "disabled",
+        "enableCounter",
+        "form",
+        "formatOptions",
+        "getDecimalPlaces",
+        "helperText",
+        "hideLabel",
+        "hidePasswordLabel",
+        "hideSteppers",
+        "iconDescription",
+        "incrementButtonAssistiveText",
+        "inline",
+        "inputMode",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "maxCount",
+        "min",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "requiredValidityMessage",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle",
+        "size",
+        "step",
+        "stepStartValue",
+        "tooltipAlignment",
+        "tooltipDirection",
+        "type",
+        "validate",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-number-input",
+        "change",
+        "invalid"
+      ],
+      "slots": [
+        "helper-text",
+        "label-text",
+        "validity-message"
+      ],
+      "deprecatedAttributes": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ],
+      "deprecatedProperties": [
+        "hidePasswordLabel",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle"
+      ]
+    },
+    "cds-fluid-number-input-skeleton": {
+      "attributes": [
+        "hide-label",
+        "size"
+      ],
+      "properties": [
+        "hideLabel",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-password-input": {
+      "attributes": [
+        "autocomplete",
+        "autofocus",
+        "disabled",
+        "enable-counter",
+        "helper-text",
+        "hide-label",
+        "hide-password-label",
+        "inline",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label",
+        "max-count",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "show-password-label",
+        "show-password-visibility-toggle",
+        "size",
+        "tooltip-alignment",
+        "tooltip-position",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "autocomplete",
+        "autofocus",
+        "disabled",
+        "enableCounter",
+        "form",
+        "helperText",
+        "hideLabel",
+        "hidePasswordLabel",
+        "inline",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "label",
+        "labels",
+        "maxCount",
+        "name",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "readonly",
+        "required",
+        "requiredValidityMessage",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle",
+        "size",
+        "tooltipAlignment",
+        "tooltipDirection",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "change",
+        "invalid"
+      ],
+      "slots": [
+        "helper-text",
+        "label-text",
+        "validity-message"
+      ],
+      "deprecatedAttributes": [
+        "show-password-visibility-toggle"
+      ],
+      "deprecatedProperties": [
+        "hidePasswordLabel",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle"
+      ]
+    },
+    "cds-fluid-search": {
+      "attributes": [
+        "autocomplete",
+        "autofocus",
+        "close-button-label-text",
+        "disabled",
+        "expandable",
+        "expanded",
+        "hascustomicon",
+        "label-text",
+        "name",
+        "placeholder",
+        "role",
+        "size",
+        "type",
+        "value"
+      ],
+      "properties": [
+        "autoComplete",
+        "autofocus",
+        "closeButtonLabelText",
+        "disabled",
+        "expandable",
+        "expanded",
+        "form",
+        "hasCustomIcon",
+        "labelText",
+        "labels",
+        "name",
+        "placeholder",
+        "role",
+        "size",
+        "type",
+        "validationMessage",
+        "validity",
+        "value",
+        "willValidate"
+      ],
+      "events": [
+        "cds-search-input"
+      ],
+      "slots": []
+    },
+    "cds-fluid-search-skeleton": {
+      "attributes": [
+        "size"
+      ],
+      "properties": [
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-select": {
+      "attributes": [
+        "autofocus",
+        "disabled",
+        "helper-text",
+        "hide-label",
+        "id",
+        "inline",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label-styles-disable",
+        "label-text",
+        "multiple",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "selectedindex",
+        "size",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "autofocus",
+        "disabled",
+        "form",
+        "helperText",
+        "hideLabel",
+        "id",
+        "inline",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "labelStylesDisable",
+        "labelText",
+        "labels",
+        "length",
+        "multiple",
+        "name",
+        "options",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "requiredValidityMessage",
+        "selectedIndex",
+        "size",
+        "type",
+        "validationMessage",
+        "validity",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-select-selected"
+      ],
+      "slots": [
+        "helper-text",
+        "label-text",
+        "validity-message"
+      ]
+    },
+    "cds-fluid-select-skeleton": {
+      "attributes": [
+        "hide-label"
+      ],
+      "properties": [
+        "hideLabel"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-text-input": {
+      "attributes": [
+        "autocomplete",
+        "autofocus",
+        "disabled",
+        "enable-counter",
+        "helper-text",
+        "hide-label",
+        "hidepasswordlabel",
+        "inline",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label",
+        "max-count",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "show-password-visibility-toggle",
+        "showpasswordlabel",
+        "size",
+        "tooltipalignment",
+        "tooltipdirection",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "autocomplete",
+        "autofocus",
+        "disabled",
+        "enableCounter",
+        "form",
+        "helperText",
+        "hideLabel",
+        "hidePasswordLabel",
+        "inline",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "label",
+        "labels",
+        "maxCount",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "requiredValidityMessage",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle",
+        "size",
+        "tooltipAlignment",
+        "tooltipDirection",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "change",
+        "invalid"
+      ],
+      "slots": [
+        "helper-text",
+        "label-text",
+        "validity-message"
+      ],
+      "deprecatedAttributes": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ],
+      "deprecatedProperties": [
+        "hidePasswordLabel",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle"
+      ]
+    },
+    "cds-fluid-text-input-skeleton": {
+      "attributes": [
+        "hide-label",
+        "size"
+      ],
+      "properties": [
+        "hideLabel",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-textarea": {
+      "attributes": [
+        "autocomplete",
+        "autofocus",
+        "cols",
+        "counter-mode",
+        "disabled",
+        "enable-counter",
+        "helper-text",
+        "hide-label",
+        "hidepasswordlabel",
+        "id",
+        "inline",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label",
+        "max-count",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "rows",
+        "show-password-visibility-toggle",
+        "showpasswordlabel",
+        "size",
+        "tooltipalignment",
+        "tooltipdirection",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "autocomplete",
+        "autofocus",
+        "cols",
+        "counterMode",
+        "disabled",
+        "enableCounter",
+        "form",
+        "helperText",
+        "hideLabel",
+        "hidePasswordLabel",
+        "id",
+        "inline",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "label",
+        "labels",
+        "maxCount",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "requiredValidityMessage",
+        "rows",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle",
+        "size",
+        "tooltipAlignment",
+        "tooltipDirection",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "change",
+        "input",
+        "invalid"
+      ],
+      "slots": [
+        "helper-text",
+        "label-text",
+        "validity-message"
+      ],
+      "deprecatedAttributes": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ],
+      "deprecatedProperties": [
+        "hidePasswordLabel",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle"
+      ]
+    },
+    "cds-fluid-textarea-skeleton": {
+      "attributes": [
+        "hide-label"
+      ],
+      "properties": [
+        "hideLabel"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-fluid-time-picker": {
+      "attributes": [
+        "disabled",
+        "hide-label",
+        "invalid",
+        "invalid-text",
+        "label-text",
+        "max-length",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "size",
+        "type",
+        "validity-message",
+        "value",
+        "warning",
+        "warning-text"
+      ],
+      "properties": [
+        "disabled",
+        "form",
+        "hideLabel",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "labels",
+        "maxLength",
+        "name",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "required",
+        "requiredValidityMessage",
+        "size",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warning",
+        "warningText",
+        "willValidate"
+      ],
+      "events": [
+        "change",
+        "invalid"
+      ],
+      "slots": [
+        "(default)",
+        "invalid-text",
+        "label-text",
+        "time-picker-select",
+        "validity-message",
+        "warning-text"
+      ]
+    },
+    "cds-fluid-time-picker-select": {
+      "attributes": [
+        "autofocus",
+        "default-value",
+        "disabled",
+        "helper-text",
+        "hide-label",
+        "id",
+        "inline",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label-styles-disable",
+        "label-text",
+        "multiple",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "selectedindex",
+        "size",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "autofocus",
+        "defaultValue",
+        "disabled",
+        "form",
+        "helperText",
+        "hideLabel",
+        "id",
+        "inline",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "labelStylesDisable",
+        "labelText",
+        "labels",
+        "length",
+        "multiple",
+        "name",
+        "options",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "requiredValidityMessage",
+        "selectedIndex",
+        "size",
+        "type",
+        "validationMessage",
+        "validity",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-select-selected"
+      ],
+      "slots": [
+        "helper-text",
+        "label-text",
+        "validity-message"
+      ]
+    },
+    "cds-fluid-time-picker-skeleton": {
+      "attributes": [
+        "is-only-two"
+      ],
+      "properties": [
+        "isOnlyTwo"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-form": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-form-group": {
+      "attributes": [
+        "invalid",
+        "legend-id",
+        "legend-text",
+        "message",
+        "message-text"
+      ],
+      "properties": [
+        "invalid",
+        "legendId",
+        "legendText",
+        "message",
+        "messageText"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-form-item": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-full-page-error": {
+      "attributes": [
+        "description",
+        "kind",
+        "label",
+        "title"
+      ],
+      "properties": [
+        "description",
+        "kind",
+        "label",
+        "title"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-grid": {
+      "attributes": [
+        "align",
+        "condensed",
+        "full-width",
+        "narrow",
+        "with-row-gap"
+      ],
+      "properties": [
+        "align",
+        "condensed",
+        "fullWidth",
+        "gridContext",
+        "gridContextIn",
+        "narrow",
+        "withRowGap"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-guide-banner": {
+      "attributes": [
+        "collapse-text",
+        "expand-text",
+        "open",
+        "title-text"
+      ],
+      "properties": [
+        "collapseText",
+        "expandText",
+        "open",
+        "titleText"
+      ],
+      "events": [
+        "cds-guide-banner-close",
+        "cds-guide-banner-toggle",
+        "cds-guidebanner-close",
+        "cds-guidebanner-toggle"
+      ],
+      "slots": []
+    },
+    "cds-guide-banner-element": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-header": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-header-global-action": {
+      "attributes": [
+        "active",
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "button-label-active",
+        "button-label-inactive",
+        "danger-description",
+        "disabled",
+        "download",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "link-role",
+        "opentooltip",
+        "panel-id",
+        "ping",
+        "rel",
+        "size",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "active",
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "buttonLabelActive",
+        "buttonLabelInactive",
+        "dangerDescription",
+        "disabled",
+        "download",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "linkRole",
+        "openTooltip",
+        "panelId",
+        "ping",
+        "rel",
+        "size",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-header-menu": {
+      "attributes": [
+        "expanded",
+        "is-active",
+        "menu-label",
+        "trigger-content"
+      ],
+      "properties": [
+        "expanded",
+        "isActive",
+        "menuLabel",
+        "triggerContent"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-header-menu-button": {
+      "attributes": [
+        "active",
+        "button-label-active",
+        "button-label-inactive",
+        "collapse-mode",
+        "disabled",
+        "is-not-child-of-header"
+      ],
+      "properties": [
+        "active",
+        "buttonLabelActive",
+        "buttonLabelInactive",
+        "collapseMode",
+        "disabled",
+        "isNotChildOfHeader"
+      ],
+      "events": [
+        "cds-header-menu-button-toggled"
+      ],
+      "slots": []
+    },
+    "cds-header-menu-item": {
+      "attributes": [
+        "aria-current",
+        "href",
+        "is-active",
+        "rel",
+        "role",
+        "target",
+        "title"
+      ],
+      "properties": [
+        "ariaCurrent",
+        "href",
+        "isActive",
+        "rel",
+        "role",
+        "target",
+        "title"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-header-name": {
+      "attributes": [
+        "href",
+        "prefix"
+      ],
+      "properties": [
+        "href",
+        "prefix"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-header-nav": {
+      "attributes": [
+        "menu-bar-label"
+      ],
+      "properties": [
+        "menuBarLabel"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-header-nav-item": {
+      "attributes": [
+        "aria-current",
+        "href",
+        "is-active",
+        "rel",
+        "role",
+        "target",
+        "title"
+      ],
+      "properties": [
+        "ariaCurrent",
+        "href",
+        "isActive",
+        "rel",
+        "role",
+        "target",
+        "title"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-header-panel": {
+      "attributes": [
+        "expanded"
+      ],
+      "properties": [
+        "expanded"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-header-side-nav-items": {
+      "attributes": [
+        "has-divider"
+      ],
+      "properties": [
+        "hasDivider"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-heading": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-icon": {
+      "attributes": [
+        "aria-label",
+        "class",
+        "icon",
+        "size"
+      ],
+      "properties": [
+        "ariaLabel",
+        "class",
+        "icon",
+        "size"
+      ],
+      "events": [],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-icon-button": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "close-on-activation",
+        "danger-description",
+        "defaultopen",
+        "disabled",
+        "download",
+        "enter-delay-ms",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "leave-delay-ms",
+        "link-role",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "closeOnActivation",
+        "dangerDescription",
+        "defaultOpen",
+        "disabled",
+        "download",
+        "enterDelayMs",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "leaveDelayMs",
+        "linkRole",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-icon-indicator": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "compact",
+        "icon-description",
+        "kind",
+        "label",
+        "size"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "compact",
+        "iconDescription",
+        "kind",
+        "label",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-inline-loading": {
+      "attributes": [
+        "assistive-text",
+        "icon-description",
+        "status",
+        "success-delay"
+      ],
+      "properties": [
+        "assistiveText",
+        "iconDescription",
+        "status",
+        "successDelay"
+      ],
+      "events": [
+        "cds-inline-loading-onsuccess"
+      ],
+      "slots": [],
+      "deprecatedAttributes": [
+        "assistive-text"
+      ],
+      "deprecatedProperties": [
+        "assistiveText"
+      ]
+    },
+    "cds-inline-notification": {
+      "attributes": [
+        "aria-label",
+        "hide-close-button",
+        "kind",
+        "low-contrast",
+        "open",
+        "status-icon-description",
+        "subtitle",
+        "timeout",
+        "title"
+      ],
+      "properties": [
+        "ariaLabel",
+        "hideCloseButton",
+        "kind",
+        "lowContrast",
+        "open",
+        "statusIconDescription",
+        "subtitle",
+        "timeout",
+        "title"
+      ],
+      "events": [
+        "cds-notification-beingclosed",
+        "cds-notification-closed"
+      ],
+      "slots": [
+        "subtitle",
+        "title"
+      ]
+    },
+    "cds-interstitial-screen": {
+      "attributes": [
+        "fullscreen",
+        "open"
+      ],
+      "properties": [
+        "isFullScreen",
+        "open",
+        "stepDetails"
+      ],
+      "events": [
+        "cds-interstitial-beingclosed",
+        "cds-interstitial-closed",
+        "cds-interstitial-opened"
+      ],
+      "slots": []
+    },
+    "cds-interstitial-screen-body": {
+      "attributes": [
+        "slot"
+      ],
+      "properties": [
+        "slot",
+        "stepType"
+      ],
+      "events": [
+        "cds-on-after-step-change",
+        "cds-on-before-step-change"
+      ],
+      "slots": []
+    },
+    "cds-interstitial-screen-body-item": {
+      "attributes": [
+        "steptitle"
+      ],
+      "properties": [
+        "stepTitle"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-interstitial-screen-footer": {
+      "attributes": [
+        "async-action",
+        "has-three-buttons",
+        "nextbuttonlabel",
+        "previousbuttonlabel",
+        "skipbuttonlabel",
+        "slot",
+        "startbuttonlabel"
+      ],
+      "properties": [
+        "asyncAction",
+        "hasThreeButtons",
+        "loadingAction",
+        "nextButtonLabel",
+        "previousButtonLabel",
+        "skipButtonLabel",
+        "slot",
+        "startButtonLabel"
+      ],
+      "events": [
+        "cds-on-action",
+        "cds-request-close"
+      ],
+      "slots": []
+    },
+    "cds-interstitial-screen-header": {
+      "attributes": [
+        "closeicondescription",
+        "header-subtitle",
+        "header-title",
+        "hideprogressindicator",
+        "slot"
+      ],
+      "properties": [
+        "closeIconDescription",
+        "getElementForAriaLive",
+        "headerSubTitle",
+        "headerTitle",
+        "hideProgressIndicator",
+        "slot"
+      ],
+      "events": [
+        "cds-request-close"
+      ],
+      "slots": []
+    },
+    "cds-layer": {
+      "attributes": [
+        "layers",
+        "level",
+        "with-background"
+      ],
+      "properties": [
+        "layers",
+        "level",
+        "withBackground"
+      ],
+      "events": [
+        "cds-use-layer"
+      ],
+      "slots": [
+        "children"
+      ]
+    },
+    "cds-layout": {
+      "attributes": [
+        "density",
+        "size"
+      ],
+      "properties": [
+        "density",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-layout-constraint": {
+      "attributes": [
+        "size-default",
+        "size-max",
+        "size-min"
+      ],
+      "properties": [
+        "sizeDefault",
+        "sizeMax",
+        "sizeMin"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-link": {
+      "attributes": [
+        "disabled",
+        "download",
+        "href",
+        "hreflang",
+        "inline",
+        "link-role",
+        "ping",
+        "rel",
+        "size",
+        "target",
+        "type",
+        "visited"
+      ],
+      "properties": [
+        "disabled",
+        "download",
+        "href",
+        "hreflang",
+        "inline",
+        "linkRole",
+        "ping",
+        "rel",
+        "size",
+        "target",
+        "type",
+        "visited"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-list-item": {
+      "attributes": [
+        "nested"
+      ],
+      "properties": [
+        "nested"
+      ],
+      "events": [],
+      "slots": [
+        "nested"
+      ]
+    },
+    "cds-loading": {
+      "attributes": [
+        "active",
+        "assistive-text",
+        "description",
+        "inactive",
+        "overlay",
+        "small",
+        "type"
+      ],
+      "properties": [
+        "active",
+        "assistiveText",
+        "description",
+        "inactive",
+        "overlay",
+        "small",
+        "type"
+      ],
+      "events": [],
+      "slots": [],
+      "deprecatedAttributes": [
+        "assistive-text",
+        "inactive",
+        "type"
+      ],
+      "deprecatedProperties": [
+        "assistiveText",
+        "inactive",
+        "type"
+      ]
+    },
+    "cds-menu": {
+      "attributes": [
+        "actionbuttonwidth",
+        "background-token",
+        "border",
+        "direction",
+        "focusreturn",
+        "ischild",
+        "isroot",
+        "isrtl",
+        "label",
+        "menualignment",
+        "mode",
+        "open",
+        "position",
+        "size",
+        "x",
+        "y"
+      ],
+      "properties": [
+        "actionButtonWidth",
+        "activeitems",
+        "backgroundToken",
+        "border",
+        "context",
+        "direction",
+        "dispatchCloseEvent",
+        "focusreturn",
+        "isChild",
+        "isRoot",
+        "isRtl",
+        "items",
+        "label",
+        "menuAlignment",
+        "mode",
+        "open",
+        "position",
+        "size",
+        "spacing",
+        "x",
+        "y"
+      ],
+      "events": [
+        "cds-menu-closed",
+        "cds-menu-opened"
+      ],
+      "slots": [],
+      "deprecatedAttributes": [
+        "mode"
+      ],
+      "deprecatedProperties": [
+        "mode"
+      ]
+    },
+    "cds-menu-button": {
+      "attributes": [
+        "disabled",
+        "kind",
+        "label",
+        "menu-alignment",
+        "menu-background-token",
+        "menu-border",
+        "size",
+        "tab-index"
+      ],
+      "properties": [
+        "disabled",
+        "kind",
+        "label",
+        "menuAlignment",
+        "menuBackgroundToken",
+        "menuBorder",
+        "size",
+        "tabIndex"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-menu-item": {
+      "attributes": [
+        "aria-checked",
+        "boundaries",
+        "danger-description",
+        "disabled",
+        "kind",
+        "label",
+        "shortcut",
+        "submenuopen"
+      ],
+      "properties": [
+        "ariaChecked",
+        "boundaries",
+        "context",
+        "dangerDescription",
+        "disabled",
+        "hasSubmenu",
+        "hoverIntentDelay",
+        "hoverIntentTimeout",
+        "isRtl",
+        "kind",
+        "label",
+        "shortcut",
+        "submenuEntry",
+        "submenuOpen"
+      ],
+      "events": [
+        "cds-menu-close-root-request",
+        "icon-detect"
+      ],
+      "slots": []
+    },
+    "cds-menu-item-divider": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-menu-item-group": {
+      "attributes": [
+        "label"
+      ],
+      "properties": [
+        "label"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-menu-item-radio-group": {
+      "attributes": [
+        "items",
+        "itemtostring",
+        "label",
+        "selecteditem"
+      ],
+      "properties": [
+        "context",
+        "itemToString",
+        "items",
+        "label",
+        "selectedItem"
+      ],
+      "events": [
+        "cds-item-changed"
+      ],
+      "slots": []
+    },
+    "cds-menu-item-selectable": {
+      "attributes": [
+        "label",
+        "rendericon",
+        "selected",
+        "shortcut"
+      ],
+      "properties": [
+        "context",
+        "label",
+        "renderIcon",
+        "selected",
+        "shortcut"
+      ],
+      "events": [
+        "cds-item-changed"
+      ],
+      "slots": []
+    },
+    "cds-modal": {
+      "attributes": [
+        "alert",
+        "aria-label",
+        "container-class",
+        "enable-dialog-element",
+        "full-width",
+        "has-scrolling-content",
+        "loading-description",
+        "loading-icon-description",
+        "loading-status",
+        "loading-success-delay",
+        "managed-focus",
+        "open",
+        "prevent-close",
+        "prevent-close-on-click-outside",
+        "should-submit-on-enter",
+        "size"
+      ],
+      "properties": [
+        "alert",
+        "ariaLabel",
+        "containerClass",
+        "enableDialogElement",
+        "fullWidth",
+        "hasScrollingContent",
+        "loadingDescription",
+        "loadingIconDescription",
+        "loadingStatus",
+        "loadingSuccessDelay",
+        "managedFocus",
+        "open",
+        "preventClose",
+        "preventCloseOnClickOutside",
+        "shouldSubmitOnEnter",
+        "size"
+      ],
+      "events": [
+        "cds-modal-beingclosed",
+        "cds-modal-closed",
+        "cds-modal-on-loadingsuccess"
+      ],
+      "slots": []
+    },
+    "cds-modal-body": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-modal-body-content": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-modal-close-button": {
+      "attributes": [
+        "close-button-label"
+      ],
+      "properties": [
+        "closeButtonLabel"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-modal-footer": {
+      "attributes": [
+        "has-three-buttons"
+      ],
+      "properties": [
+        "hasThreeButtons"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-modal-footer-button": {
+      "attributes": [
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "danger-description",
+        "disabled",
+        "download",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "link-role",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "dangerDescription",
+        "disabled",
+        "download",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "linkRole",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-modal-header": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-modal-heading": {
+      "attributes": [
+        "id"
+      ],
+      "properties": [
+        "id"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-modal-label": {
+      "attributes": [
+        "id"
+      ],
+      "properties": [
+        "id"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-multi-select": {
+      "attributes": [
+        "aria-label",
+        "autoalign",
+        "autocomplete",
+        "clear-selection-description",
+        "clear-selection-label",
+        "clear-selection-text",
+        "direction",
+        "disabled",
+        "filterable",
+        "helper-text",
+        "hide-label",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label",
+        "locale",
+        "name",
+        "open",
+        "read-only",
+        "required",
+        "required-validity-message",
+        "select-all",
+        "selection-feedback",
+        "size",
+        "title-text",
+        "toggle-label-closed",
+        "toggle-label-open",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "ariaLabel",
+        "autoalign",
+        "autocomplete",
+        "clearSelectionDescription",
+        "clearSelectionLabel",
+        "clearSelectionText",
+        "compareItems",
+        "direction",
+        "disabled",
+        "filterable",
+        "form",
+        "helperText",
+        "hideLabel",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "label",
+        "labels",
+        "locale",
+        "name",
+        "open",
+        "readOnly",
+        "required",
+        "requiredValidityMessage",
+        "selectAll",
+        "selectionFeedback",
+        "size",
+        "sortItems",
+        "titleText",
+        "toggleLabel",
+        "toggleLabelClosed",
+        "toggleLabelOpen",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-dropdown-beingselected",
+        "cds-dropdown-beingtoggled",
+        "cds-dropdown-selected",
+        "cds-dropdown-toggled",
+        "cds-multi-select-beingselected",
+        "cds-multi-select-beingtoggled",
+        "cds-multi-select-selected",
+        "cds-multi-select-toggled",
+        "input",
+        "invalid"
+      ],
+      "slots": []
+    },
+    "cds-multi-select-item": {
+      "attributes": [
+        "disabled",
+        "filtered",
+        "indeterminate",
+        "is-select-all",
+        "selection-name",
+        "size",
+        "value"
+      ],
+      "properties": [
+        "disabled",
+        "filtered",
+        "indeterminate",
+        "isSelectAll",
+        "selectionName",
+        "size",
+        "value"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-notification": {
+      "attributes": [
+        "timestamp",
+        "type"
+      ],
+      "properties": [
+        "dateTimeLocale",
+        "timestamp",
+        "type"
+      ],
+      "events": [
+        "cds-notification-dismiss"
+      ],
+      "slots": [
+        "description",
+        "title"
+      ]
+    },
+    "cds-notification-footer": {
+      "attributes": [
+        "view-all-label"
+      ],
+      "properties": [
+        "viewAllLabel"
+      ],
+      "events": [
+        "cds-notification-settings",
+        "cds-notification-view-all"
+      ],
+      "slots": []
+    },
+    "cds-notification-panel": {
+      "attributes": [
+        "date-time-locale",
+        "dismiss-all-label",
+        "donot-disturb-label",
+        "empty-state-label",
+        "open",
+        "previous-text",
+        "title-text",
+        "today-text",
+        "triggerbuttonref"
+      ],
+      "properties": [
+        "dateTimeLocale",
+        "dismissAllLabel",
+        "doNotDisturbLabel",
+        "emptyStateLabel",
+        "open",
+        "previousText",
+        "titleText",
+        "todayText",
+        "triggerButtonRef"
+      ],
+      "events": [
+        "cds-notification-click-outside",
+        "cds-notification-dismiss-all",
+        "cds-notification-donot-disturb-change",
+        "cds-notification-panel-beingclosed"
+      ],
+      "slots": [
+        "footer",
+        "previous",
+        "today"
+      ]
+    },
+    "cds-number-input": {
+      "attributes": [
+        "allow-empty",
+        "autocomplete",
+        "autofocus",
+        "decrement-button-assistive-text",
+        "default-value",
+        "disable-wheel",
+        "disabled",
+        "enable-counter",
+        "format-options",
+        "helper-text",
+        "hide-label",
+        "hide-steppers",
+        "hidepasswordlabel",
+        "icon-description",
+        "increment-button-assistive-text",
+        "inline",
+        "input-mode",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label",
+        "locale",
+        "max",
+        "max-count",
+        "min",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "show-password-visibility-toggle",
+        "showpasswordlabel",
+        "size",
+        "step",
+        "step-start-value",
+        "tooltipalignment",
+        "tooltipdirection",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "allowEmpty",
+        "autocomplete",
+        "autofocus",
+        "decrementButtonAssistiveText",
+        "defaultValue",
+        "disableWheel",
+        "disabled",
+        "enableCounter",
+        "form",
+        "formatOptions",
+        "getDecimalPlaces",
+        "helperText",
+        "hideLabel",
+        "hidePasswordLabel",
+        "hideSteppers",
+        "iconDescription",
+        "incrementButtonAssistiveText",
+        "inline",
+        "inputMode",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "label",
+        "labels",
+        "locale",
+        "max",
+        "maxCount",
+        "min",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "requiredValidityMessage",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle",
+        "size",
+        "step",
+        "stepStartValue",
+        "tooltipAlignment",
+        "tooltipDirection",
+        "type",
+        "validate",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-number-input",
+        "change",
+        "invalid"
+      ],
+      "slots": [
+        "helper-text",
+        "label-text",
+        "validity-message"
+      ],
+      "deprecatedAttributes": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ],
+      "deprecatedProperties": [
+        "hidePasswordLabel",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle"
+      ]
+    },
+    "cds-number-input-skeleton": {
+      "attributes": [
+        "hide-label",
+        "size"
+      ],
+      "properties": [
+        "hideLabel",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-operational-tag": {
+      "attributes": [
+        "disabled",
+        "selected",
+        "size",
+        "text",
+        "type"
+      ],
+      "properties": [
+        "disabled",
+        "selected",
+        "size",
+        "text",
+        "type"
+      ],
+      "events": [
+        "cds-operational-tag-beforeselected",
+        "cds-operational-tag-beingselected",
+        "cds-operational-tag-selected"
+      ],
+      "slots": []
+    },
+    "cds-options-tile": {
+      "attributes": [
+        "defaultopen",
+        "locked",
+        "lockedtext",
+        "size",
+        "titleid",
+        "titletext",
+        "warn",
+        "warntext"
+      ],
+      "properties": [
+        "defaultOpen",
+        "locked",
+        "lockedText",
+        "size",
+        "titleId",
+        "titleText",
+        "warn",
+        "warnText"
+      ],
+      "events": [
+        "cds-options-tile-close",
+        "cds-options-tile-open"
+      ],
+      "slots": []
+    },
+    "cds-ordered-list": {
+      "attributes": [
+        "is-expressive",
+        "native",
+        "nested"
+      ],
+      "properties": [
+        "isExpressive",
+        "native",
+        "nested"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-overflow-menu": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "breadcrumb",
+        "button-class-name",
+        "close-on-activation",
+        "danger-description",
+        "data-table",
+        "defaultopen",
+        "disabled",
+        "download",
+        "enable-v12-overflowmenu",
+        "enter-delay-ms",
+        "flipped",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "index",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "label",
+        "leave-delay-ms",
+        "link-role",
+        "menu-alignment",
+        "open",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "tab-index",
+        "target",
+        "toolbar-action",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "breadcrumb",
+        "buttonClassName",
+        "closeOnActivation",
+        "dangerDescription",
+        "dataTable",
+        "defaultOpen",
+        "disabled",
+        "download",
+        "enableV12Overflowmenu",
+        "enterDelayMs",
+        "flipped",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "index",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "label",
+        "leaveDelayMs",
+        "linkRole",
+        "menuAlignment",
+        "open",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "tabIndex",
+        "target",
+        "toolbarAction",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "triggerPosition",
+        "type"
+      ],
+      "events": [
+        "focus",
+        "focusout"
+      ],
+      "slots": [
+        "icon"
+      ]
+    },
+    "cds-overflow-menu-body": {
+      "attributes": [
+        "direction",
+        "flipped",
+        "size"
+      ],
+      "properties": [
+        "container",
+        "direction",
+        "flipped",
+        "menuOffset",
+        "menuOffsetFlip",
+        "position",
+        "selected",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-overflow-menu-item": {
+      "attributes": [
+        "danger",
+        "danger-description",
+        "disabled",
+        "divider",
+        "href",
+        "size"
+      ],
+      "properties": [
+        "danger",
+        "dangerDescription",
+        "disabled",
+        "divider",
+        "href",
+        "size"
+      ],
+      "events": [
+        "cds-overflow-menu-item-clicked"
+      ],
+      "slots": []
+    },
+    "cds-page-header": {
+      "attributes": [
+        "full-width-grid",
+        "narrow-grid"
+      ],
+      "properties": [
+        "context",
+        "fullWidthGrid",
+        "narrowGrid"
+      ],
+      "events": [
+        "cds-page-header-content-actions-clipped",
+        "cds-page-header-fully-collapsed",
+        "cds-page-header-title-clipped"
+      ],
+      "slots": []
+    },
+    "cds-page-header-actions-set": {
+      "attributes": [
+        "actions-data",
+        "overflow-aria-label",
+        "toolbar-aria-label"
+      ],
+      "properties": [
+        "actionsData",
+        "hiddenItems",
+        "overflowAriaLabel",
+        "toolbarAriaLabel"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-page-header-breadcrumb": {
+      "attributes": [
+        "actions-aria-label",
+        "border",
+        "content-actions-flush",
+        "page-actions-flush",
+        "within-grid"
+      ],
+      "properties": [
+        "actionsAriaLabel",
+        "border",
+        "contentActionsFlush",
+        "context",
+        "pageActionsFlush",
+        "withinGrid"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-page-header-breadcrumbs-set": {
+      "attributes": [
+        "breadcrumb-aria-label",
+        "breadcrumbs-data",
+        "overflow-aria-label",
+        "title"
+      ],
+      "properties": [
+        "breadcrumbAriaLabel",
+        "breadcrumbsData",
+        "overflowAriaLabel",
+        "title"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-page-header-content": {
+      "attributes": [
+        "title",
+        "title-level",
+        "within-grid"
+      ],
+      "properties": [
+        "context",
+        "title",
+        "titleLevel",
+        "withinGrid"
+      ],
+      "events": [
+        "cds-page-header-content-actions-registered"
+      ],
+      "slots": []
+    },
+    "cds-page-header-content-text": {
+      "attributes": [
+        "subtitle",
+        "subtitle-level"
+      ],
+      "properties": [
+        "subtitle",
+        "subtitleLevel"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-page-header-hero-image": {
+      "attributes": [
+        "object-fit"
+      ],
+      "properties": [
+        "objectFit"
+      ],
+      "events": [],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-page-header-scroller": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "close-on-activation",
+        "collapsetext",
+        "danger-description",
+        "defaultopen",
+        "disabled",
+        "download",
+        "enter-delay-ms",
+        "expandtext",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "leave-delay-ms",
+        "link-role",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "closeOnActivation",
+        "collapseText",
+        "context",
+        "dangerDescription",
+        "defaultOpen",
+        "disabled",
+        "download",
+        "enterDelayMs",
+        "expandText",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "leaveDelayMs",
+        "linkRole",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-page-header-tabs": {
+      "attributes": [
+        "disable-sticky-tab-bar"
+      ],
+      "properties": [
+        "context",
+        "disableStickyTabBar"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-page-header-tags-set": {
+      "attributes": [
+        "tags-data"
+      ],
+      "properties": [
+        "hiddenTags",
+        "tagsData"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-page-header-title-breadcrumb": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-pagination": {
+      "attributes": [
+        "backward-text",
+        "backward-text-tooltip-position",
+        "disabled",
+        "forward-text",
+        "forward-text-tooltip-position",
+        "is-last-page",
+        "items-per-page-text",
+        "page",
+        "page-input-disabled",
+        "page-size",
+        "page-size-input-disabled",
+        "page-size-label-text",
+        "pages-unknown",
+        "size",
+        "start",
+        "total-items",
+        "totalpages"
+      ],
+      "properties": [
+        "backwardText",
+        "backwardTextTooltipPosition",
+        "disabled",
+        "formatLabelText",
+        "formatStatusWithDeterminateTotal",
+        "formatStatusWithIndeterminateTotal",
+        "formatSupplementalText",
+        "forwardText",
+        "forwardTextTooltipPosition",
+        "isLastPage",
+        "itemsPerPageText",
+        "page",
+        "pageInputDisabled",
+        "pageSize",
+        "pageSizeInputDisabled",
+        "pageSizeLabelText",
+        "pagesUnknown",
+        "size",
+        "start",
+        "totalItems",
+        "totalPages"
+      ],
+      "events": [
+        "cds-page-sizes-select-changed",
+        "cds-pagination-changed-current"
+      ],
+      "slots": [
+        "page-sizes-select"
+      ]
+    },
+    "cds-pagination-nav": {
+      "attributes": [
+        "disable-overflow",
+        "items-shown",
+        "loop",
+        "page",
+        "size",
+        "tooltip-alignment",
+        "tooltip-position",
+        "total-items"
+      ],
+      "properties": [
+        "disableOverflow",
+        "itemsShown",
+        "loop",
+        "page",
+        "size",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "totalItems",
+        "translateWithId"
+      ],
+      "events": [
+        "cds-page-changed"
+      ],
+      "slots": []
+    },
+    "cds-password-input": {
+      "attributes": [
+        "autocomplete",
+        "autofocus",
+        "disabled",
+        "enable-counter",
+        "helper-text",
+        "hide-label",
+        "hide-password-label",
+        "inline",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label",
+        "max-count",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "show-password-label",
+        "show-password-visibility-toggle",
+        "size",
+        "tooltip-alignment",
+        "tooltip-position",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "autocomplete",
+        "autofocus",
+        "disabled",
+        "enableCounter",
+        "form",
+        "helperText",
+        "hideLabel",
+        "hidePasswordLabel",
+        "inline",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "label",
+        "labels",
+        "maxCount",
+        "name",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "readonly",
+        "required",
+        "requiredValidityMessage",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle",
+        "size",
+        "tooltipAlignment",
+        "tooltipDirection",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "change",
+        "invalid"
+      ],
+      "slots": [
+        "helper-text",
+        "label-text",
+        "validity-message"
+      ],
+      "deprecatedAttributes": [
+        "show-password-visibility-toggle"
+      ],
+      "deprecatedProperties": [
+        "hidePasswordLabel",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle"
+      ]
+    },
+    "cds-password-input-skeleton": {
+      "attributes": [
+        "hide-label"
+      ],
+      "properties": [
+        "hideLabel"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-popover": {
+      "attributes": [
+        "align",
+        "alignment-axis-offset",
+        "autoalign",
+        "autoalign-boundary",
+        "backgroundtoken",
+        "border",
+        "caret",
+        "dropshadow",
+        "highcontrast",
+        "open",
+        "tabtip"
+      ],
+      "properties": [
+        "align",
+        "alignmentAxisOffset",
+        "autoAlignBoundary",
+        "autoalign",
+        "backgroundToken",
+        "border",
+        "caret",
+        "dropShadow",
+        "highContrast",
+        "open",
+        "tabTip"
+      ],
+      "events": [
+        "cds-popover-beingclosed",
+        "cds-popover-closed"
+      ],
+      "slots": [],
+      "deprecatedAttributes": [
+        "caret"
+      ],
+      "deprecatedProperties": [
+        "caret"
+      ]
+    },
+    "cds-popover-content": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "backgroundtoken",
+        "border",
+        "caret",
+        "dropshadow",
+        "highcontrast",
+        "open",
+        "slot",
+        "tabtip"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "backgroundToken",
+        "border",
+        "caret",
+        "dropShadow",
+        "highContrast",
+        "open",
+        "slot",
+        "tabTip"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-preview-date-picker": {
+      "attributes": [
+        "allow-input",
+        "close-on-select",
+        "date-format",
+        "disabled",
+        "locale",
+        "max-date",
+        "min-date",
+        "name",
+        "open",
+        "readonly",
+        "value"
+      ],
+      "properties": [
+        "allowInput",
+        "closeOnSelect",
+        "dateFormat",
+        "disabled",
+        "form",
+        "labels",
+        "locale",
+        "maxDate",
+        "minDate",
+        "name",
+        "open",
+        "readonly",
+        "validationMessage",
+        "validity",
+        "value",
+        "willValidate"
+      ],
+      "events": [
+        "cds-preview-date-picker-changed",
+        "cds-preview-date-picker-error"
+      ],
+      "slots": []
+    },
+    "cds-preview-date-picker-calendar": {
+      "attributes": [
+        "dateformat",
+        "focuseddate",
+        "locale",
+        "maxdate",
+        "mindate",
+        "rangemode",
+        "selecteddates",
+        "viewdate"
+      ],
+      "properties": [
+        "dateFormat",
+        "focusedDate",
+        "locale",
+        "maxDate",
+        "minDate",
+        "rangeMode",
+        "selectedDates",
+        "viewDate"
+      ],
+      "events": [
+        "cds-preview-date-picker-calendar-date-select",
+        "cds-preview-date-picker-calendar-month-change"
+      ],
+      "slots": []
+    },
+    "cds-preview-date-picker-input": {
+      "attributes": [
+        "color-scheme",
+        "disabled",
+        "hide-label",
+        "invalid",
+        "invalid-text",
+        "kind",
+        "label-text",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "short",
+        "size",
+        "type",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "colorScheme",
+        "disabled",
+        "hideLabel",
+        "input",
+        "invalid",
+        "invalidText",
+        "kind",
+        "labelText",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "short",
+        "size",
+        "type",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "events": [
+        "cds-preview-date-picker-icon-click",
+        "cds-preview-date-picker-input-blur",
+        "cds-preview-date-picker-input-click",
+        "cds-preview-date-picker-input-focus"
+      ],
+      "slots": []
+    },
+    "cds-preview-date-picker-input-skeleton": {
+      "attributes": [
+        "hide-label",
+        "kind",
+        "range"
+      ],
+      "properties": [
+        "hideLabel",
+        "kind",
+        "range"
+      ],
+      "events": [],
+      "slots": [],
+      "deprecatedAttributes": [
+        "kind"
+      ],
+      "deprecatedProperties": [
+        "kind"
+      ]
+    },
+    "cds-preview-fluid-date-picker": {
+      "attributes": [
+        "allow-input",
+        "close-on-select",
+        "date-format",
+        "disabled",
+        "enabled-range",
+        "max-date",
+        "min-date",
+        "name",
+        "open",
+        "readonly",
+        "value"
+      ],
+      "properties": [
+        "allowInput",
+        "calendar",
+        "closeOnSelect",
+        "dateFormat",
+        "disabled",
+        "enabledRange",
+        "form",
+        "labels",
+        "locale",
+        "maxDate",
+        "minDate",
+        "name",
+        "open",
+        "readonly",
+        "validationMessage",
+        "validity",
+        "value",
+        "willValidate"
+      ],
+      "events": [
+        "cds-date-picker-changed",
+        "cds-date-picker-flatpickr-error"
+      ],
+      "slots": [],
+      "deprecated": true
+    },
+    "cds-progress-bar": {
+      "attributes": [
+        "helper-text",
+        "hide-label",
+        "label",
+        "max",
+        "size",
+        "status",
+        "type",
+        "value"
+      ],
+      "properties": [
+        "helperText",
+        "hideLabel",
+        "label",
+        "max",
+        "size",
+        "status",
+        "type",
+        "value"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-progress-indicator": {
+      "attributes": [
+        "current-index",
+        "space-equally",
+        "vertical"
+      ],
+      "properties": [
+        "currentIndex",
+        "onChange",
+        "spaceEqually",
+        "vertical"
+      ],
+      "events": [
+        "onChange"
+      ],
+      "slots": []
+    },
+    "cds-progress-indicator-skeleton": {
+      "attributes": [
+        "vertical"
+      ],
+      "properties": [
+        "vertical"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-progress-step": {
+      "attributes": [
+        "clickable",
+        "complete",
+        "current",
+        "description",
+        "disabled",
+        "icon-label",
+        "invalid",
+        "label",
+        "secondary-label",
+        "secondary-label-text",
+        "state"
+      ],
+      "properties": [
+        "clickable",
+        "complete",
+        "current",
+        "description",
+        "disabled",
+        "hasExplicitState",
+        "iconLabel",
+        "invalid",
+        "label",
+        "secondaryLabel",
+        "secondaryLabelText",
+        "state"
+      ],
+      "events": [
+        "cds-progress-step-click"
+      ],
+      "slots": [
+        "secondary-label-text"
+      ],
+      "deprecatedAttributes": [
+        "secondary-label-text",
+        "state"
+      ],
+      "deprecatedProperties": [
+        "secondaryLabelText",
+        "state"
+      ]
+    },
+    "cds-progress-step-skeleton": {
+      "attributes": [
+        "vertical"
+      ],
+      "properties": [
+        "vertical"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-radio-button": {
+      "attributes": [
+        "checked",
+        "data-table",
+        "default-checked",
+        "disabled",
+        "disableditem",
+        "hide-label",
+        "invalid",
+        "label-position",
+        "label-text",
+        "name",
+        "orientation",
+        "readonly",
+        "required",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "checked",
+        "dataTable",
+        "defaultChecked",
+        "disabled",
+        "disabledItem",
+        "hideLabel",
+        "invalid",
+        "labelPosition",
+        "labelText",
+        "name",
+        "orientation",
+        "readOnly",
+        "required",
+        "value",
+        "warn",
+        "warnText"
+      ],
+      "events": [
+        "cds-radio-button-changed"
+      ],
+      "slots": []
+    },
+    "cds-radio-button-group": {
+      "attributes": [
+        "defaultselected",
+        "disabled",
+        "helper-text",
+        "invalid",
+        "invalid-text",
+        "label-position",
+        "legend-text",
+        "name",
+        "orientation",
+        "readonly",
+        "required",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "defaultSelected",
+        "disabled",
+        "form",
+        "helperText",
+        "invalid",
+        "invalidText",
+        "labelPosition",
+        "labels",
+        "legendText",
+        "name",
+        "orientation",
+        "readOnly",
+        "required",
+        "validationMessage",
+        "validity",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-radio-button-changed",
+        "cds-radio-button-group-changed"
+      ],
+      "slots": []
+    },
+    "cds-radio-button-skeleton": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-radio-tile": {
+      "attributes": [
+        "checkmark-label",
+        "color-scheme",
+        "disabled",
+        "has-rounded-corners",
+        "name",
+        "selected",
+        "value"
+      ],
+      "properties": [
+        "checkmarkLabel",
+        "colorScheme",
+        "disabled",
+        "hasRoundedCorners",
+        "name",
+        "selected",
+        "value"
+      ],
+      "events": [
+        "cds-radio-tile-selected",
+        "cds-selectable-tile-changed"
+      ],
+      "slots": [],
+      "deprecatedAttributes": [
+        "name",
+        "value"
+      ],
+      "deprecatedProperties": [
+        "name",
+        "value"
+      ]
+    },
+    "cds-resizer-grid": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-resizer-handle": {
+      "attributes": [
+        "axis"
+      ],
+      "properties": [
+        "axis",
+        "pivot",
+        "resetSizes",
+        "startDrag"
+      ],
+      "events": [
+        "resize-drag",
+        "resize-end",
+        "resize-reset",
+        "resize-start"
+      ],
+      "slots": []
+    },
+    "cds-resizer-handle-pivot": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-resizer-panel": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-search": {
+      "attributes": [
+        "autocomplete",
+        "autofocus",
+        "close-button-label-text",
+        "disabled",
+        "expandable",
+        "expanded",
+        "hascustomicon",
+        "label-text",
+        "name",
+        "placeholder",
+        "role",
+        "size",
+        "type",
+        "value"
+      ],
+      "properties": [
+        "autoComplete",
+        "autofocus",
+        "closeButtonLabelText",
+        "disabled",
+        "expandable",
+        "expanded",
+        "form",
+        "hasCustomIcon",
+        "labelText",
+        "labels",
+        "name",
+        "placeholder",
+        "role",
+        "size",
+        "type",
+        "validationMessage",
+        "validity",
+        "value",
+        "willValidate"
+      ],
+      "events": [
+        "cds-search-input"
+      ],
+      "slots": []
+    },
+    "cds-search-skeleton": {
+      "attributes": [
+        "size"
+      ],
+      "properties": [
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-section": {
+      "attributes": [
+        "level"
+      ],
+      "properties": [
+        "level"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-select": {
+      "attributes": [
+        "autofocus",
+        "disabled",
+        "helper-text",
+        "hide-label",
+        "id",
+        "inline",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label-styles-disable",
+        "label-text",
+        "multiple",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "selectedindex",
+        "size",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "autofocus",
+        "disabled",
+        "form",
+        "helperText",
+        "hideLabel",
+        "id",
+        "inline",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "labelStylesDisable",
+        "labelText",
+        "labels",
+        "length",
+        "multiple",
+        "name",
+        "options",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "requiredValidityMessage",
+        "selectedIndex",
+        "size",
+        "type",
+        "validationMessage",
+        "validity",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-select-selected"
+      ],
+      "slots": [
+        "helper-text",
+        "label-text",
+        "validity-message"
+      ]
+    },
+    "cds-select-item": {
+      "attributes": [
+        "disabled",
+        "label",
+        "selected",
+        "value"
+      ],
+      "properties": [
+        "disabled",
+        "label",
+        "selected",
+        "value"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-select-item-group": {
+      "attributes": [
+        "disabled",
+        "label"
+      ],
+      "properties": [
+        "disabled",
+        "label"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-select-skeleton": {
+      "attributes": [
+        "hide-label"
+      ],
+      "properties": [
+        "hideLabel"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-selectable-tag": {
+      "attributes": [
+        "disabled",
+        "selected",
+        "size",
+        "text"
+      ],
+      "properties": [
+        "disabled",
+        "selected",
+        "size",
+        "text"
+      ],
+      "events": [
+        "cds-selectable-tag-beforeselected",
+        "cds-selectable-tag-beingselected",
+        "cds-selectable-tag-selected"
+      ],
+      "slots": []
+    },
+    "cds-selectable-tile": {
+      "attributes": [
+        "checkmark-label",
+        "color-scheme",
+        "disabled",
+        "has-rounded-corners",
+        "name",
+        "selected",
+        "value"
+      ],
+      "properties": [
+        "checkmarkLabel",
+        "colorScheme",
+        "disabled",
+        "hasRoundedCorners",
+        "name",
+        "selected",
+        "value"
+      ],
+      "events": [
+        "cds-selectable-tile-changed"
+      ],
+      "slots": [],
+      "deprecatedAttributes": [
+        "name",
+        "value"
+      ],
+      "deprecatedProperties": [
+        "name",
+        "value"
+      ]
+    },
+    "cds-shape-indicator": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "compact",
+        "kind",
+        "label",
+        "shape-description",
+        "text-size"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "compact",
+        "kind",
+        "label",
+        "shapeDescription",
+        "textSize"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-side-nav": {
+      "attributes": [
+        "collapse-mode",
+        "expanded",
+        "is-not-child-of-header",
+        "is-not-persistent"
+      ],
+      "properties": [
+        "collapseMode",
+        "expanded",
+        "isNotChildOfHeader",
+        "isNotPersistent"
+      ],
+      "events": [
+        "cds-header-menu-button-toggled"
+      ],
+      "slots": []
+    },
+    "cds-side-nav-divider": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-side-nav-items": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-side-nav-link": {
+      "attributes": [
+        "active",
+        "as",
+        "href",
+        "large",
+        "rel",
+        "target",
+        "title"
+      ],
+      "properties": [
+        "active",
+        "as",
+        "href",
+        "large",
+        "rel",
+        "target",
+        "title"
+      ],
+      "events": [],
+      "slots": [
+        "link",
+        "title",
+        "title-icon-container"
+      ]
+    },
+    "cds-side-nav-menu": {
+      "attributes": [
+        "active",
+        "expanded",
+        "force-collapsed",
+        "large",
+        "title"
+      ],
+      "properties": [
+        "active",
+        "expanded",
+        "forceCollapsed",
+        "large",
+        "title"
+      ],
+      "events": [
+        "cds-side-nav-menu-beingtoggled",
+        "cds-side-nav-menu-toggled"
+      ],
+      "slots": [
+        "title-icon"
+      ]
+    },
+    "cds-side-nav-menu-item": {
+      "attributes": [
+        "active",
+        "as",
+        "href",
+        "target",
+        "title"
+      ],
+      "properties": [
+        "active",
+        "as",
+        "href",
+        "target",
+        "title"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-side-panel": {
+      "attributes": [
+        "animate-title",
+        "close-icon-description",
+        "close-icon-tooltip-alignment",
+        "condensed-actions",
+        "current-step",
+        "hide-close-button",
+        "include-overlay",
+        "label-text",
+        "navigation-back-icon-description",
+        "open",
+        "placement",
+        "prevent-close-on-click-outside",
+        "resizable",
+        "selector-initial-focus",
+        "selector-page-content",
+        "size",
+        "slide-in",
+        "title"
+      ],
+      "properties": [
+        "animateTitle",
+        "closeIconDescription",
+        "closeIconTooltipAlignment",
+        "condensedActions",
+        "currentStep",
+        "hideCloseButton",
+        "includeOverlay",
+        "labelText",
+        "navigationBackIconDescription",
+        "open",
+        "placement",
+        "preventCloseOnClickOutside",
+        "resizable",
+        "selectorInitialFocus",
+        "selectorPageContent",
+        "size",
+        "slideIn",
+        "title"
+      ],
+      "events": [
+        "cds-side-panel-beingclosed",
+        "cds-side-panel-closed",
+        "cds-side-panel-navigate-back"
+      ],
+      "slots": []
+    },
+    "cds-skeleton-icon": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-skeleton-placeholder": {
+      "attributes": [
+        "optional-classes"
+      ],
+      "properties": [
+        "optionalClasses"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-skeleton-text": {
+      "attributes": [
+        "heading",
+        "linecount",
+        "optional-classes",
+        "paragraph",
+        "type",
+        "width"
+      ],
+      "properties": [
+        "heading",
+        "lineCount",
+        "optionalClasses",
+        "paragraph",
+        "type",
+        "width"
+      ],
+      "events": [],
+      "slots": [],
+      "deprecatedAttributes": [
+        "type"
+      ],
+      "deprecatedProperties": [
+        "type"
+      ]
+    },
+    "cds-skip-to-content": {
+      "attributes": [
+        "href",
+        "link-assistive-text"
+      ],
+      "properties": [
+        "href",
+        "linkAssisstiveText"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-slider": {
+      "attributes": [
+        "disabled",
+        "hide-label",
+        "hide-text-input",
+        "invalid",
+        "invalid-text",
+        "isvalid",
+        "label-text",
+        "max",
+        "max-label",
+        "min",
+        "min-label",
+        "name",
+        "readonly",
+        "required",
+        "step",
+        "step-multiplier",
+        "value",
+        "value-upper",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "disabled",
+        "form",
+        "formatLabel",
+        "formatMaxText",
+        "formatMinText",
+        "hideLabel",
+        "hideTextInput",
+        "invalid",
+        "invalidText",
+        "isValid",
+        "labelText",
+        "labels",
+        "max",
+        "maxLabel",
+        "min",
+        "minLabel",
+        "name",
+        "onDrag",
+        "readonly",
+        "required",
+        "step",
+        "stepMultiplier",
+        "unstable_valueUpper",
+        "validationMessage",
+        "validity",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-slider-changed",
+        "cds-slider-input-changed"
+      ],
+      "slots": [
+        "label-text",
+        "max-text",
+        "min-text"
+      ]
+    },
+    "cds-slider-input": {
+      "attributes": [
+        "disabled",
+        "hidetextinput",
+        "invalid",
+        "max",
+        "min",
+        "readonly",
+        "step",
+        "type",
+        "value",
+        "warn"
+      ],
+      "properties": [
+        "disabled",
+        "hideTextInput",
+        "invalid",
+        "max",
+        "min",
+        "readonly",
+        "step",
+        "type",
+        "value",
+        "warn"
+      ],
+      "events": [
+        "cds-slider-input-changed"
+      ],
+      "slots": []
+    },
+    "cds-slider-skeleton": {
+      "attributes": [
+        "twohandles"
+      ],
+      "properties": [
+        "twoHandles"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-slug": {
+      "attributes": [
+        "ai-text",
+        "ai-text-label",
+        "alignment",
+        "alignment-axis-offset",
+        "autoalign",
+        "button-label",
+        "default-open",
+        "kind",
+        "open",
+        "previousvalue",
+        "revert-active",
+        "revert-label",
+        "size",
+        "slot",
+        "slug-label"
+      ],
+      "properties": [
+        "aiText",
+        "aiTextLabel",
+        "alignment",
+        "alignmentAxisOffset",
+        "autoalign",
+        "buttonLabel",
+        "defaultOpen",
+        "kind",
+        "open",
+        "previousValue",
+        "revertActive",
+        "revertLabel",
+        "size",
+        "slot",
+        "slugLabel"
+      ],
+      "events": [],
+      "slots": [],
+      "deprecated": true
+    },
+    "cds-slug-action-button": {
+      "attributes": [
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "danger-description",
+        "disabled",
+        "download",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "link-role",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "slot",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "dangerDescription",
+        "disabled",
+        "download",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "linkRole",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "slot",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": [],
+      "deprecated": true
+    },
+    "cds-stack": {
+      "attributes": [
+        "gap",
+        "orientation",
+        "use-custom-gap-value"
+      ],
+      "properties": [
+        "gap",
+        "orientation",
+        "useCustomGapValue"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-structured-list": {
+      "attributes": [
+        "condensed",
+        "flush",
+        "selection-name"
+      ],
+      "properties": [
+        "condensed",
+        "flush",
+        "selectionName"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-structured-list-body": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-structured-list-cell": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-structured-list-head": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-structured-list-header-cell": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-structured-list-header-cell-skeleton": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-structured-list-header-row": {
+      "attributes": [
+        "selection-name"
+      ],
+      "properties": [
+        "selectionName"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-structured-list-row": {
+      "attributes": [
+        "selected",
+        "selection-icon-title",
+        "selection-name",
+        "selection-value"
+      ],
+      "properties": [
+        "selected",
+        "selectionIconTitle",
+        "selectionName",
+        "selectionValue"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-switcher": {
+      "attributes": [
+        "aria-label",
+        "aria-labelledby"
+      ],
+      "properties": [
+        "ariaLabel",
+        "ariaLabelledBy"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-switcher-divider": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-switcher-item": {
+      "attributes": [
+        "aria-label",
+        "aria-labelledby",
+        "href",
+        "selected",
+        "tab-index"
+      ],
+      "properties": [
+        "ariaLabel",
+        "ariaLabelledBy",
+        "href",
+        "selected",
+        "tabIndex"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-tab": {
+      "attributes": [
+        "align",
+        "badge-indicator",
+        "close-on-activation",
+        "disabled",
+        "icon",
+        "icon-only",
+        "icon-size",
+        "low-contrast",
+        "secondary-label",
+        "tabtitle",
+        "target",
+        "type",
+        "value",
+        "vertical"
+      ],
+      "properties": [
+        "align",
+        "badgeIndicator",
+        "closeOnActivation",
+        "disabled",
+        "enterDelayMs",
+        "icon",
+        "iconOnly",
+        "iconSize",
+        "leaveDelayMs",
+        "lowContrast",
+        "secondaryLabel",
+        "tabTitle",
+        "target",
+        "truncated",
+        "type",
+        "value",
+        "vertical"
+      ],
+      "events": [
+        "cds-tab-beingclosed",
+        "cds-tab-closed"
+      ],
+      "slots": []
+    },
+    "cds-tab-skeleton": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-table": {
+      "attributes": [
+        "batch-expansion",
+        "expandable",
+        "filterrows",
+        "headercount",
+        "is-selectable",
+        "is-sortable",
+        "locale",
+        "overflow-menu-on-hover",
+        "radio",
+        "size",
+        "use-static-width",
+        "use-zebra-styles",
+        "with-header",
+        "with-row-ai-labels",
+        "with-row-slugs"
+      ],
+      "properties": [
+        "batchExpansion",
+        "collator",
+        "expandable",
+        "filterRows",
+        "headerCount",
+        "isSelectable",
+        "isSortable",
+        "locale",
+        "overflowMenuOnHover",
+        "radio",
+        "size",
+        "useStaticWidth",
+        "useZebraStyles",
+        "withHeader",
+        "withRowAILabels",
+        "withRowSlugs"
+      ],
+      "events": [
+        "cds-search",
+        "cds-table-batch-actions-cancel-clicked",
+        "cds-table-change-selection-all",
+        "cds-table-filtered",
+        "cds-table-header-cell-sort",
+        "cds-table-row-all-selected",
+        "cds-table-row-change-selection",
+        "cds-table-row-expando-toggled",
+        "cds-table-row-selected",
+        "cds-table-sorted"
+      ],
+      "slots": [],
+      "deprecatedAttributes": [
+        "with-row-slugs"
+      ],
+      "deprecatedProperties": [
+        "withRowSlugs"
+      ]
+    },
+    "cds-table-batch-actions": {
+      "attributes": [
+        "active",
+        "selected-rows-count",
+        "size",
+        "total-rows-count"
+      ],
+      "properties": [
+        "active",
+        "formatSelectedItemsCount",
+        "selectedRowsCount",
+        "size",
+        "totalRowsCount"
+      ],
+      "events": [
+        "cds-table-batch-actions-cancel-clicked",
+        "cds-table-batch-actions-select-all-clicked"
+      ],
+      "slots": []
+    },
+    "cds-table-body": {
+      "attributes": [
+        "use-zebra-styles"
+      ],
+      "properties": [
+        "useZebraStyles"
+      ],
+      "events": [
+        "cds-table-body-content-change"
+      ],
+      "slots": []
+    },
+    "cds-table-cell": {
+      "attributes": [
+        "overflow-menu-on-hover",
+        "size"
+      ],
+      "properties": [
+        "overflowMenuOnHover",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-table-cell-content": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-table-expanded-row": {
+      "attributes": [
+        "colspan",
+        "expanded",
+        "filtered",
+        "highlighted",
+        "selected"
+      ],
+      "properties": [
+        "colSpan",
+        "expanded",
+        "filtered",
+        "highlighted",
+        "selected"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-table-head": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-table-header-cell": {
+      "attributes": [
+        "expandable",
+        "is-selectable",
+        "is-sortable",
+        "sort-active",
+        "sort-cycle",
+        "sort-direction"
+      ],
+      "properties": [
+        "isExpandable",
+        "isSelectable",
+        "isSortable",
+        "sortActive",
+        "sortCycle",
+        "sortDirection"
+      ],
+      "events": [
+        "cds-table-header-cell-sort"
+      ],
+      "slots": []
+    },
+    "cds-table-header-description": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-table-header-row": {
+      "attributes": [
+        "batch-expansion",
+        "disabled",
+        "filtered",
+        "hide-checkbox",
+        "highlighted",
+        "overflow-menu-on-hover",
+        "selected",
+        "selection-label",
+        "selection-name",
+        "selection-value"
+      ],
+      "properties": [
+        "batchExpansion",
+        "disabled",
+        "filtered",
+        "hideCheckbox",
+        "highlighted",
+        "overflowMenuOnHover",
+        "selected",
+        "selectionLabel",
+        "selectionName",
+        "selectionValue"
+      ],
+      "events": [
+        "cds-checkbox-changed",
+        "cds-radio-button-changed",
+        "cds-table-change-selection-all",
+        "cds-table-row-change-selection",
+        "cds-table-row-expando-beingtoggled",
+        "cds-table-row-expando-toggled"
+      ],
+      "slots": []
+    },
+    "cds-table-header-title": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-table-row": {
+      "attributes": [
+        "batch-expansion",
+        "disabled",
+        "filtered",
+        "hide-checkbox",
+        "highlighted",
+        "overflow-menu-on-hover",
+        "selected",
+        "selection-label",
+        "selection-name",
+        "selection-value"
+      ],
+      "properties": [
+        "batchExpansion",
+        "disabled",
+        "filtered",
+        "hideCheckbox",
+        "highlighted",
+        "overflowMenuOnHover",
+        "selected",
+        "selectionLabel",
+        "selectionName",
+        "selectionValue"
+      ],
+      "events": [
+        "cds-checkbox-changed",
+        "cds-radio-button-changed",
+        "cds-table-row-change-selection",
+        "cds-table-row-expando-beingtoggled",
+        "cds-table-row-expando-toggled"
+      ],
+      "slots": []
+    },
+    "cds-table-skeleton": {
+      "attributes": [
+        "column-count",
+        "row-count",
+        "show-header",
+        "show-toolbar",
+        "size",
+        "toolbar-label",
+        "zebra"
+      ],
+      "properties": [
+        "columnCount",
+        "rowCount",
+        "showHeader",
+        "showToolbar",
+        "size",
+        "toolbarLabel",
+        "zebra"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-table-toolbar": {
+      "attributes": [
+        "size"
+      ],
+      "properties": [
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-table-toolbar-content": {
+      "attributes": [
+        "has-batch-actions",
+        "size"
+      ],
+      "properties": [
+        "hasBatchActions",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-table-toolbar-search": {
+      "attributes": [
+        "autocomplete",
+        "autofocus",
+        "close-button-label-text",
+        "disabled",
+        "expandable",
+        "expanded",
+        "hascustomicon",
+        "label-text",
+        "name",
+        "persistent",
+        "placeholder",
+        "role",
+        "size",
+        "type",
+        "value"
+      ],
+      "properties": [
+        "autoComplete",
+        "autofocus",
+        "closeButtonLabelText",
+        "disabled",
+        "expandable",
+        "expanded",
+        "form",
+        "hasCustomIcon",
+        "labelText",
+        "labels",
+        "name",
+        "persistent",
+        "placeholder",
+        "role",
+        "size",
+        "type",
+        "validationMessage",
+        "validity",
+        "value",
+        "willValidate"
+      ],
+      "events": [
+        "cds-search-input"
+      ],
+      "slots": []
+    },
+    "cds-tabs": {
+      "attributes": [
+        "dismissable",
+        "full-width",
+        "icon",
+        "icon-size",
+        "low-contrast",
+        "selected-index",
+        "selected-item-assistive-text",
+        "selecting-items-assistive-text",
+        "selection-mode",
+        "size",
+        "trigger-content",
+        "type",
+        "value",
+        "vertical"
+      ],
+      "properties": [
+        "dismissable",
+        "fullWidth",
+        "iconOnly",
+        "iconSize",
+        "lowContrast",
+        "selectedIndex",
+        "selectedItemAssistiveText",
+        "selectingItemsAssistiveText",
+        "selectionMode",
+        "size",
+        "triggerContent",
+        "type",
+        "value",
+        "vertical"
+      ],
+      "events": [
+        "cds-content-switcher-beingselected",
+        "cds-content-switcher-selected",
+        "cds-tabs-beingselected",
+        "cds-tabs-selected"
+      ],
+      "slots": []
+    },
+    "cds-tabs-skeleton": {
+      "attributes": [
+        "contained"
+      ],
+      "properties": [
+        "contained"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-tabs-vertical": {
+      "attributes": [
+        "custom-height"
+      ],
+      "properties": [
+        "customHeight"
+      ],
+      "events": [],
+      "slots": [
+        "panel",
+        "tabs"
+      ]
+    },
+    "cds-tag": {
+      "attributes": [
+        "disabled",
+        "filter",
+        "has-custom-icon",
+        "open",
+        "size",
+        "title",
+        "type"
+      ],
+      "properties": [
+        "disabled",
+        "filter",
+        "hasCustomIcon",
+        "open",
+        "size",
+        "title",
+        "type"
+      ],
+      "events": [
+        "cds-tag-beingclosed",
+        "cds-tag-closed"
+      ],
+      "slots": [],
+      "deprecatedAttributes": [
+        "filter",
+        "title"
+      ],
+      "deprecatedProperties": [
+        "filter",
+        "title"
+      ]
+    },
+    "cds-tag-skeleton": {
+      "attributes": [
+        "size"
+      ],
+      "properties": [
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-tearsheet": {
+      "attributes": [
+        "aria-label",
+        "container-class-name",
+        "influencer-width",
+        "open",
+        "prevent-close-on-click-outside",
+        "selector-primary-focus",
+        "selectors-floating-menus",
+        "summary-content-width",
+        "variant",
+        "vertical-gap"
+      ],
+      "properties": [
+        "ariaLabel",
+        "containerClassName",
+        "influencerWidth",
+        "launcherButtonRef",
+        "open",
+        "preventCloseOnClickOutside",
+        "selectorPrimaryFocus",
+        "selectorsFloatingMenus",
+        "summaryContentWidth",
+        "variant",
+        "verticalGap"
+      ],
+      "events": [
+        "cds-tearsheet-beingclosed",
+        "cds-tearsheet-closed",
+        "cds-tearsheet-collapse-change",
+        "cds-tearsheet-opened"
+      ],
+      "slots": [
+        "body",
+        "footer",
+        "header",
+        "influencer"
+      ]
+    },
+    "cds-tearsheet-body": {
+      "attributes": [
+        "is-flush",
+        "slot"
+      ],
+      "properties": [
+        "isFlush",
+        "slot"
+      ],
+      "events": [],
+      "slots": [
+        "influencer",
+        "main-content",
+        "summary-content"
+      ]
+    },
+    "cds-tearsheet-footer": {
+      "attributes": [
+        "actions",
+        "button-size",
+        "slot"
+      ],
+      "properties": [
+        "actions",
+        "buttonSize",
+        "slot"
+      ],
+      "events": [],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-tearsheet-header": {
+      "attributes": [
+        "close-icon-description",
+        "disable-header-collapse",
+        "hide-close-button",
+        "slot"
+      ],
+      "properties": [
+        "closeIconDescription",
+        "disableHeaderCollapse",
+        "hideCloseButton",
+        "slot"
+      ],
+      "events": [
+        "cds-tearsheet-header-collapse-change"
+      ],
+      "slots": [
+        "(default)",
+        "header-content",
+        "navigation-bar"
+      ]
+    },
+    "cds-tearsheet-header-content": {
+      "attributes": [
+        "slot",
+        "title"
+      ],
+      "properties": [
+        "slot",
+        "title"
+      ],
+      "events": [
+        "cds-tearsheet-header-close-button-clicked"
+      ],
+      "slots": [
+        "decorator",
+        "description",
+        "label",
+        "title-end",
+        "title-start"
+      ]
+    },
+    "cds-tearsheet-influencer": {
+      "attributes": [
+        "influencer-panel-aria-label",
+        "influencer-panel-open",
+        "is-flush",
+        "slot"
+      ],
+      "properties": [
+        "influencerPanelAriaLabel",
+        "influencerPanelOpen",
+        "isFlush",
+        "slot"
+      ],
+      "events": [
+        "cds-tearsheet-influencer-closed"
+      ],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-tearsheet-navigation-bar": {
+      "attributes": [
+        "slot"
+      ],
+      "properties": [
+        "slot"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-tearsheet-scroller": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batch-action",
+        "button-class-name",
+        "collapsetext",
+        "danger-description",
+        "disabled",
+        "download",
+        "expandtext",
+        "has-main-content",
+        "href",
+        "hreflang",
+        "isexpressive",
+        "isselected",
+        "kind",
+        "link-role",
+        "opentooltip",
+        "ping",
+        "rel",
+        "size",
+        "slot",
+        "tab-index",
+        "target",
+        "tooltip-alignment",
+        "tooltip-position",
+        "tooltip-text",
+        "type"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "autofocus",
+        "batchAction",
+        "buttonClassName",
+        "collapseText",
+        "dangerDescription",
+        "disabled",
+        "download",
+        "expandText",
+        "hasMainContent",
+        "href",
+        "hreflang",
+        "isExpressive",
+        "isSelected",
+        "kind",
+        "linkRole",
+        "openTooltip",
+        "ping",
+        "rel",
+        "size",
+        "slot",
+        "tabIndex",
+        "target",
+        "tooltipAlignment",
+        "tooltipPosition",
+        "tooltipText",
+        "type"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-tearsheet-stack": {
+      "attributes": [
+        "stack-step-size"
+      ],
+      "properties": [
+        "stackStepSize"
+      ],
+      "events": [
+        "cds-tearsheet-stack-connected",
+        "cds-tearsheet-stack-step-size-changed"
+      ],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-tearsheet-summary-content": {
+      "attributes": [
+        "is-flush",
+        "slot",
+        "summary-panel-aria-label",
+        "summary-panel-open"
+      ],
+      "properties": [
+        "isFlush",
+        "slot",
+        "summaryPanelAriaLabel",
+        "summaryPanelOpen"
+      ],
+      "events": [
+        "cds-tearsheet-summary-closed"
+      ],
+      "slots": [
+        "(default)"
+      ]
+    },
+    "cds-text-input": {
+      "attributes": [
+        "autocomplete",
+        "autofocus",
+        "disabled",
+        "enable-counter",
+        "helper-text",
+        "hide-label",
+        "hidepasswordlabel",
+        "inline",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label",
+        "max-count",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "show-password-visibility-toggle",
+        "showpasswordlabel",
+        "size",
+        "tooltipalignment",
+        "tooltipdirection",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "autocomplete",
+        "autofocus",
+        "disabled",
+        "enableCounter",
+        "form",
+        "helperText",
+        "hideLabel",
+        "hidePasswordLabel",
+        "inline",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "label",
+        "labels",
+        "maxCount",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "requiredValidityMessage",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle",
+        "size",
+        "tooltipAlignment",
+        "tooltipDirection",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "change",
+        "invalid"
+      ],
+      "slots": [
+        "helper-text",
+        "label-text",
+        "validity-message"
+      ],
+      "deprecatedAttributes": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ],
+      "deprecatedProperties": [
+        "hidePasswordLabel",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle"
+      ]
+    },
+    "cds-text-input-skeleton": {
+      "attributes": [
+        "hide-label",
+        "size"
+      ],
+      "properties": [
+        "hideLabel",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-textarea": {
+      "attributes": [
+        "autocomplete",
+        "autofocus",
+        "cols",
+        "counter-mode",
+        "disabled",
+        "enable-counter",
+        "helper-text",
+        "hide-label",
+        "hidepasswordlabel",
+        "id",
+        "inline",
+        "invalid",
+        "invalid-text",
+        "isfluid",
+        "label",
+        "max-count",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "rows",
+        "show-password-visibility-toggle",
+        "showpasswordlabel",
+        "size",
+        "tooltipalignment",
+        "tooltipdirection",
+        "type",
+        "validity-message",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "autocomplete",
+        "autofocus",
+        "cols",
+        "counterMode",
+        "disabled",
+        "enableCounter",
+        "form",
+        "helperText",
+        "hideLabel",
+        "hidePasswordLabel",
+        "id",
+        "inline",
+        "invalid",
+        "invalidText",
+        "isFluid",
+        "label",
+        "labels",
+        "maxCount",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "requiredValidityMessage",
+        "rows",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle",
+        "size",
+        "tooltipAlignment",
+        "tooltipDirection",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "change",
+        "input",
+        "invalid"
+      ],
+      "slots": [
+        "helper-text",
+        "label-text",
+        "validity-message"
+      ],
+      "deprecatedAttributes": [
+        "hidepasswordlabel",
+        "show-password-visibility-toggle",
+        "showpasswordlabel"
+      ],
+      "deprecatedProperties": [
+        "hidePasswordLabel",
+        "showPasswordLabel",
+        "showPasswordVisibilityToggle"
+      ]
+    },
+    "cds-textarea-skeleton": {
+      "attributes": [
+        "hide-label"
+      ],
+      "properties": [
+        "hideLabel"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-tile": {
+      "attributes": [
+        "color-scheme",
+        "has-rounded-corners"
+      ],
+      "properties": [
+        "colorScheme",
+        "hasRoundedCorners"
+      ],
+      "events": [],
+      "slots": [],
+      "deprecatedAttributes": [
+        "color-scheme"
+      ],
+      "deprecatedProperties": [
+        "colorScheme"
+      ]
+    },
+    "cds-tile-group": {
+      "attributes": [
+        "currentradioselection",
+        "currentselections",
+        "disabled",
+        "fieldset-class-name",
+        "radiotiles",
+        "selectabletiles"
+      ],
+      "properties": [
+        "currentRadioSelection",
+        "currentSelections",
+        "disabled",
+        "fieldsetClassName",
+        "radioTiles",
+        "selectableTiles"
+      ],
+      "events": [
+        "cds-current-radio-tile-selection",
+        "cds-current-selectable-tile-selections"
+      ],
+      "slots": []
+    },
+    "cds-time-picker": {
+      "attributes": [
+        "disabled",
+        "hide-label",
+        "invalid",
+        "invalid-text",
+        "label-text",
+        "max-length",
+        "name",
+        "pattern",
+        "placeholder",
+        "readonly",
+        "required",
+        "required-validity-message",
+        "size",
+        "type",
+        "validity-message",
+        "value",
+        "warning",
+        "warning-text"
+      ],
+      "properties": [
+        "disabled",
+        "form",
+        "hideLabel",
+        "invalid",
+        "invalidText",
+        "labelText",
+        "labels",
+        "maxLength",
+        "name",
+        "pattern",
+        "placeholder",
+        "readOnly",
+        "required",
+        "requiredValidityMessage",
+        "size",
+        "type",
+        "validationMessage",
+        "validity",
+        "validityMessage",
+        "value",
+        "warning",
+        "warningText",
+        "willValidate"
+      ],
+      "events": [
+        "change",
+        "invalid"
+      ],
+      "slots": [
+        "label-text",
+        "time-picker-select",
+        "validity-message"
+      ]
+    },
+    "cds-time-picker-select": {
+      "attributes": [
+        "aria-label",
+        "default-value",
+        "disabled",
+        "id",
+        "name",
+        "readonly",
+        "size",
+        "value"
+      ],
+      "properties": [
+        "ariaLabel",
+        "defaultValue",
+        "disabled",
+        "form",
+        "id",
+        "labels",
+        "name",
+        "readOnly",
+        "size",
+        "validationMessage",
+        "validity",
+        "value",
+        "willValidate"
+      ],
+      "events": [
+        "cds-select-selected"
+      ],
+      "slots": []
+    },
+    "cds-toast-notification": {
+      "attributes": [
+        "aria-label",
+        "caption",
+        "hide-close-button",
+        "kind",
+        "low-contrast",
+        "open",
+        "status-icon-description",
+        "subtitle",
+        "timeout",
+        "title"
+      ],
+      "properties": [
+        "ariaLabel",
+        "caption",
+        "hideCloseButton",
+        "kind",
+        "lowContrast",
+        "open",
+        "statusIconDescription",
+        "subtitle",
+        "timeout",
+        "title"
+      ],
+      "events": [
+        "cds-notification-beingclosed",
+        "cds-notification-closed"
+      ],
+      "slots": [
+        "subtitle",
+        "title"
+      ]
+    },
+    "cds-toggle": {
+      "attributes": [
+        "aria-labelledby",
+        "checked",
+        "data-table",
+        "default-checked",
+        "disabled",
+        "helper-text",
+        "hide-checkbox",
+        "hidelabel",
+        "id",
+        "indeterminate",
+        "invalid",
+        "invalid-text",
+        "label-a",
+        "label-b",
+        "label-text",
+        "name",
+        "read-only",
+        "readonly",
+        "size",
+        "title",
+        "toggled",
+        "value",
+        "warn",
+        "warn-text"
+      ],
+      "properties": [
+        "ariaLabelledby",
+        "checked",
+        "dataTable",
+        "defaultChecked",
+        "disabled",
+        "form",
+        "helperText",
+        "hideCheckbox",
+        "hideLabel",
+        "id",
+        "indeterminate",
+        "invalid",
+        "invalidText",
+        "labelA",
+        "labelB",
+        "labelText",
+        "labels",
+        "name",
+        "readOnly",
+        "readonly",
+        "size",
+        "title",
+        "toggled",
+        "validationMessage",
+        "validity",
+        "value",
+        "warn",
+        "warnText",
+        "willValidate"
+      ],
+      "events": [
+        "cds-checkbox-changed",
+        "cds-toggle-changed"
+      ],
+      "slots": [
+        "checked-text",
+        "label-text",
+        "unchecked-text"
+      ],
+      "deprecatedAttributes": [
+        "checked"
+      ],
+      "deprecatedProperties": [
+        "checked"
+      ]
+    },
+    "cds-toggle-skeleton": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    },
+    "cds-toggletip": {
+      "attributes": [
+        "alignment",
+        "alignment-axis-offset",
+        "autoalign",
+        "button-label",
+        "default-open",
+        "open"
+      ],
+      "properties": [
+        "alignment",
+        "alignmentAxisOffset",
+        "autoalign",
+        "buttonLabel",
+        "defaultOpen",
+        "open"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-tooltip": {
+      "attributes": [
+        "align",
+        "alignment-axis-offset",
+        "autoalign",
+        "autoalign-boundary",
+        "backgroundtoken",
+        "border",
+        "caret",
+        "closeonactivation",
+        "data-table",
+        "defaultopen",
+        "dropshadow",
+        "enter-delay-ms",
+        "highcontrast",
+        "keyboard-only",
+        "leave-delay-ms",
+        "open",
+        "size",
+        "tabtip",
+        "timeoutid",
+        "toolbar-action"
+      ],
+      "properties": [
+        "align",
+        "alignmentAxisOffset",
+        "autoAlignBoundary",
+        "autoalign",
+        "backgroundToken",
+        "border",
+        "caret",
+        "closeOnActivation",
+        "dataTable",
+        "defaultOpen",
+        "dropShadow",
+        "enterDelayMs",
+        "highContrast",
+        "keyboardOnly",
+        "leaveDelayMs",
+        "open",
+        "size",
+        "tabTip",
+        "timeoutId",
+        "toolbarAction"
+      ],
+      "events": [
+        "cds-popover-beingclosed",
+        "cds-popover-closed"
+      ],
+      "slots": [],
+      "deprecatedAttributes": [
+        "caret"
+      ],
+      "deprecatedProperties": [
+        "caret"
+      ]
+    },
+    "cds-tooltip-content": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "backgroundtoken",
+        "border",
+        "caret",
+        "dropshadow",
+        "highcontrast",
+        "open",
+        "slot",
+        "tabtip"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "backgroundToken",
+        "border",
+        "caret",
+        "dropShadow",
+        "highContrast",
+        "open",
+        "slot",
+        "tabTip"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-tree-node": {
+      "attributes": [
+        "active",
+        "disabled",
+        "href",
+        "id",
+        "is-expanded",
+        "label",
+        "onclick",
+        "selected"
+      ],
+      "properties": [
+        "active",
+        "disabled",
+        "href",
+        "id",
+        "isExpanded",
+        "label",
+        "onClick",
+        "selected"
+      ],
+      "events": [
+        "cds-tree-node-selected",
+        "cds-tree-node-toggled"
+      ],
+      "slots": []
+    },
+    "cds-tree-view": {
+      "attributes": [
+        "hide-label",
+        "label",
+        "size"
+      ],
+      "properties": [
+        "hideLabel",
+        "label",
+        "size"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-truncated-text": {
+      "attributes": [
+        "align",
+        "autoalign",
+        "collapse-label",
+        "expand-label",
+        "id",
+        "lines",
+        "type",
+        "value"
+      ],
+      "properties": [
+        "align",
+        "autoalign",
+        "collapseLabel",
+        "expandLabel",
+        "id",
+        "lines",
+        "type",
+        "value"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-unordered-list": {
+      "attributes": [
+        "is-expressive",
+        "nested"
+      ],
+      "properties": [
+        "isExpressive",
+        "nested"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "cds-user-avatar": {
+      "attributes": [
+        "background-color",
+        "image",
+        "image-description",
+        "name",
+        "size",
+        "theme",
+        "tooltip-alignment",
+        "tooltip-text"
+      ],
+      "properties": [
+        "backgroundColor",
+        "image",
+        "imageDescription",
+        "name",
+        "size",
+        "theme",
+        "tooltipAlignment",
+        "tooltipText"
+      ],
+      "events": [],
+      "slots": []
+    },
+    "feature-flags": {
+      "attributes": [
+        "enable-dialog-element",
+        "enable-experimental-focus-wrap-without-sentinels",
+        "enable-focus-wrap-without-sentinels",
+        "enable-treeview-controllable",
+        "enable-v12-autoalign",
+        "enable-v12-dynamic-floating-styles",
+        "enable-v12-overflowmenu",
+        "enable-v12-release",
+        "enable-v12-tile-default-icons",
+        "enable-v12-tile-radio-icons",
+        "enable-v12-toggle-reduced-label-spacing"
+      ],
+      "properties": [],
+      "events": [],
+      "slots": [],
+      "deprecatedAttributes": [
+        "enable-experimental-focus-wrap-without-sentinels"
+      ]
+    },
+    "step-group": {
+      "attributes": [],
+      "properties": [],
+      "events": [],
+      "slots": []
+    }
+  }
+}

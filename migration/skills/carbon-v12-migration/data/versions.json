@@ -1,0 +1,23 @@
+{
+  "v11": {
+    "@carbon/react": "1.122.1",
+    "@carbon/web-components": "2.69.0",
+    "@carbon/styles": "1.121.0",
+    "@carbon/themes": "11.87.0",
+    "@carbon/layout": "11.64.0",
+    "@carbon/motion": "11.58.0",
+    "@carbon/type": "11.72.0",
+    "@carbon/icons-react": "11.93.0"
+  },
+  "v12": {
+    "@carbon/react": "2.0.0-alpha.25",
+    "@carbon/web-components": "3.0.0-alpha.26",
+    "@carbon/styles": "2.0.0-alpha.21",
+    "@carbon/themes": "12.0.0-alpha.12",
+    "@carbon/layout": "12.0.0-alpha.10",
+    "@carbon/motion": "12.0.0-alpha.12",
+    "@carbon/type": "12.0.0-alpha.10",
+    "@carbon/icons-react": "12.0.0-alpha.8"
+  },
+  "v12Tag": "v12-alpha"
+}
