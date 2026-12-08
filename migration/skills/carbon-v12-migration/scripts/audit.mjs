@@ -1,0 +1,517 @@
+#!/usr/bin/env node
+/**
+ * Audits a v11 app for the v12 migration. Read-only.
+ *
+ *   node audit.mjs <app-dir> [--components Button,OverflowMenu] [--out audit.json]
+ *
+ * Finds what the app uses from @carbon/react and Carbon Sass, classifies each
+ * use with data/rules.json and data/diff/*.json (codemod, codemod-partial,
+ * agent-rewrite, blocked, no-change), and works out which tests break or
+ * can't see a change (test gaps). Prints JSON to stdout unless --out is given.
+ *
+ * Scope (v0): @carbon/react and its Sass (@carbon/react/scss, @carbon/styles).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+import { loadData, removedScssModules } from './lib/data.mjs';
+import { JS_EXT, listSourceFiles, resolveRelative } from './lib/files.mjs';
+import { isTestFile, loadTypeScript, scanJs } from './lib/js.mjs';
+import { scanScss } from './lib/scss.mjs';
+
+const REACT = '@carbon/react';
+const STYLE_PACKAGES = ['@carbon/react', '@carbon/styles'];
+const LABEL_PROPS = new Set(['labelText', 'titleText', 'legendText', 'label']);
+const INTERACTIVE =
+  /<(a|button|Link|Button|IconButton|Toggletip|ToggletipButton|Tooltip)\b/;
+const EMPTY_CHILDREN = new Set([
+  '',
+  "{''}",
+  '{""}',
+  '{" "}',
+  "{' '}",
+  '{null}',
+]);
+
+const asArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
+const pascal = (kebab) =>
+  kebab.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
+
+/** Fields copied from a rule onto a finding. */
+function fromRule(rule) {
+  const out = {};
+  for (const key of [
+    'outcome',
+    'codemod',
+    'codemodOptions',
+    'codemodGap',
+    'v12Doc',
+    'note',
+    'reason',
+    'remedies',
+    'testImpact',
+    'testPatterns',
+    'testReason',
+    'testSuggestion',
+  ])
+    if (rule[key] !== undefined) out[key] = rule[key];
+  return out;
+}
+
+export async function audit(targetDir, { components } = {}) {
+  const root = path.resolve(targetDir);
+  loadTypeScript(root);
+  const data = loadData();
+  const { rules } = data;
+  const reactDiff = data.diff.react;
+  const removedExports = new Set(reactDiff.exports?.removed ?? []);
+  const removedModules = removedScssModules(data);
+
+  const files = listSourceFiles(root);
+  const fileSet = new Set(files);
+  const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+
+  // Custom $prefix, if the app configures one.
+  let prefix = 'cds';
+  for (const f of files.filter((f) => f.endsWith('.scss'))) {
+    const m = /\$prefix\s*:\s*['"]?([\w-]+)['"]?/.exec(read(f));
+    if (m) prefix = m[1];
+  }
+
+  const findings = new Map();
+  function add(file, line, symbol, component, rule, extra = {}) {
+    const finding = {
+      file,
+      line,
+      symbol,
+      component,
+      ...fromRule(rule),
+      ...extra,
+    };
+    const key = `${file}\0${symbol}\0${finding.outcome}`;
+    const existing = findings.get(key);
+    if (existing) {
+      existing.lines = [
+        ...new Set([...(existing.lines ?? [existing.line]), line]),
+      ];
+      existing.identifiers = [
+        ...new Set([
+          ...(existing.identifiers ?? []),
+          ...(extra.identifiers ?? []),
+        ]),
+      ];
+      return;
+    }
+    findings.set(key, finding);
+  }
+
+  const scans = new Map(); // JS file -> scan
+  const tests = []; // { file, scan }
+
+  for (const file of files) {
+    if (JS_EXT.test(file)) {
+      const scan = scanJs(file, read(file));
+      scans.set(file, scan);
+      if (isTestFile(file)) {
+        tests.push({ file, scan });
+        continue;
+      }
+      auditJs(file, scan);
+    } else if (file.endsWith('.scss') || file.endsWith('.css')) {
+      auditStyles(file, scanScss(read(file), { prefix }));
+    }
+  }
+
+  function auditJs(file, scan) {
+    const carbon = new Map(); // local -> imported name
+    for (const imp of scan.imports) {
+      if (imp.source !== REACT || !imp.local) continue;
+      carbon.set(imp.local, imp.imported);
+      if (removedExports.has(imp.imported)) {
+        const rule =
+          rules.react.imports.find((r) => r.names.includes(imp.imported)) ??
+          rules.defaults.removedExport;
+        add(
+          file,
+          imp.line,
+          `import:${REACT}#${imp.imported}`,
+          imp.imported,
+          rule
+        );
+      }
+    }
+    const listSelection = scan.elements.some(
+      (e) =>
+        carbon.get(e.local) === 'StructuredListWrapper' &&
+        e.attrs.some((a) => a.name === 'selection')
+    );
+
+    for (const el of scan.elements) {
+      const component = carbon.get(el.local);
+      if (!component || el.member) continue;
+
+      for (const rule of rules.react.elements)
+        if (rule.components.includes(component))
+          add(file, el.line, component, component, rule);
+
+      const info = reactDiff.components?.[component] ?? {};
+      const deprecated = new Set(info.deprecatedInV11 ?? []);
+      const deprecatedValues = new Set(info.deprecatedValuesInV11 ?? []);
+      for (const attr of el.attrs) {
+        if (deprecatedValues.has(attr.name) && attr.value != null) {
+          const literal = attr.value.replace(/^\{?\s*['"`]|['"`]\s*\}?$/g, '');
+          const r = rules.react.values.find(
+            (v) =>
+              (v.components === '*' || v.components.includes(component)) &&
+              v.props.includes(attr.name) &&
+              new RegExp(v.pattern).test(literal)
+          );
+          if (r)
+            add(
+              file,
+              attr.line,
+              `${component}[${attr.name}="${literal}"]`,
+              component,
+              r
+            );
+        }
+        const specific = rules.react.props.find(
+          (r) =>
+            Array.isArray(r.components) &&
+            r.components.includes(component) &&
+            r.props.includes(attr.name)
+        );
+        const generic =
+          !specific && deprecated.has(attr.name)
+            ? rules.react.props.find(
+                (r) => r.components === '*' && r.props.includes(attr.name)
+              )
+            : null;
+        const message = info.deprecationMessages?.[attr.name];
+        const rule =
+          specific ??
+          generic ??
+          (deprecated.has(attr.name)
+            ? {
+                ...rules.defaults.deprecatedProp,
+                ...(message ? { note: message } : {}),
+              }
+            : null);
+        if (rule)
+          add(
+            file,
+            attr.line,
+            rule.symbol ?? `${component}[${attr.name}]`,
+            rule.component ?? component,
+            rule,
+            {
+              identifiers: attr.identifier ? [attr.identifier] : [],
+            }
+          );
+
+        if (
+          LABEL_PROPS.has(attr.name) &&
+          attr.jsx &&
+          INTERACTIVE.test(attr.value ?? '')
+        ) {
+          const r = rules.react.detectors.find(
+            (d) => d.detector === 'interactive-label-content'
+          );
+          add(file, attr.line, `${component}[${attr.name}]`, component, r);
+        }
+        if (attr.name === 'decorator' || attr.name === 'slug') {
+          const r = rules.react.detectors.find(
+            (d) => d.detector === 'decorator-placement'
+          );
+          add(file, attr.line, `${component}[decorator]`, component, r);
+        }
+      }
+
+      if (
+        listSelection &&
+        component === 'StructuredListCell' &&
+        el.attrs.some((a) => a.name === 'head') &&
+        (el.selfClosing || EMPTY_CHILDREN.has(el.childrenText))
+      ) {
+        const r = rules.react.detectors.find(
+          (d) => d.detector === 'selection-head-placeholder-cell'
+        );
+        add(file, el.line, r.symbol, 'StructuredList', r);
+      }
+    }
+  }
+
+  function auditStyles(file, scan) {
+    for (const load of scan.loads) {
+      const url = load.url.replace(/^~/, '');
+      const pkg = STYLE_PACKAGES.find((p) => url.startsWith(`${p}/`));
+      if (!pkg) continue;
+      const sub = url
+        .slice(pkg.length + 1)
+        .replace(/\/_([^/]+)$/, '/$1')
+        .replace(/\.s?css$/, '');
+      if (!removedModules[pkg].has(sub)) continue;
+      const rule =
+        rules.styles.modules.find((r) => r.modules.includes(sub)) ??
+        rules.defaults.removedModule;
+      add(file, load.line, `scss:${url}`, pascal(sub.split('/').pop()), {
+        ...rule,
+        note: rule.note?.replace('<package>', pkg),
+      });
+    }
+
+    for (const block of scan.rules) {
+      if (!block.declarations.length || !block.carbonClasses.length) continue;
+      const subjects = new Set(
+        block.selector
+          .split(',')
+          .map(
+            (part) =>
+              [
+                ...part.matchAll(new RegExp(`\\.(${prefix}--[\\w-]+)`, 'g')),
+              ].pop()?.[1]
+          )
+          .filter(Boolean)
+      );
+      for (const cls of subjects) {
+        const normalized = cls.replace(new RegExp(`^${prefix}--`), 'cds--');
+        let match = null;
+        for (const rule of rules.styles.selectors) {
+          if (!new RegExp(rule.class).test(normalized)) continue;
+          if (rule.unless && block.selector.includes(rule.unless)) continue;
+          const decl = rule.properties
+            ? block.declarations.find((d) =>
+                rule.properties.some((p) => new RegExp(p).test(d.property))
+              )
+            : block.declarations[0];
+          if (decl) {
+            match = { rule, decl };
+            break;
+          }
+        }
+        const component =
+          match?.rule.component ??
+          pascal(normalized.replace(/^cds--/, '').split('__')[0]);
+        if (match) {
+          const { rule, decl } = match;
+          const symbol = rule.properties
+            ? `selector:.${cls}[${decl.property}]`
+            : `selector:.${cls}`;
+          add(file, decl.line, symbol, component, rule);
+        } else {
+          const decl = block.declarations[0];
+          add(
+            file,
+            decl.line,
+            `selector:.${cls}[${decl.property}]`,
+            component,
+            rules.defaults.selector
+          );
+        }
+      }
+    }
+  }
+
+  let list = [...findings.values()];
+  if (components?.length) {
+    const wanted = new Set(components.map((c) => c.toLowerCase()));
+    list = list.filter((f) => wanted.has(String(f.component).toLowerCase()));
+  }
+
+  const testGaps = findTestGaps(list, tests, scans, fileSet, files, root);
+  for (const f of list) {
+    delete f.testPatterns;
+    delete f.testReason;
+    delete f.testSuggestion;
+    delete f.identifiers;
+  }
+
+  return {
+    target: root,
+    scope: components?.length ? components : 'all',
+    prefix,
+    files: files.length,
+    tests: detectTests(root, tests),
+    findings: list.sort(
+      (a, b) =>
+        a.file.localeCompare(b.file) ||
+        a.line - b.line ||
+        a.symbol.localeCompare(b.symbol)
+    ),
+    testGaps,
+  };
+}
+
+function detectTests(root, tests) {
+  let pkg = {};
+  try {
+    pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  } catch {
+    // no package.json
+  }
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+  const runner = [
+    'vitest',
+    'jest',
+    'mocha',
+    '@playwright/test',
+    'cypress',
+  ].filter((r) => r in deps);
+  return {
+    script: pkg.scripts?.test ?? null,
+    runners: runner,
+    files: tests.map((t) => t.file),
+    count: tests.reduce((n, t) => n + t.scan.tests.length, 0),
+  };
+}
+
+/**
+ * Test gaps: tests that a change breaks (breaks: true) and changes no test can
+ * see (breaks: false).
+ */
+function findTestGaps(findings, tests, scans, fileSet, files, root) {
+  const gaps = new Map();
+  const word = (id) => new RegExp(`\\b${id.replace(/[$]/g, '\\$')}\\b`);
+
+  // source file -> [{ testFile, locals, rendersInFile }]
+  const coverage = new Map();
+  for (const t of tests) {
+    const text = fs.readFileSync(path.join(root, t.file), 'utf8');
+    for (const imp of t.scan.imports) {
+      const src = resolveRelative(t.file, imp.source, fileSet);
+      if (!src || !imp.local) continue;
+      const entry = coverage.get(src) ?? new Map();
+      const c = entry.get(t.file) ?? {
+        test: t,
+        locals: new Set(),
+        renders: false,
+      };
+      c.locals.add(imp.local);
+      if (text.includes(`<${imp.local}`)) c.renders = true;
+      entry.set(t.file, c);
+      coverage.set(src, entry);
+    }
+  }
+
+  // Style files are covered through the components that import them.
+  const styleOwners = new Map();
+  for (const [file, scan] of scans)
+    for (const imp of scan.imports) {
+      const target = resolveRelative(file, imp.source, fileSet);
+      if (target && /\.s?css$/.test(target))
+        styleOwners.set(target, [...(styleOwners.get(target) ?? []), file]);
+    }
+
+  const broken = new Set(); // finding keys with a breaking gap
+  for (const f of findings) {
+    if (!f.testImpact || f.testImpact === 'none') continue;
+    if (/\.s?css$/.test(f.file)) continue;
+    const covering = coverage.get(f.file);
+    if (!covering) continue;
+    for (const { test, locals, renders } of covering.values()) {
+      for (const block of test.scan.tests) {
+        const involved =
+          block.jsx.some((j) => locals.has(j)) ||
+          (block.jsx.length === 0 && renders) ||
+          [...locals].some((l) => word(l).test(block.text));
+        if (!involved) continue;
+        const hit =
+          f.testPatterns?.find((p) => new RegExp(p).test(block.text)) ??
+          (f.identifiers ?? []).find((id) => word(id).test(block.text));
+        const snapshot =
+          f.testImpact === 'markup' &&
+          /toMatch(Inline)?Snapshot\(/.test(block.text) &&
+          block.jsx.some((j) => locals.has(j));
+        if (!hit && !snapshot) continue;
+        const key = `${test.file}\0${block.name}`;
+        const reason = f.identifiers?.includes(hit)
+          ? `Asserts ${hit}, which is wired to ${f.symbol}; that no longer applies in v12.`
+          : snapshot && !f.testPatterns?.includes(hit)
+            ? `${f.component}'s v12 markup changes, so the snapshot changes.${f.testReason ? ` ${f.testReason}` : ''}`
+            : (f.testReason ??
+              `Depends on ${f.component} markup that changes in v12.`);
+        const existing = gaps.get(key);
+        if (existing) {
+          if (!existing.components.includes(f.component))
+            existing.components.push(f.component);
+        } else {
+          gaps.set(key, {
+            file: test.file,
+            line: block.line,
+            test: block.name,
+            components: [f.component],
+            breaks: true,
+            reason,
+            suggestion:
+              f.testSuggestion ??
+              (snapshot
+                ? 'Review the snapshot diff, then update it.'
+                : 'Update the assertion to the v12 behaviour.'),
+            finding: f.symbol,
+          });
+        }
+        broken.add(`${f.file}\0${f.symbol}`);
+      }
+    }
+  }
+
+  // Changes no test can see: visual changes anywhere, and markup changes in
+  // files without tests (tests that query by role and text survive markup
+  // changes, so those aren't gaps).
+  for (const f of findings) {
+    if (!f.testImpact || f.testImpact === 'none') continue;
+    if (broken.has(`${f.file}\0${f.symbol}`)) continue;
+    const owners = /\.s?css$/.test(f.file)
+      ? (styleOwners.get(f.file) ?? [])
+      : [f.file];
+    for (const owner of owners) {
+      const covering = coverage.get(owner);
+      if (covering && f.testImpact !== 'visual') continue;
+      const file = covering ? [...covering.keys()][0] : owner;
+      const key = `${file}\0visual`;
+      const gap = gaps.get(key) ?? {
+        file,
+        components: [],
+        breaks: false,
+        reason: covering
+          ? 'These changes are visual. The existing tests keep passing, so nothing in the suite would catch a layout or appearance regression.'
+          : `${owner} has no tests, so these v12 changes are only caught by eye.`,
+        suggestion: covering
+          ? 'Add visual regression coverage for the affected states, and review fixed-width layouts.'
+          : 'Add a visual regression test (or at least a render test) before migrating.',
+      };
+      if (!gap.components.includes(f.component))
+        gap.components.push(f.component);
+      gaps.set(key, gap);
+    }
+  }
+  return [...gaps.values()].map((g) => ({
+    ...g,
+    component: g.components.join(', '),
+  }));
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: { components: { type: 'string' }, out: { type: 'string' } },
+  });
+  if (!positionals[0]) {
+    console.error('Usage: audit.mjs <app-dir> [--components A,B] [--out file]');
+    process.exit(1);
+  }
+  const result = await audit(positionals[0], {
+    components: values.components
+      ?.split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
+  });
+  const json = `${JSON.stringify(result, null, 2)}\n`;
+  if (values.out) {
+    fs.mkdirSync(path.dirname(path.resolve(values.out)), { recursive: true });
+    fs.writeFileSync(values.out, json);
+    console.error(
+      `${result.findings.length} findings, ${result.testGaps.length} test gaps -> ${values.out}`
+    );
+  } else process.stdout.write(json);
+}

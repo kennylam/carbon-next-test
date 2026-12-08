@@ -46,15 +46,21 @@
     "AILabel": {
       "deprecatedInV11": [
         "aiTextLabel",
-        "align",
         "caret",
         "slugLabel"
       ],
       "deprecatedInV12": [
         "aiTextLabel",
-        "align",
         "caret",
         "slugLabel"
+      ],
+      "deprecationMessages": {
+        "caret": "The `caret` prop has been deprecated and will be removed in the next major release of Carbon.",
+        "aiTextLabel": "`aiTextLabel` on `AILabel` has been deprecated - Please use the `textLabel` prop instead",
+        "slugLabel": "`slugLabel` on `AILabel` has been deprecated - Please use the `ariaLabel` prop instead"
+      },
+      "deprecatedValuesInV11": [
+        "align"
       ]
     },
     "AccordionItem": {
@@ -63,7 +69,10 @@
       ],
       "deprecatedInV12": [
         "renderExpando"
-      ]
+      ],
+      "deprecationMessages": {
+        "renderExpando": "The `renderExpando` prop has been deprecated and will be removed in the next major release of Carbon. Use the `renderToggle` prop instead."
+      }
     },
     "ActionableNotification": {
       "deprecatedInV11": [
@@ -73,13 +82,14 @@
       "deprecatedInV12": [
         "ariaLabel",
         "hasFocus"
-      ]
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "This prop syntax has been deprecated. Please use the new `aria-label`.",
+        "hasFocus": "hasFocus is deprecated. To conform to accessibility requirements hasFocus should always be `true` for ActionableNotification. If you were setting this prop to `false`, consider using the Callout component instead."
+      }
     },
     "Callout": {
-      "deprecatedInV11": [
-        "kind"
-      ],
-      "deprecatedInV12": [
+      "deprecatedValuesInV11": [
         "kind"
       ]
     },
@@ -89,7 +99,10 @@
       ],
       "deprecatedInV12": [
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "CheckboxGroup": {
       "deprecatedInV11": [
@@ -97,7 +110,10 @@
       ],
       "deprecatedInV12": [
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "ClickableTile": {
       "deprecatedInV11": [
@@ -105,18 +121,26 @@
       ],
       "deprecatedInV12": [
         "light"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `ClickableTile` is no longer needed and has been deprecated. It will be removed in the next major release. Use the Layer component instead."
+      }
     },
     "CodeSnippet": {
       "deprecatedInV11": [
-        "align",
         "ariaLabel",
         "light"
       ],
       "deprecatedInV12": [
-        "align",
         "ariaLabel",
         "light"
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "This prop syntax has been deprecated. Please use the new `aria-label`.",
+        "light": "The `light` prop for `CodeSnippet` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release."
+      },
+      "deprecatedValuesInV11": [
+        "align"
       ]
     },
     "ComboBox": {
@@ -129,13 +153,15 @@
         "ariaLabel",
         "light",
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "This prop syntax has been deprecated. Please use the new `aria-label`.",
+        "light": "The `light` prop for `Combobox` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release.",
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "ComboButton": {
-      "deprecatedInV11": [
-        "tooltipAlignment"
-      ],
-      "deprecatedInV12": [
+      "deprecatedValuesInV11": [
         "tooltipAlignment"
       ]
     },
@@ -145,7 +171,10 @@
       ],
       "deprecatedInV12": [
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "slug": "The `slug` prop for `ComposedModal` has been deprecated in favor of the new `decorator` prop. It will be removed in the next major release."
+      }
     },
     "ContentSwitcher": {
       "deprecatedInV11": [
@@ -153,7 +182,10 @@
       ],
       "deprecatedInV12": [
         "light"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `ContentSwitcher` is no longer needed and has been deprecated. It will be removed in the next major release."
+      }
     },
     "ControlledPasswordInput": {
       "deprecatedInV11": [
@@ -161,21 +193,18 @@
       ],
       "deprecatedInV12": [
         "light"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `ControlledPasswordInput` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release."
+      }
     },
     "Copy": {
-      "deprecatedInV11": [
-        "align"
-      ],
-      "deprecatedInV12": [
+      "deprecatedValuesInV11": [
         "align"
       ]
     },
     "CopyButton": {
-      "deprecatedInV11": [
-        "align"
-      ],
-      "deprecatedInV12": [
+      "deprecatedValuesInV11": [
         "align"
       ]
     },
@@ -185,7 +214,10 @@
       ],
       "deprecatedInV12": [
         "render"
-      ]
+      ],
+      "deprecationMessages": {
+        "render": "The prop `render` has been deprecated for the ProbeDataTable component. It will be removed in the next major release"
+      }
     },
     "DatePicker": {
       "deprecatedInV11": [
@@ -203,7 +235,15 @@
         "inline",
         "light",
         "parseDate"
-      ]
+      ],
+      "deprecationMessages": {
+        "appendTo": "The `appendTo` prop is deprecated and will be removed in the next major release. Please use the new `preview__DatePicker` component which doesn't use it — if that blocks you, tell us why: https://github.com/carbon-design-system/carbon/issues.",
+        "disable": "The `disable` prop is deprecated and will be removed in the next major release. Please use the new `preview__DatePicker` component which doesn't use it — if that blocks you, tell us why: https://github.com/carbon-design-system/carbon/issues.",
+        "enable": "The `enable` prop is deprecated and will be removed in the next major release. Please use the new `preview__DatePicker` component which doesn't use it — if that blocks you, tell us why: https://github.com/carbon-design-system/carbon/issues.",
+        "inline": "The `inline` prop is deprecated and will be removed in the next major release. Please use the new `preview__DatePicker` component which doesn't use it — if that blocks you, tell us why: https://github.com/carbon-design-system/carbon/issues.",
+        "light": "The `light` prop for `DatePicker` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release.",
+        "parseDate": "The `parseDate` prop is deprecated and will be removed in the next major release. Please use the new `preview__DatePicker` component which doesn't use it — if that blocks you, tell us why: https://github.com/carbon-design-system/carbon/issues."
+      }
     },
     "DatePickerInput": {
       "deprecatedInV11": [
@@ -211,7 +251,10 @@
       ],
       "deprecatedInV12": [
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "DefinitionTooltip": {
       "deprecatedInV11": [
@@ -219,7 +262,10 @@
       ],
       "deprecatedInV12": [
         "tooltipText"
-      ]
+      ],
+      "deprecationMessages": {
+        "tooltipText": "The tooltipText prop has been deprecated. Please use the `definition` prop instead."
+      }
     },
     "DismissibleTag": {
       "deprecatedInV11": [
@@ -227,7 +273,10 @@
       ],
       "deprecatedInV12": [
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "Dropdown": {
       "deprecatedInV11": [
@@ -239,7 +288,12 @@
         "ariaLabel",
         "light",
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "This prop syntax has been deprecated. Please use the new `aria-label`.",
+        "light": "The `light` prop for `Dropdown` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release.",
+        "slug": "The `slug` prop for `Dropdown` has been deprecated in favor of the new `decorator` prop. It will be removed in the next major release."
+      }
     },
     "ExpandableSearch": {
       "deprecatedInV11": [
@@ -249,7 +303,11 @@
       "deprecatedInV12": [
         "light",
         "role"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `Search` is no longer needed and has been deprecated in v11 in favor of the new `Layer` component. It will be moved in the next major release.",
+        "role": "The `role` prop has been deprecated since <input type=\"search\"> already provides correct semantics. It will be removed in the next major release of Carbon."
+      }
     },
     "ExpandableTile": {
       "deprecatedInV11": [
@@ -259,7 +317,11 @@
       "deprecatedInV12": [
         "light",
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `ExpandableTile` is no longer needed and has been deprecated. It will be removed in the next major release. Use the Layer component instead.",
+        "slug": "The `slug` prop for `ExpandableTile` has been deprecated in favor of the new `decorator` prop. It will be removed in the next major release."
+      }
     },
     "FeatureFlags": {
       "deprecatedInV11": [
@@ -267,7 +329,10 @@
       ],
       "deprecatedInV12": [
         "flags"
-      ]
+      ],
+      "deprecationMessages": {
+        "flags": "The `flags` prop for `FeatureFlag` has been deprecated. Please run the `featureflag-deprecate-flags-prop` codemod to migrate to individual boolean props.npx @carbon/upgrade migrate featureflag-deprecate-flags-prop --write"
+      }
     },
     "FileUploaderButton": {
       "deprecatedInV11": [
@@ -275,7 +340,10 @@
       ],
       "deprecatedInV12": [
         "tabIndex"
-      ]
+      ],
+      "deprecationMessages": {
+        "tabIndex": "The `tabIndex` prop for `FileUploaderButton` has been deprecated since it now renders a button element by default."
+      }
     },
     "FileUploaderDropContainer": {
       "deprecatedInV11": [
@@ -285,7 +353,11 @@
       "deprecatedInV12": [
         "role",
         "tabIndex"
-      ]
+      ],
+      "deprecationMessages": {
+        "role": "The `role` prop for `FileUploaderButton` has been deprecated since it now renders a button element by default, and has an implicit role of button.",
+        "tabIndex": "The `tabIndex` prop for `FileUploaderButton` has been deprecated since it now renders a button element by default."
+      }
     },
     "FilterableMultiSelect": {
       "deprecatedInV11": [
@@ -299,7 +371,11 @@
         "ariaLabel",
         "light",
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `FilterableMultiSelect` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release.",
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "FluidDatePickerInput": {
       "deprecatedInV11": [
@@ -307,7 +383,10 @@
       ],
       "deprecatedInV12": [
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "FluidTextArea": {
       "deprecatedInV11": [
@@ -315,7 +394,10 @@
       ],
       "deprecatedInV12": [
         "light"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `FluidTextArea` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release."
+      }
     },
     "HeaderMenu": {
       "deprecatedInV11": [
@@ -323,7 +405,10 @@
       ],
       "deprecatedInV12": [
         "isCurrentPage"
-      ]
+      ],
+      "deprecationMessages": {
+        "isCurrentPage": "The `isCurrentPage` prop for `HeaderMenu` has been deprecated. Please use `isActive` instead. This will be removed in the next major release."
+      }
     },
     "HeaderMenuItem": {
       "deprecatedInV11": [
@@ -333,7 +418,11 @@
       "deprecatedInV12": [
         "element",
         "isCurrentPage"
-      ]
+      ],
+      "deprecationMessages": {
+        "element": "The `element` prop for `Link` has been deprecated. Please use `as` instead. This will be removed in the next major release.",
+        "isCurrentPage": "The `isCurrentPage` prop for `HeaderMenuItem` has been deprecated. Please use `isActive` instead. This will be removed in the next major release."
+      }
     },
     "HeaderName": {
       "deprecatedInV11": [
@@ -341,13 +430,13 @@
       ],
       "deprecatedInV12": [
         "element"
-      ]
+      ],
+      "deprecationMessages": {
+        "element": "The `element` prop for `Link` has been deprecated. Please use `as` instead. This will be removed in the next major release."
+      }
     },
     "IconButton": {
-      "deprecatedInV11": [
-        "align"
-      ],
-      "deprecatedInV12": [
+      "deprecatedValuesInV11": [
         "align"
       ]
     },
@@ -357,7 +446,10 @@
       ],
       "deprecatedInV12": [
         "ariaLabel"
-      ]
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "The `ariaLabel` prop has been deprecated in favor of `aria-label`. This prop will be removed in the next major release."
+      }
     },
     "Loading": {
       "deprecatedInV11": [
@@ -381,7 +473,10 @@
       ],
       "deprecatedInV12": [
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "MultiSelect": {
       "deprecatedInV11": [
@@ -391,7 +486,11 @@
       "deprecatedInV12": [
         "light",
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `MultiSelect` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release.",
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "NotificationButton": {
       "deprecatedInV11": [
@@ -399,7 +498,10 @@
       ],
       "deprecatedInV12": [
         "ariaLabel"
-      ]
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "This prop syntax has been deprecated. Please use the new `aria-label`."
+      }
     },
     "NumberInput": {
       "deprecatedInV11": [
@@ -409,18 +511,27 @@
       "deprecatedInV12": [
         "light",
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `NumberInput` is no longer needed and has been deprecated in v11 in favor of the new `Layer` component. It will be moved in the next major release.",
+        "slug": "The `slug` prop for `NumberInput` is no longer needed and has been deprecated in v11 in favor of the new `decorator` prop. It will be moved in the next major release."
+      }
     },
     "OverflowMenu": {
       "deprecatedInV11": [
-        "align",
         "ariaLabel",
         "light"
       ],
       "deprecatedInV12": [
-        "align",
         "ariaLabel",
         "light"
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "This prop syntax has been deprecated. Please use the new `aria-label`.",
+        "light": "The `light` prop for `OverflowMenu` is no longer needed and has been deprecated. It will be removed in the next major release. Use the Layer component instead."
+      },
+      "deprecatedValuesInV11": [
+        "align"
       ]
     },
     "PasswordInput": {
@@ -429,16 +540,23 @@
       ],
       "deprecatedInV12": [
         "light"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `PasswordInput` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release."
+      }
     },
     "Popover": {
       "deprecatedInV11": [
-        "align",
         "caret"
       ],
       "deprecatedInV12": [
-        "align",
         "caret"
+      ],
+      "deprecationMessages": {
+        "caret": "The `caret` prop has been deprecated and will be removed in the next major release of Carbon."
+      },
+      "deprecatedValuesInV11": [
+        "align"
       ]
     },
     "RadioButton": {
@@ -447,7 +565,10 @@
       ],
       "deprecatedInV12": [
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "RadioButtonGroup": {
       "deprecatedInV11": [
@@ -455,7 +576,10 @@
       ],
       "deprecatedInV12": [
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "RadioTile": {
       "deprecatedInV11": [
@@ -465,7 +589,11 @@
       "deprecatedInV12": [
         "light",
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `RadioTile` is no longer needed and has been deprecated in v11 in favor of the new `Layer` component. It will be removed in the next major release.",
+        "slug": "The `slug` prop for `RadioTile` has been deprecated in favor of the new `decorator` prop. It will be removed in the next major release."
+      }
     },
     "Search": {
       "deprecatedInV11": [
@@ -475,7 +603,11 @@
       "deprecatedInV12": [
         "light",
         "role"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `Search` is no longer needed and has been deprecated in v11 in favor of the new `Layer` component. It will be moved in the next major release.",
+        "role": "The `role` prop has been deprecated since <input type=\"search\"> already provides correct semantics. It will be removed in the next major release of Carbon."
+      }
     },
     "SearchSkeleton": {
       "deprecatedInV11": [
@@ -483,7 +615,10 @@
       ],
       "deprecatedInV12": [
         "small"
-      ]
+      ],
+      "deprecationMessages": {
+        "small": "The `small` prop has been deprecated and will be removed in the next major release. Please use the `size` prop instead."
+      }
     },
     "Select": {
       "deprecatedInV11": [
@@ -493,7 +628,11 @@
       "deprecatedInV12": [
         "light",
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `Select` is no longer needed and has been deprecated in v11 in favor of the new `Layer` component. It will be moved in the next major release.",
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "SelectableTile": {
       "deprecatedInV11": [
@@ -507,7 +646,13 @@
         "name",
         "slug",
         "value"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `SelectableTile` is no longer needed and has been deprecated. It will be removed in the next major release. Use the Layer component instead.",
+        "name": "The `name` property is no longer used. It will be removed in the next major release.",
+        "slug": "The `slug` prop for `SelectableTile` has been deprecated in favor of the new `decorator` prop. It will be removed in the next major release.",
+        "value": "The `value` property is no longer used. It will be removed in the next major release.`"
+      }
     },
     "SideNavLink": {
       "deprecatedInV11": [
@@ -515,7 +660,10 @@
       ],
       "deprecatedInV12": [
         "element"
-      ]
+      ],
+      "deprecationMessages": {
+        "element": "The `element` prop for `Link` has been deprecated. Please use `as` instead. This will be removed in the next major release."
+      }
     },
     "Slider": {
       "deprecatedInV11": [
@@ -523,7 +671,10 @@
       ],
       "deprecatedInV12": [
         "light"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `Slider` is no longer needed and has been deprecated in v11 in favor of the new `Layer` component. It will be moved in the next major release."
+      }
     },
     "StructuredListInput": {
       "deprecatedInV11": [
@@ -533,7 +684,11 @@
       "deprecatedInV12": [
         "defaultChecked",
         "value"
-      ]
+      ],
+      "deprecationMessages": {
+        "defaultChecked": "The prop `defaultChecked` is no longer needed and will be removed in the next major version of Carbon.",
+        "value": "The prop `value` will be removed in the next major version of Carbon."
+      }
     },
     "StructuredListRow": {
       "deprecatedInV11": [
@@ -541,7 +696,10 @@
       ],
       "deprecatedInV12": [
         "label"
-      ]
+      ],
+      "deprecationMessages": {
+        "label": "The `label` prop is no longer needed and will be removed in the next major version of Carbon."
+      }
     },
     "StructuredListWrapper": {
       "deprecatedInV11": [
@@ -549,7 +707,10 @@
       ],
       "deprecatedInV12": [
         "ariaLabel"
-      ]
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "This prop syntax has been deprecated. Please use the new `aria-label`."
+      }
     },
     "TabList": {
       "deprecatedInV11": [
@@ -557,7 +718,10 @@
       ],
       "deprecatedInV12": [
         "light"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `TabList` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release."
+      }
     },
     "TableExpandHeader": {
       "deprecatedInV11": [
@@ -565,7 +729,10 @@
       ],
       "deprecatedInV12": [
         "enableExpando"
-      ]
+      ],
+      "deprecationMessages": {
+        "enableExpando": "The `enableExpando` prop has been deprecated in favor of `enableToggle`. This prop will be removed in the next major release."
+      }
     },
     "TableSelectAll": {
       "deprecatedInV11": [
@@ -573,7 +740,10 @@
       ],
       "deprecatedInV12": [
         "ariaLabel"
-      ]
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "This prop syntax has been deprecated. Please use the new `aria-label`."
+      }
     },
     "TableSelectRow": {
       "deprecatedInV11": [
@@ -581,7 +751,10 @@
       ],
       "deprecatedInV12": [
         "ariaLabel"
-      ]
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "This prop syntax has been deprecated. Please use the new `aria-label`."
+      }
     },
     "TableToolbar": {
       "deprecatedInV11": [
@@ -589,7 +762,10 @@
       ],
       "deprecatedInV12": [
         "ariaLabel"
-      ]
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "This prop syntax has been deprecated. Please use the new `aria-label`."
+      }
     },
     "Tag": {
       "deprecatedInV11": [
@@ -603,7 +779,13 @@
         "onClose",
         "slug",
         "title"
-      ]
+      ],
+      "deprecationMessages": {
+        "filter": "The `filter` prop has been deprecated and will be removed in the next major version. Use DismissibleTag instead.",
+        "onClose": "The `onClose` prop has been deprecated and will be removed in the next major version. Use DismissibleTag instead.",
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead.",
+        "title": "The `title` prop has been deprecated and will be removed in the next major version. Use DismissibleTag instead."
+      }
     },
     "TextArea": {
       "deprecatedInV11": [
@@ -613,7 +795,11 @@
       "deprecatedInV12": [
         "light",
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `TextArea` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release.",
+        "slug": "The `slug` prop for `TextArea` has been deprecated in favor of the new `decorator` prop. It will be removed in the next major release."
+      }
     },
     "TextInput": {
       "deprecatedInV11": [
@@ -623,7 +809,11 @@
       "deprecatedInV12": [
         "light",
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `TextInput` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release.",
+        "slug": "The `slug` prop for `TextInput` has been deprecated in favor of the new `decorator` prop. It will be removed in the next major release."
+      }
     },
     "Tile": {
       "deprecatedInV11": [
@@ -633,7 +823,11 @@
       "deprecatedInV12": [
         "light",
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `Tile` is no longer needed and has been deprecated. It will be removed in the next major release. Use the Layer component instead.",
+        "slug": "The `slug` prop for `Tile` has been deprecated in favor of the new `decorator` prop. It will be removed in the next major release."
+      }
     },
     "TimePicker": {
       "deprecatedInV11": [
@@ -641,7 +835,10 @@
       ],
       "deprecatedInV12": [
         "light"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `TimePicker` is no longer needed and has been deprecated. It will be removed in the next major release. Use the `Layer` component instead."
+      }
     },
     "ToastNotification": {
       "deprecatedInV11": [
@@ -649,16 +846,23 @@
       ],
       "deprecatedInV12": [
         "ariaLabel"
-      ]
+      ],
+      "deprecationMessages": {
+        "ariaLabel": "This prop syntax has been deprecated. Please use the new `aria-label`."
+      }
     },
     "Toggletip": {
       "deprecatedInV11": [
-        "align",
         "caret"
       ],
       "deprecatedInV12": [
-        "align",
         "caret"
+      ],
+      "deprecationMessages": {
+        "caret": "The `caret` prop has been deprecated and will be removed in the next major release of Carbon."
+      },
+      "deprecatedValuesInV11": [
+        "align"
       ]
     },
     "TreeNode": {
@@ -675,7 +879,14 @@
         "onNodeFocusEvent",
         "onTreeSelect",
         "selected"
-      ]
+      ],
+      "deprecationMessages": {
+        "active": "The `active` prop for `TreeNode` is no longer needed and has been deprecated. It will be removed in the next major release.",
+        "depth": "The `depth` prop for `TreeNode` is no longer needed and has been deprecated. It will be removed in the next major release.",
+        "onNodeFocusEvent": "The `onNodeFocusEvent` prop for `TreeNode` is no longer needed and has been deprecated. It will be removed in the next major release.",
+        "onTreeSelect": "The `onTreeSelect` prop for `TreeNode` is no longer needed and has been deprecated. It will be removed in the next major release.",
+        "selected": "The `selected` prop for `TreeNode` is no longer needed and has been deprecated. It will be removed in the next major release."
+      }
     },
     "preview_FeatureFlags": {
       "deprecatedInV11": [
@@ -683,7 +894,10 @@
       ],
       "deprecatedInV12": [
         "flags"
-      ]
+      ],
+      "deprecationMessages": {
+        "flags": "The `flags` prop for `FeatureFlag` has been deprecated. Please run the `featureflag-deprecate-flags-prop` codemod to migrate to individual boolean props.npx @carbon/upgrade migrate featureflag-deprecate-flags-prop --write"
+      }
     },
     "preview__FluidDatePickerInput": {
       "deprecatedInV11": [
@@ -691,7 +905,10 @@
       ],
       "deprecatedInV12": [
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "preview__FluidTextArea": {
       "deprecatedInV11": [
@@ -699,20 +916,29 @@
       ],
       "deprecatedInV12": [
         "light"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `FluidTextArea` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release."
+      }
     },
     "preview__Slug": {
       "deprecatedInV11": [
         "aiTextLabel",
-        "align",
         "caret",
         "slugLabel"
       ],
       "deprecatedInV12": [
         "aiTextLabel",
-        "align",
         "caret",
         "slugLabel"
+      ],
+      "deprecationMessages": {
+        "caret": "The `caret` prop has been deprecated and will be removed in the next major release of Carbon.",
+        "aiTextLabel": "`aiTextLabel` on `AILabel` has been deprecated - Please use the `textLabel` prop instead",
+        "slugLabel": "`slugLabel` on `AILabel` has been deprecated - Please use the `ariaLabel` prop instead"
+      },
+      "deprecatedValuesInV11": [
+        "align"
       ]
     },
     "unstable_FeatureFlags": {
@@ -721,7 +947,10 @@
       ],
       "deprecatedInV12": [
         "flags"
-      ]
+      ],
+      "deprecationMessages": {
+        "flags": "The `flags` prop for `FeatureFlag` has been deprecated. Please run the `featureflag-deprecate-flags-prop` codemod to migrate to individual boolean props.npx @carbon/upgrade migrate featureflag-deprecate-flags-prop --write"
+      }
     },
     "unstable__FluidDatePickerInput": {
       "deprecatedInV11": [
@@ -729,7 +958,10 @@
       ],
       "deprecatedInV12": [
         "slug"
-      ]
+      ],
+      "deprecationMessages": {
+        "slug": "The `slug` prop has been deprecated and will be removed in the next major version. Use the decorator prop instead."
+      }
     },
     "unstable__FluidTextArea": {
       "deprecatedInV11": [
@@ -737,20 +969,29 @@
       ],
       "deprecatedInV12": [
         "light"
-      ]
+      ],
+      "deprecationMessages": {
+        "light": "The `light` prop for `FluidTextArea` has been deprecated in favor of the new `Layer` component. It will be removed in the next major release."
+      }
     },
     "unstable__Slug": {
       "deprecatedInV11": [
         "aiTextLabel",
-        "align",
         "caret",
         "slugLabel"
       ],
       "deprecatedInV12": [
         "aiTextLabel",
-        "align",
         "caret",
         "slugLabel"
+      ],
+      "deprecationMessages": {
+        "caret": "The `caret` prop has been deprecated and will be removed in the next major release of Carbon.",
+        "aiTextLabel": "`aiTextLabel` on `AILabel` has been deprecated - Please use the `textLabel` prop instead",
+        "slugLabel": "`slugLabel` on `AILabel` has been deprecated - Please use the `ariaLabel` prop instead"
+      },
+      "deprecatedValuesInV11": [
+        "align"
       ]
     }
   }

@@ -1,6 +1,14 @@
 {
   "findings": [
     {
+      "id": "menu-behaviour",
+      "file": "src/RowActions.tsx",
+      "symbol": "OverflowMenu",
+      "outcome": "no-change",
+      "v12Doc": "React OverflowMenu composition",
+      "note": "Menu-based markup; autoAlign defaults to true; rounded menu."
+    },
+    {
       "id": "items",
       "file": "src/RowActions.tsx",
       "symbol": "OverflowMenuItem",

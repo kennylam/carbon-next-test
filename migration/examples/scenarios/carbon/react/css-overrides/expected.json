@@ -56,12 +56,20 @@
       "symbol": "Tag",
       "outcome": "no-change",
       "v12Doc": "React Tag border radius"
+    },
+    {
+      "id": "text-input-layout",
+      "file": "src/Toolbar.tsx",
+      "symbol": "TextInput",
+      "outcome": "no-change",
+      "v12Doc": "Sass TextInput and PasswordInput layout and radius"
     }
   ],
   "testGaps": [
     {
       "id": "no-tests",
-      "component": "Toolbar",
+      "file": "src/Toolbar.tsx",
+      "component": "Button, Tag, TextInput",
       "breaks": false,
       "reason": "The app has no tests, so the Button and Tag visual changes are only caught by eye.",
       "suggestion": "Add a visual regression test for the toolbar before migrating."

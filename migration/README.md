@@ -106,6 +106,7 @@ node migration/scripts/verify-examples.mjs --all        # build every story
 node migration/scripts/verify-examples.mjs --scenarios  # build and test every scenario on v11 latest
 node migration/scripts/new-scenario.mjs carbon/react my-slug   # scaffold a scenario
 node migration/scripts/refresh-data.mjs                 # API data for v11 latest vs v12 newest prerelease
+node migration/scripts/score-skill.mjs                  # score the skill's audit against scenario expectations
 ```
 
 `generate-examples.mjs` takes `--source carbon/react`, `--only <story-id>` and
@@ -114,6 +115,21 @@ node migration/scripts/refresh-data.mjs                 # API data for v11 lates
 `reports/migration-v11-build.json`. With `--scenarios` it runs each scenario's
 own `build` and `test` scripts instead (`--write-snapshots` copies new Vitest
 snapshots back) and writes `reports/migration-v11-scenarios.json`.
+
+`score-skill.mjs` runs the skill's audit on each in-scope scenario's `v11/` and
+compares it with `expected.json` (`--only <eco/fw/slug>`, `--all` for out of
+scope ones too). It writes `reports/migration-skill-score.json` and exits 1 on
+any failure.
+
+## The skill
+
+`skills/carbon-v12-migration/SKILL.md` is the entry point an agent follows. The
+scripts work on any app, not only on examples here:
+
+```sh
+node migration/skills/carbon-v12-migration/scripts/plan.mjs <app-dir>   # dry run: report.md, plan.json, preview.diff
+node migration/skills/carbon-v12-migration/scripts/apply.mjs <worktree-app-dir> --plan <run>/plan.json
+```
 
 ## Known baseline failures
 

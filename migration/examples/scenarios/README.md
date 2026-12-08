@@ -106,12 +106,17 @@ New scenarios start from
 | `token:<$name>`             | `token:$duration-slow-02`                                      |
 | `selector:<selector>[prop]` | `selector:.cds--btn__icon[position]`                           |
 
-**Scoring.** A finding matches when `file`, `symbol` and `outcome` match. A
-missing expected finding fails the scenario. An extra finding is a warning,
-except in `clean-control`, where any finding fails. `mustNotContain`,
-`mustContain` and `verify` are checked against `v12/`.
-`test: "after-test-updates"` means the existing tests are expected to break and
-the run passes once the tests are updated as the `testGaps` entries describe.
+**Scoring** (`node migration/scripts/score-skill.mjs`). A finding matches when
+`file`, `symbol` and `outcome` match, and `codemod`/`codemodOptions` too when
+given. A test gap matches on `file` and `breaks`, and `test` when given; for a
+file without tests, `file` is the source file. A missing expected entry fails
+the scenario. An extra one is a warning, except in `clean-control`, where any
+finding fails. When an extra finding is a real v12 change, add it here rather
+than tuning the skill to drop it. `mustNotContain`, `mustContain` and `verify`
+are checked against `v12/`. `test: "after-test-updates"` means the existing
+tests are expected to break and the run passes once the tests are updated as the
+`testGaps` entries describe.
 
 Expectations about codemod behaviour were written from the transform sources on
-carbon `next` as of 2026-12-08. Running the codemods confirms or corrects them.
+carbon `next` and confirmed by running the transforms (`@carbon/upgrade`
+11.46.1-alpha.2) on 2026-12-08; see the skill's `data/codemods.json`.

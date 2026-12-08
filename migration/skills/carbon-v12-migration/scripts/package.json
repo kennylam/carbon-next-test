@@ -1,0 +1,12 @@
+{
+  "name": "carbon-v12-migration-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Scripts for the carbon-v12-migration skill. Install with `npm install --prefix <skill>/scripts` when the app doesn't provide typescript.",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "dependencies": {
+    "typescript": "^5.9.0"
+  }
+}

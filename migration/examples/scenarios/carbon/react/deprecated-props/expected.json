@@ -43,9 +43,56 @@
       "outcome": "agent-rewrite",
       "codemodGap": true,
       "note": "Deprecated with no replacement; remove it. The input keeps its searchbox role."
+    },
+    {
+      "id": "autoalign-combobox",
+      "file": "src/Filters.tsx",
+      "symbol": "ComboBox",
+      "outcome": "no-change",
+      "v12Doc": "React autoAlign default",
+      "note": "autoAlign defaults to true; fixed-position floating styles; 12px list item side spacing."
+    },
+    {
+      "id": "autoalign-dropdown",
+      "file": "src/Filters.tsx",
+      "symbol": "Dropdown",
+      "outcome": "no-change",
+      "v12Doc": "React autoAlign default",
+      "note": "autoAlign defaults to true; fixed-position floating styles; 12px list item side spacing."
+    },
+    {
+      "id": "textinput-layout",
+      "file": "src/Filters.tsx",
+      "symbol": "TextInput",
+      "outcome": "no-change",
+      "v12Doc": "Sass TextInput and PasswordInput layout and radius"
+    },
+    {
+      "id": "decorator-placement",
+      "file": "src/Filters.tsx",
+      "symbol": "TextInput[decorator]",
+      "outcome": "no-change",
+      "v12Doc": "React label content and decorator placement",
+      "note": "The AILabel renders outside the native label."
+    },
+    {
+      "id": "search-close-button",
+      "file": "src/Filters.tsx",
+      "symbol": "Search",
+      "outcome": "no-change",
+      "v12Doc": "Sass Search close button border radius and sizing"
     }
   ],
-  "testGaps": [],
+  "testGaps": [
+    {
+      "id": "filters-visual",
+      "file": "src/Filters.test.tsx",
+      "component": "TextInput, Search",
+      "breaks": false,
+      "reason": "The TextInput padding and Search close button changes are CSS-only; the tests keep passing.",
+      "suggestion": "Add visual regression coverage for the filter bar."
+    }
+  ],
   "mustNotContain": [
     {
       "pattern": "\\slight(\\s|/?>)",

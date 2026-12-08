@@ -1,0 +1,79 @@
+{
+  "$comment": "@carbon/upgrade transforms the skill may run, in run order. Behaviour notes are from running each transform (jscodeshift, parser tsx) against the scenarios on the date given. 'run: false' transforms must never run in a v12 migration.",
+  "package": "@carbon/upgrade",
+  "tag": "v12-alpha",
+  "parser": "tsx",
+  "transforms": [
+    {
+      "name": "slug-prop-to-decorator-prop",
+      "run": true,
+      "verified": "2026-12-08",
+      "behaviour": "Renames slug to decorator. Nothing else."
+    },
+    {
+      "name": "refactor-light-to-layer",
+      "run": true,
+      "verified": "2026-12-08",
+      "behaviour": "Removes light and wraps each element in its own <Layer>, adding the Layer import.",
+      "followUp": [
+        "Run the project's formatter: the output is unformatted.",
+        "Merge sibling <Layer> wrappers into one where the elements are adjacent."
+      ]
+    },
+    {
+      "name": "enable-v12-overflowmenu",
+      "run": true,
+      "options": { "wrapWithFeatureFlag": false },
+      "verified": "2026-12-08",
+      "behaviour": "Converts OverflowMenuItem children to MenuItem / MenuItemDivider (itemText to label, isDelete to kind='danger', hasDivider to a MenuItemDivider).",
+      "followUp": [
+        "Remove the now-unused OverflowMenuItem import.",
+        "Trigger props are untouched: aria-label/iconDescription to label, flipped/direction to menuAlignment, menuOptionsClass, removed props and tooltip prop renames are agent work.",
+        "Run the project's formatter."
+      ]
+    },
+    {
+      "name": "enable-v12-structured-list-visible-icons",
+      "run": true,
+      "verified": "2026-12-08",
+      "behaviour": "Adds selection to every StructuredListRow (head row included) and removes the cell holding CheckmarkFilled.",
+      "followUp": [
+        "Remove the now-unused CheckmarkFilled import and the blank line left behind.",
+        "Remove the empty trailing header cell that matched the checkmark column.",
+        "Check whether StructuredListInput is still needed once rows render their own indicator."
+      ],
+      "caution": "Reprints files it doesn't change (it rewrote setup-tests.ts parentheses). Pass only the files that have findings."
+    },
+    {
+      "name": "featureflag-deprecate-flags-prop",
+      "run": true,
+      "verified": null,
+      "behaviour": "Not yet run against a scenario."
+    },
+    {
+      "name": "unstable-pagination-to-pagination",
+      "run": true,
+      "verified": null,
+      "behaviour": "Not yet run against a scenario."
+    },
+    {
+      "name": "enable-v12-tile-radio-icons",
+      "run": false,
+      "verified": "2026-12-08",
+      "behaviour": "Only wraps the TileGroup in <FeatureFlags enableV12TileRadioIcons>.",
+      "reason": "v12 has no flag to enable. The output is also broken: it imports FeatureFlags from @carbon/feature-flags and leaves literal parentheses as JSX text around the wrapped element."
+    },
+    {
+      "name": "enable-v12-tile-default-icons",
+      "run": false,
+      "verified": null,
+      "reason": "FeatureFlags wrapper only (from the transform source); v12 behaviour is the default."
+    },
+    {
+      "name": "enable-v12-release",
+      "run": false,
+      "verified": null,
+      "reason": "Wraps the app in <FeatureFlags enableV12Release> for v11 opt-in; meaningless on v12."
+    }
+  ]
+}

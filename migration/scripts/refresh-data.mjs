@@ -118,23 +118,42 @@ function evalInPrefix(prefix, script) {
 }
 
 /**
- * Props come from propTypes. Carbon wraps deprecated props with
- * `deprecate(propType, message)`, which returns a validator named `checker`
- * whose source mentions the deprecation.
+ * Props come from propTypes. Carbon marks deprecations two ways:
+ * `deprecate(propType, message)` (the whole prop) and
+ * `deprecateValuesWithin(propType, allowed, map)` (some values only). Both
+ * warn the first time they see a value, so each validator is called once
+ * with a probe value and the warning it emits is captured: "is a deprecated
+ * value" means deprecated values, any other deprecation warning means a
+ * deprecated prop, with its message.
  */
 const REACT_COMPONENTS = (name) => `
 const mod = await import(${JSON.stringify(name)});
 const components = {};
+const captured = [];
+for (const level of ['error', 'warn']) console[level] = (...args) => captured.push(args.map(String).join(' '));
 for (const [exportName, value] of Object.entries(mod)) {
   const target = value?.propTypes ? value : value?.render?.propTypes ? value.render : value?.type?.propTypes ? value.type : null;
   if (!target) continue;
-  const props = [], deprecatedProps = [];
+  const props = [], deprecatedProps = [], deprecatedValues = [], messages = {};
   for (const [prop, validator] of Object.entries(target.propTypes)) {
     props.push(prop);
-    const source = typeof validator === 'function' ? validator.toString() : '';
-    if (validator?.name === 'checker' || /deprecat/i.test(source)) deprecatedProps.push(prop);
+    if (typeof validator !== 'function') continue;
+    captured.length = 0;
+    try {
+      validator({ [prop]: '__probe__' }, prop, 'Probe' + exportName, 'prop', prop, 'SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED');
+    } catch {}
+    const warning = captured.find((m) => /deprecat|will be removed/i.test(m));
+    if (warning && /is a deprecated value/.test(warning)) deprecatedValues.push(prop);
+    else if (warning) {
+      deprecatedProps.push(prop);
+      messages[prop] = warning.replace(/^Warning: /, '').replace(/\\s+/g, ' ').trim();
+    } else if (validator.name === 'checker') deprecatedProps.push(prop);
   }
-  components[exportName] = { props: props.sort(), ...(deprecatedProps.length ? { deprecatedProps: deprecatedProps.sort() } : {}) };
+  components[exportName] = {
+    props: props.sort(),
+    ...(deprecatedProps.length ? { deprecatedProps: deprecatedProps.sort(), deprecationMessages: messages } : {}),
+    ...(deprecatedValues.length ? { deprecatedValues: deprecatedValues.sort() } : {}),
+  };
 }
 const exports = Object.keys(mod).filter((key) => key !== 'default').sort();
 console.log(JSON.stringify({ exports, components }));
@@ -265,6 +284,13 @@ function diffPackage(v11, v12) {
       if (before.deprecatedProps)
         entry.deprecatedInV11 = before.deprecatedProps;
       if (after.deprecatedProps) entry.deprecatedInV12 = after.deprecatedProps;
+      const messages = {
+        ...before.deprecationMessages,
+        ...after.deprecationMessages,
+      };
+      if (Object.keys(messages).length) entry.deprecationMessages = messages;
+      if (before.deprecatedValues)
+        entry.deprecatedValuesInV11 = before.deprecatedValues;
       if (Object.keys(entry).length) diff.components[name] = entry;
     }
   }
