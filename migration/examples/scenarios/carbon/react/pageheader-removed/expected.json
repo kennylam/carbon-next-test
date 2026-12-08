@@ -1,0 +1,60 @@
+{
+  "findings": [
+    {
+      "id": "namespace",
+      "file": "src/ProjectHeader.tsx",
+      "symbol": "import:@carbon/react#preview__PageHeader",
+      "outcome": "agent-rewrite",
+      "codemodGap": true,
+      "v12Doc": "Deprecated PageHeader removed",
+      "note": "Root becomes PageHeader; every other member Foo becomes PageHeaderFoo, as named imports. Props carry over."
+    },
+    {
+      "id": "sass-module",
+      "file": "src/project-header.scss",
+      "symbol": "scss:@carbon/react/scss/components/page-header/page-header",
+      "outcome": "agent-rewrite",
+      "codemodGap": true,
+      "note": "Replace the module and the page-header mixin call with @use '@carbon/react/scss/components/page-header'."
+    },
+    {
+      "id": "old-markup-override",
+      "file": "src/project-header.scss",
+      "symbol": "selector:.cds--page-header__breadcrumb-bar",
+      "outcome": "blocked",
+      "reason": "It targets deprecated PageHeader markup that v12 removes. Stable PageHeader elements carry the __next class, so the override silently stops applying.",
+      "remedies": [
+        "Re-target the rule at the stable PageHeader markup (.cds--page-header__next) after checking the rendered DOM.",
+        "Remove the override if the stable spacing is acceptable."
+      ]
+    }
+  ],
+  "testGaps": [],
+  "mustNotContain": [
+    {
+      "pattern": "preview__PageHeader|unstable__PageHeader",
+      "files": "src/**/*.tsx",
+      "reason": "removed in v12"
+    },
+    {
+      "pattern": "page-header/page-header",
+      "files": "src/**/*.scss",
+      "reason": "removed in v12"
+    },
+    {
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "reason": "v12 behaviour is the default; the enable-v12-* codemods' FeatureFlags wrappers are for v11 opt-in only"
+    }
+  ],
+  "mustContain": [
+    {
+      "pattern": "PageHeaderContent",
+      "files": "src/ProjectHeader.tsx"
+    }
+  ],
+  "verify": {
+    "build": true,
+    "test": true
+  }
+}

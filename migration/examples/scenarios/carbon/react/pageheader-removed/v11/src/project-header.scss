@@ -1,0 +1,9 @@
+@use '@carbon/react/scss/components/page-header/page-header';
+@use '@carbon/react/scss/spacing' as *;
+
+@include page-header.page-header;
+
+// Override written against the deprecated PageHeader markup.
+.project-header .cds--page-header__breadcrumb-bar {
+  padding-block: $spacing-03;
+}

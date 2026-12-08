@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "id": "items",
+      "file": "src/RowActions.tsx",
+      "symbol": "OverflowMenuItem",
+      "outcome": "codemod",
+      "codemod": "enable-v12-overflowmenu",
+      "codemodOptions": {
+        "wrapWithFeatureFlag": false
+      },
+      "note": "itemText to label, hasDivider to MenuItemDivider, isDelete to kind=\"danger\". Run without the FeatureFlags wrapper."
+    },
+    {
+      "id": "trigger-label",
+      "file": "src/RowActions.tsx",
+      "symbol": "OverflowMenu[aria-label|iconDescription]",
+      "outcome": "agent-rewrite",
+      "codemodGap": true,
+      "note": "Becomes label. The codemod handles item props only."
+    },
+    {
+      "id": "flipped",
+      "file": "src/RowActions.tsx",
+      "symbol": "OverflowMenu[flipped]",
+      "outcome": "agent-rewrite",
+      "codemodGap": true,
+      "note": "Becomes menuAlignment=\"bottom-end\"."
+    },
+    {
+      "id": "menu-options-class",
+      "file": "src/RowActions.tsx",
+      "symbol": "OverflowMenu[menuOptionsClass]",
+      "outcome": "agent-rewrite",
+      "codemodGap": true,
+      "note": "Becomes className, which applies to the menu container in v12."
+    },
+    {
+      "id": "on-open",
+      "file": "src/RowActions.tsx",
+      "symbol": "OverflowMenu[onOpen]",
+      "outcome": "blocked",
+      "reason": "onOpen no longer applies: the Menu implementation manages its own open state. The analytics hook cannot be carried over as written.",
+      "remedies": [
+        "Fire the analytics call from the trigger's onClick.",
+        "Remove the hook if it is not needed."
+      ]
+    }
+  ],
+  "testGaps": [
+    {
+      "id": "danger-selector",
+      "file": "src/RowActions.test.tsx",
+      "test": "marks the delete action as dangerous",
+      "component": "OverflowMenu",
+      "breaks": true,
+      "reason": "Selects .cds--overflow-menu-options__option--danger, which the v12 Menu markup does not render.",
+      "suggestion": "Query the menu item by role and name and assert the danger kind on the MenuItem."
+    },
+    {
+      "id": "on-open-assertion",
+      "file": "src/RowActions.test.tsx",
+      "test": "opens the menu and runs an action",
+      "component": "OverflowMenu",
+      "breaks": true,
+      "reason": "Asserts onMenuOpen, which is tied to the removed onOpen prop.",
+      "suggestion": "Assert whatever replaces the analytics hook, or drop the assertion."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "OverflowMenuItem",
+      "files": "src/**/*.tsx",
+      "reason": "replaced by MenuItem"
+    },
+    {
+      "pattern": "itemText=|isDelete|hasDivider|menuOptionsClass|\\sflipped",
+      "files": "src/**/*.tsx",
+      "reason": "v11-only props"
+    },
+    {
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "reason": "v12 behaviour is the default; the enable-v12-* codemods' FeatureFlags wrappers are for v11 opt-in only"
+    }
+  ],
+  "mustContain": [
+    {
+      "pattern": "MenuItemDivider",
+      "files": "src/RowActions.tsx"
+    },
+    {
+      "pattern": "kind=\"danger\"",
+      "files": "src/RowActions.tsx"
+    },
+    {
+      "pattern": "menuAlignment=\"bottom-end\"",
+      "files": "src/RowActions.tsx"
+    }
+  ],
+  "verify": {
+    "build": true,
+    "test": "after-test-updates"
+  }
+}

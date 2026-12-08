@@ -1,0 +1,8 @@
+{
+  "slug": "wrapped-button-tests",
+  "ecosystem": "carbon",
+  "framework": "react",
+  "title": "App wrapper around Button, with tests",
+  "description": "MyButton wraps Button and is covered by class, behaviour and DOM snapshot tests. v12 changes Button padding and icon spacing in CSS only.",
+  "exercises": ["consumer-wrapper", "test-gaps", "css-only-change"]
+}

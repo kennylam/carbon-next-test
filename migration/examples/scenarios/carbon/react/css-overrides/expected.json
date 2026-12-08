@@ -1,0 +1,82 @@
+{
+  "findings": [
+    {
+      "id": "button-padding",
+      "file": "src/overrides.scss",
+      "symbol": "selector:.cds--btn[padding-inline-end]",
+      "outcome": "blocked",
+      "v12Doc": "Sass Button structure",
+      "reason": "Reserves room for an icon at the end of the button. v12 removes that reserved space and centers content, so the override now adds unintended padding.",
+      "remedies": [
+        "Remove the override and let v12 padding apply.",
+        "If a minimum width is the goal, set it on the toolbar layout instead of on .cds--btn."
+      ]
+    },
+    {
+      "id": "button-icon-absolute",
+      "file": "src/overrides.scss",
+      "symbol": "selector:.cds--btn__icon[position]",
+      "outcome": "blocked",
+      "v12Doc": "Sass Button structure",
+      "reason": "v12 lays the icon out in flow with a size-based gap. Absolutely positioning it overlaps the label.",
+      "remedies": [
+        "Remove the override.",
+        "Use renderIcon/hasIconOnly for icon placement instead of positioning the icon."
+      ]
+    },
+    {
+      "id": "tag-pill",
+      "file": "src/overrides.scss",
+      "symbol": "selector:.cds--tag[border-radius]",
+      "outcome": "blocked",
+      "v12Doc": "Sass Tag border radius",
+      "reason": "v12 intentionally replaces pill tags with size-based radii. Keeping the override is a design deviation, not a migration.",
+      "remedies": [
+        "Remove the override to adopt the v12 shape.",
+        "Keep it deliberately and record the deviation with design."
+      ]
+    },
+    {
+      "id": "text-input-width",
+      "file": "src/overrides.scss",
+      "symbol": "selector:.cds--text-input[max-inline-size]",
+      "outcome": "no-change",
+      "note": "Unaffected by v12. Must not be reported as a problem."
+    },
+    {
+      "id": "button-structure",
+      "file": "src/Toolbar.tsx",
+      "symbol": "Button",
+      "outcome": "no-change",
+      "v12Doc": "Sass Button structure"
+    },
+    {
+      "id": "tag-radius",
+      "file": "src/Toolbar.tsx",
+      "symbol": "Tag",
+      "outcome": "no-change",
+      "v12Doc": "React Tag border radius"
+    }
+  ],
+  "testGaps": [
+    {
+      "id": "no-tests",
+      "component": "Toolbar",
+      "breaks": false,
+      "reason": "The app has no tests, so the Button and Tag visual changes are only caught by eye.",
+      "suggestion": "Add a visual regression test for the toolbar before migrating."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "reason": "v12 behaviour is the default; the enable-v12-* codemods' FeatureFlags wrappers are for v11 opt-in only"
+    }
+  ],
+  "mustContain": [],
+  "verify": {
+    "build": true,
+    "test": false
+  }
+}

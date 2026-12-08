@@ -1,0 +1,12 @@
+{
+  "slug": "deprecated-props",
+  "ecosystem": "carbon",
+  "framework": "react",
+  "title": "Props deprecated in v11",
+  "description": "A filter bar using light, slug, ariaLabel and Search role, all deprecated in v11.",
+  "exercises": [
+    "deprecated-props",
+    "codemod:refactor-light-to-layer",
+    "codemod:slug-prop-to-decorator-prop"
+  ]
+}

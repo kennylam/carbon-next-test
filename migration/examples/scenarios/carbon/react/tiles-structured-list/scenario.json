@@ -1,0 +1,12 @@
+{
+  "slug": "tiles-structured-list",
+  "ecosystem": "carbon",
+  "framework": "react",
+  "title": "RadioTile and selectable StructuredList",
+  "description": "TileGroup/RadioTile (icons change, API does not) and the v11 selectable StructuredList pattern with a trailing checkmark cell.",
+  "exercises": [
+    "codemod:enable-v12-structured-list-visible-icons",
+    "behaviour-change",
+    "snapshot-tests"
+  ]
+}

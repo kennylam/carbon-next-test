@@ -1,0 +1,168 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`selected plan markup matches the snapshot 1`] = `
+<fieldset
+  class="cds--tile-group"
+>
+  <legend
+    class="cds--label"
+  >
+    Plan
+  </legend>
+  <div>
+    <div
+      class="cds--radio-tile__wrapper"
+    >
+      <input
+        class="cds--tile-input"
+        id="plan-lite"
+        name="plan"
+        tabindex="0"
+        type="radio"
+        value="lite"
+      />
+      <label
+        class="cds--tile cds--tile--selectable cds--tile--radio cds--tile--is-selected"
+        for="plan-lite"
+      >
+        <span
+          class="cds--tile__checkmark"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            height="16"
+            preserveAspectRatio="xMidYMid meet"
+            viewBox="0 0 16 16"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M8,1C4.1,1,1,4.1,1,8c0,3.9,3.1,7,7,7s7-3.1,7-7C15,4.1,11.9,1,8,1z M7,11L4.3,8.3l0.9-0.8L7,9.3l4-3.9l0.9,0.8L7,11z"
+            />
+            <path
+              d="M7,11L4.3,8.3l0.9-0.8L7,9.3l4-3.9l0.9,0.8L7,11z"
+              data-icon-path="inner-path"
+              opacity="0"
+            />
+          </svg>
+        </span>
+        <span
+          class="cds--tile-content"
+          dir="auto"
+        >
+          <strong>
+            Lite
+          </strong>
+          <p>
+            Free
+          </p>
+        </span>
+      </label>
+    </div>
+    <div
+      class="cds--radio-tile__wrapper"
+    >
+      <input
+        class="cds--tile-input"
+        id="plan-standard"
+        name="plan"
+        tabindex="0"
+        type="radio"
+        value="standard"
+      />
+      <label
+        class="cds--tile cds--tile--selectable cds--tile--radio"
+        for="plan-standard"
+      >
+        <span
+          class="cds--tile__checkmark"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            height="16"
+            preserveAspectRatio="xMidYMid meet"
+            viewBox="0 0 16 16"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M8,1C4.1,1,1,4.1,1,8c0,3.9,3.1,7,7,7s7-3.1,7-7C15,4.1,11.9,1,8,1z M7,11L4.3,8.3l0.9-0.8L7,9.3l4-3.9l0.9,0.8L7,11z"
+            />
+            <path
+              d="M7,11L4.3,8.3l0.9-0.8L7,9.3l4-3.9l0.9,0.8L7,11z"
+              data-icon-path="inner-path"
+              opacity="0"
+            />
+          </svg>
+        </span>
+        <span
+          class="cds--tile-content"
+          dir="auto"
+        >
+          <strong>
+            Standard
+          </strong>
+          <p>
+            $20/month
+          </p>
+        </span>
+      </label>
+    </div>
+    <div
+      class="cds--radio-tile__wrapper"
+    >
+      <input
+        class="cds--tile-input"
+        id="plan-enterprise"
+        name="plan"
+        tabindex="0"
+        type="radio"
+        value="enterprise"
+      />
+      <label
+        class="cds--tile cds--tile--selectable cds--tile--radio"
+        for="plan-enterprise"
+      >
+        <span
+          class="cds--tile__checkmark"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            height="16"
+            preserveAspectRatio="xMidYMid meet"
+            viewBox="0 0 16 16"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M8,1C4.1,1,1,4.1,1,8c0,3.9,3.1,7,7,7s7-3.1,7-7C15,4.1,11.9,1,8,1z M7,11L4.3,8.3l0.9-0.8L7,9.3l4-3.9l0.9,0.8L7,11z"
+            />
+            <path
+              d="M7,11L4.3,8.3l0.9-0.8L7,9.3l4-3.9l0.9,0.8L7,11z"
+              data-icon-path="inner-path"
+              opacity="0"
+            />
+          </svg>
+        </span>
+        <span
+          class="cds--tile-content"
+          dir="auto"
+        >
+          <strong>
+            Enterprise
+          </strong>
+          <p>
+            Contact us
+          </p>
+        </span>
+      </label>
+    </div>
+  </div>
+</fieldset>
+`;

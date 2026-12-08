@@ -1,0 +1,117 @@
+# Scenarios
+
+Hand-authored v11 consumer apps that serve as the oracle for the migration
+skill. Generated examples only contain idiomatic story code. Scenarios contain
+what real apps have: deprecated props, overrides of Carbon internals, removed
+modules, wrapped components with tests, and ibm-products components with
+different v12 fates.
+
+They are grouped like the generated examples, by the v11 source they exercise
+(`<ecosystem>/<framework>/<slug>/`), but live in their own tree and are
+committed in full.
+
+| Scenario                             | Exercises                                                              |
+| ------------------------------------ | ---------------------------------------------------------------------- |
+| `carbon/react/deprecated-props`      | `light`, `slug`, `ariaLabel`, Search `role`; light/slug codemods       |
+| `carbon/react/wrapped-button-tests`  | app wrapper over Button; CSS-only change the tests can't see           |
+| `carbon/react/overflow-menu`         | OverflowMenu codemod, trigger-prop codemod gaps, removed `onOpen`      |
+| `carbon/react/tiles-structured-list` | RadioTile icons, StructuredList selection codemod, snapshot tests      |
+| `carbon/react/pageheader-removed`    | removed `preview__PageHeader`, removed Sass module, stale override     |
+| `carbon/react/css-overrides`         | overrides of `.cds--btn`, `.cds--btn__icon`, `.cds--tag`; no tests     |
+| `carbon/react/clean-control`         | nothing to migrate; any finding is a false positive                    |
+| `carbon/styles/theme-tokens`         | `$prefix`, theme, motion token value changes, removed Sass module      |
+| `ibm-products/react/tearsheet`       | monolithic Tearsheet (partial codemod), CreateTearsheet (pattern only) |
+| `ibm-products/react/mixed`           | SidePanel move, UserProfileImage rename, TagSet/ExpressiveCard removed |
+
+## Files
+
+```
+<slug>/
+├── scenario.json   # title, description, what it exercises
+├── expected.json   # what the skill must report and produce
+├── v11/            # the app: Vite + strict TypeScript (+ Vitest/RTL where it has tests)
+├── v12/            # written by the migration runner
+└── result.json     # written by the migration runner
+```
+
+`v11/` must build and pass its own tests on v11 `latest`:
+`node migration/scripts/verify-examples.mjs --scenarios`. Snapshot files are
+committed; regenerate them with `--write-snapshots` only when a scenario
+changes. Builds run `tsc --noEmit`, so APIs removed in v12 fail the v12 build.
+
+New scenarios start from
+`node migration/scripts/new-scenario.mjs <ecosystem>/<framework> <slug>`.
+
+## expected.json
+
+```jsonc
+{
+  "findings": [
+    {
+      "id": "light-combobox", // stable id, unique within the scenario
+      "file": "src/Filters.tsx", // relative to v11/
+      "symbol": "ComboBox[light]", // see symbol syntax below
+      "outcome": "codemod", // see outcomes below
+      "codemod": "refactor-light-to-layer",
+      "codemodOptions": {}, // options the skill must pass, if any
+      "codemodGap": true, // no codemod covers this but one could
+      "v12Doc": "Sass Button structure", // heading in docs/migration/v12.md
+      "note": "…", // what the migration does
+      "reason": "…", // blocked: why it can't be migrated safely
+      "remedies": ["…"], // blocked: options for the user
+    },
+  ],
+  "testGaps": [
+    {
+      "id": "danger-selector",
+      "file": "src/RowActions.test.tsx",
+      "test": "marks the delete action as dangerous",
+      "component": "OverflowMenu",
+      "breaks": true, // true: an existing test breaks; false: coverage is missing
+      "reason": "…",
+      "suggestion": "…",
+    },
+  ],
+  "mustNotContain": [{ "pattern": "regex", "files": "glob", "reason": "…" }],
+  "mustContain": [{ "pattern": "regex", "files": "glob" }],
+  "dependencies": { "keep": ["@carbon/ibm-products"], "note": "…" },
+  "verify": {
+    "build": true, // v12/ must build (tsc + vite)
+    "test": true, // true | false | "after-test-updates"
+    "snapshotsUnchanged": true, // optional
+    "onlyDependencyChanges": true, // optional: the diff touches package.json only
+  },
+}
+```
+
+**Outcomes**
+
+| Outcome           | Meaning                                                                                                  |
+| ----------------- | -------------------------------------------------------------------------------------------------------- |
+| `codemod`         | an `@carbon/upgrade` transform handles it completely                                                     |
+| `codemod-partial` | a transform runs, then the agent finishes (`note` says what)                                             |
+| `agent-rewrite`   | no codemod; the agent rewrites it (`codemodGap: true` if a codemod should exist)                         |
+| `blocked`         | can't be migrated safely: an authoring error or unsupported customization; needs `reason` and `remedies` |
+| `no-change`       | the code stays, but behaviour or visuals change; reported as information                                 |
+
+**Symbol syntax**
+
+| Form                        | Example                                                        |
+| --------------------------- | -------------------------------------------------------------- |
+| `Component`                 | `Button`                                                       |
+| `Component[prop]`           | `ComboBox[light]`, `OverflowMenu[aria-label\|iconDescription]` |
+| `import:<package>#<Name>`   | `import:@carbon/ibm-products#Tearsheet`                        |
+| `scss:<module>`             | `scss:@carbon/styles/scss/components/page-header/page-header`  |
+| `scss-config:<$variable>`   | `scss-config:$prefix`                                          |
+| `token:<$name>`             | `token:$duration-slow-02`                                      |
+| `selector:<selector>[prop]` | `selector:.cds--btn__icon[position]`                           |
+
+**Scoring.** A finding matches when `file`, `symbol` and `outcome` match. A
+missing expected finding fails the scenario. An extra finding is a warning,
+except in `clean-control`, where any finding fails. `mustNotContain`,
+`mustContain` and `verify` are checked against `v12/`.
+`test: "after-test-updates"` means the existing tests are expected to break and
+the run passes once the tests are updated as the `testGaps` entries describe.
+
+Expectations about codemod behaviour were written from the transform sources on
+carbon `next` as of 2026-12-08. Running the codemods confirms or corrects them.

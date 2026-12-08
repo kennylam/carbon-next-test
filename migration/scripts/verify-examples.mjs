@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /**
- * Checks that generated v11 examples install and build as written.
+ * Checks that v11 examples install and build as written, and that
+ * scenarios also pass their own tests.
  *
  *   node migration/scripts/verify-examples.mjs                       # one story per component, every source
  *   node migration/scripts/verify-examples.mjs --all                 # every story
  *   node migration/scripts/verify-examples.mjs --source carbon/react --only components-button--default
  *   node migration/scripts/verify-examples.mjs --fresh               # reinstall the shared dependencies
+ *   node migration/scripts/verify-examples.mjs --scenarios           # scenarios: `npm run build` + `npm test`
+ *   node migration/scripts/verify-examples.mjs --scenarios --write-snapshots   # copy new test snapshots back
  *
  * Examples are never built in place: inside the repo, Node would resolve the
  * root node_modules (the v12 release under test) and Yarn 4 refuses nested
@@ -25,6 +28,7 @@ import { parseArgs } from 'node:util';
 import {
   generatedRoot,
   mapLimit,
+  scenariosRoot,
   migrationRoot,
   toJson,
   writeIfChanged,
@@ -38,6 +42,8 @@ const { values } = parseArgs({
     only: { type: 'string', multiple: true },
     all: { type: 'boolean', default: false },
     fresh: { type: 'boolean', default: false },
+    scenarios: { type: 'boolean', default: false },
+    'write-snapshots': { type: 'boolean', default: false },
     concurrency: {
       type: 'string',
       default: String(Math.max(2, os.cpus().length / 2)),
@@ -45,7 +51,12 @@ const { values } = parseArgs({
   },
 });
 
-const workRoot = path.join(os.tmpdir(), 'carbon-migration-verify');
+const workRoot = path.join(
+  os.tmpdir(),
+  'carbon-migration-verify',
+  values.scenarios ? 'scenarios' : 'generated'
+);
+const examplesRoot = values.scenarios ? scenariosRoot : generatedRoot;
 const sources = values.source ?? (await listSources());
 const report = { generatedAt: new Date().toISOString(), sources: {} };
 let failures = 0;
@@ -74,14 +85,20 @@ for (const key of sources) {
     results,
   };
   console.log(
-    `${key}: ${results.length - failed.length}/${results.length} built`
+    `${key}: ${results.length - failed.length}/${results.length} ${values.scenarios ? 'built and tested' : 'built'}`
   );
+  for (const result of results.filter((r) => r.wroteSnapshots?.length)) {
+    console.log(
+      `  wrote snapshots for ${result.id}: ${result.wroteSnapshots.join(', ')}`
+    );
+  }
   for (const result of failed) {
     console.error(
       `  FAIL ${result.id}\n    ${result.error.split('\n').slice(0, 6).join('\n    ')}`
     );
   }
-  if (!values.only) {
+  // Scenarios are committed in full; only generated sources keep a history.
+  if (!values.only && !values.scenarios) {
     await recordBuild(key, results, shared.versions);
   }
 }
@@ -90,7 +107,7 @@ const reportPath = path.join(
   migrationRoot,
   '..',
   'reports',
-  'migration-v11-build.json'
+  values.scenarios ? 'migration-v11-scenarios.json' : 'migration-v11-build.json'
 );
 await fs.mkdir(path.dirname(reportPath), { recursive: true });
 await fs.writeFile(reportPath, toJson(report));
@@ -98,11 +115,13 @@ console.log(`Report: ${path.relative(process.cwd(), reportPath)}`);
 process.exitCode = failures ? 1 : 0;
 
 async function listSources() {
+  const dirs = async (dir) =>
+    (await fs.readdir(dir, { withFileTypes: true }))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name);
   const keys = [];
-  for (const ecosystem of await fs.readdir(generatedRoot)) {
-    for (const framework of await fs.readdir(
-      path.join(generatedRoot, ecosystem)
-    )) {
+  for (const ecosystem of await dirs(examplesRoot)) {
+    for (const framework of await dirs(path.join(examplesRoot, ecosystem))) {
       keys.push(`${ecosystem}/${framework}`);
     }
   }
@@ -111,10 +130,14 @@ async function listSources() {
 
 /** Every example, or the first story of each component title. */
 async function selectExamples(key) {
-  const dir = path.join(generatedRoot, key);
+  const dir = path.join(examplesRoot, key);
   const examples = [];
   for (const id of (await fs.readdir(dir)).sort()) {
-    const metaPath = path.join(dir, id, 'example.json');
+    const metaPath = path.join(
+      dir,
+      id,
+      values.scenarios ? 'scenario.json' : 'example.json'
+    );
     let meta;
     try {
       meta = JSON.parse(await fs.readFile(metaPath, 'utf8'));
@@ -124,7 +147,7 @@ async function selectExamples(key) {
     if (values.only && !values.only.includes(id)) continue;
     examples.push({ id, dir: path.join(dir, id), meta });
   }
-  if (values.all || values.only) {
+  if (values.all || values.only || values.scenarios) {
     return examples;
   }
   const byTitle = new Map();
@@ -146,7 +169,7 @@ async function sharedInstall(key, examples) {
   const deps = {};
   // The union over every example in the source, not just the selection, so
   // the install is reused across --only/--all runs.
-  const allDir = path.join(generatedRoot, key);
+  const allDir = path.join(examplesRoot, key);
   for (const id of await fs.readdir(allDir)) {
     const pkgPath = path.join(allDir, id, 'v11', 'package.json');
     let pkg;
@@ -215,6 +238,9 @@ async function build(key, example, sharedDir) {
     'dir'
   );
   const started = Date.now();
+  if (values.scenarios) {
+    return buildAndTestScenario(example, work, started);
+  }
   try {
     await run(
       process.execPath,
@@ -241,6 +267,62 @@ async function build(key, example, sharedDir) {
       work,
     };
   }
+}
+
+/** Scenarios run their own scripts: `build` (tsc + vite) and `test` if any. */
+async function buildAndTestScenario(example, work, started) {
+  const pkg = JSON.parse(
+    await fs.readFile(path.join(work, 'package.json'), 'utf8')
+  );
+  const steps = ['build', ...(pkg.scripts?.test ? ['test'] : [])];
+  const options = {
+    cwd: work,
+    maxBuffer: 64 * 1024 * 1024,
+    // CI makes Vitest fail on missing snapshots instead of writing them.
+    env: { ...process.env, CI: values['write-snapshots'] ? '' : 'true' },
+  };
+  const result = { id: example.id, ok: true, steps: {} };
+  for (const step of steps) {
+    try {
+      await run('npm', ['run', '--silent', step], options);
+      result.steps[step] = 'pass';
+    } catch (error) {
+      result.steps[step] = 'fail';
+      result.ok = false;
+      result.error =
+        `${step}: ${(error.stdout || '') + (error.stderr || error.message)}`.trim();
+      result.work = work;
+      break;
+    }
+  }
+  if (result.ok && values['write-snapshots']) {
+    result.wroteSnapshots = await copySnapshotsBack(
+      work,
+      path.join(example.dir, 'v11')
+    );
+  }
+  result.ms = Date.now() - started;
+  if (result.ok) await fs.rm(work, { recursive: true, force: true });
+  return result;
+}
+
+async function copySnapshotsBack(work, target) {
+  const written = [];
+  async function walk(dir) {
+    for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+      if (entry.name === 'node_modules' || entry.name === 'dist') continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory() && entry.name === '__snapshots__') {
+        const rel = path.relative(work, full);
+        await fs.cp(full, path.join(target, rel), { recursive: true });
+        written.push(rel);
+      } else if (entry.isDirectory()) {
+        await walk(full);
+      }
+    }
+  }
+  await walk(work);
+  return written;
 }
 
 /**

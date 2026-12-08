@@ -1,0 +1,17 @@
+{
+  "findings": [],
+  "testGaps": [],
+  "mustNotContain": [
+    {
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "reason": "v12 behaviour is the default; the enable-v12-* codemods' FeatureFlags wrappers are for v11 opt-in only"
+    }
+  ],
+  "mustContain": [],
+  "verify": {
+    "build": true,
+    "test": true,
+    "onlyDependencyChanges": true
+  }
+}

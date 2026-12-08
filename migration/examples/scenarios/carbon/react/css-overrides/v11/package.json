@@ -1,0 +1,22 @@
+{
+  "name": "scenario-carbon-react-css-overrides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@carbon/icons-react": "latest",
+    "@carbon/react": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "sass": "latest",
+    "typescript": "latest",
+    "vite": "latest"
+  }
+}

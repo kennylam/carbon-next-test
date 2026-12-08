@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "id": "button-structure",
+      "file": "src/components/MyButton.tsx",
+      "symbol": "Button",
+      "outcome": "no-change",
+      "v12Doc": "Sass Button structure",
+      "note": "No API change; padding and label/icon gap change. Ghost keeps an 8px gap."
+    }
+  ],
+  "testGaps": [
+    {
+      "id": "button-visual",
+      "file": "src/components/MyButton.test.tsx",
+      "component": "Button",
+      "breaks": false,
+      "reason": "The Button change is CSS-only. Class assertions and the DOM snapshot keep passing, so nothing in the suite would catch the layout change.",
+      "suggestion": "Add visual regression coverage for MyButton with and without an icon in each tone, and review fixed-width layouts that use it."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "reason": "v12 behaviour is the default; the enable-v12-* codemods' FeatureFlags wrappers are for v11 opt-in only"
+    }
+  ],
+  "mustContain": [],
+  "verify": {
+    "build": true,
+    "test": true,
+    "snapshotsUnchanged": true
+  }
+}

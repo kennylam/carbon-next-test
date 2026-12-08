@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`matches the DOM snapshot with an icon 1`] = `
+<button
+  class="my-button cds--btn cds--btn--md cds--layout--size-md cds--btn--primary"
+  type="button"
+>
+  Create project
+  <svg
+    aria-hidden="true"
+    aria-label="Create project"
+    class="cds--btn__icon"
+    fill="currentColor"
+    focusable="false"
+    height="16"
+    preserveAspectRatio="xMidYMid meet"
+    role="img"
+    viewBox="0 0 32 32"
+    width="16"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M17 15 17 8 15 8 15 15 8 15 8 17 15 17 15 24 17 24 17 17 24 17 24 15z"
+    />
+  </svg>
+</button>
+`;

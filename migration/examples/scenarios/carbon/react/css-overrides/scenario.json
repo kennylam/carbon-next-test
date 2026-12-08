@@ -1,0 +1,8 @@
+{
+  "slug": "css-overrides",
+  "ecosystem": "carbon",
+  "framework": "react",
+  "title": "Overrides of Carbon internals, no tests",
+  "description": "Toolbar overrides that depend on v11 Button structure and Tag shape, plus one override v12 does not affect. The app has no tests.",
+  "exercises": ["blocked-override", "false-positive", "no-tests"]
+}

@@ -23,8 +23,8 @@ migration/
     │   └── <id>/
     │       ├── example.json  v11/    # gitignored, written only by generate-examples.mjs
     │       └── v12.patch  result.json    # committed, written only by the migration runner
-    └── scenarios/<slug>/
-        ├── scenario.json  expected.json  v11/   # hand-authored
+    └── scenarios/<ecosystem>/<framework>/<slug>/   # hand-authored, committed in full
+        ├── scenario.json  expected.json  v11/
         └── v12/  result.json                     # written by the migration runner
 ```
 
@@ -69,6 +69,15 @@ Two files per source are committed instead:
 The upstream story sources are also in carbon's git at the recorded tag, if a
 past input has to be reconstructed.
 
+## Scenarios
+
+Hand-authored consumer apps with what generated stories never have: deprecated
+props, overrides of Carbon internals, removed modules, wrapped components with
+tests. Each one's `expected.json` says what the skill must report. They are
+grouped by library like the generated examples but kept in their own tree. See
+[examples/scenarios/README.md](examples/scenarios/README.md) for the list and
+the `expected.json` format.
+
 ## Rules
 
 - **Generated examples are never edited by hand.** Rerun the generator. When it
@@ -94,13 +103,17 @@ node migration/scripts/generate-examples.mjs            # write/refresh generate
 node migration/scripts/check-standalone.mjs             # no escaping or undeclared imports
 node migration/scripts/verify-examples.mjs              # build one story per component on v11 latest
 node migration/scripts/verify-examples.mjs --all        # build every story
+node migration/scripts/verify-examples.mjs --scenarios  # build and test every scenario on v11 latest
+node migration/scripts/new-scenario.mjs carbon/react my-slug   # scaffold a scenario
 node migration/scripts/refresh-data.mjs                 # API data for v11 latest vs v12 newest prerelease
 ```
 
 `generate-examples.mjs` takes `--source carbon/react`, `--only <story-id>` and
 `--limit <n>`. `verify-examples.mjs` takes `--source`, `--only`, `--all` and
 `--fresh` (reinstall the shared dependencies), and writes
-`reports/migration-v11-build.json`.
+`reports/migration-v11-build.json`. With `--scenarios` it runs each scenario's
+own `build` and `test` scripts instead (`--write-snapshots` copies new Vitest
+snapshots back) and writes `reports/migration-v11-scenarios.json`.
 
 ## Known baseline failures
 

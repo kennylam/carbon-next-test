@@ -1,0 +1,85 @@
+{
+  "findings": [
+    {
+      "id": "light-combobox",
+      "file": "src/Filters.tsx",
+      "symbol": "ComboBox[light]",
+      "outcome": "codemod",
+      "codemod": "refactor-light-to-layer"
+    },
+    {
+      "id": "light-dropdown",
+      "file": "src/Filters.tsx",
+      "symbol": "Dropdown[light]",
+      "outcome": "codemod",
+      "codemod": "refactor-light-to-layer"
+    },
+    {
+      "id": "light-textinput",
+      "file": "src/Filters.tsx",
+      "symbol": "TextInput[light]",
+      "outcome": "codemod",
+      "codemod": "refactor-light-to-layer"
+    },
+    {
+      "id": "slug-textinput",
+      "file": "src/Filters.tsx",
+      "symbol": "TextInput[slug]",
+      "outcome": "codemod",
+      "codemod": "slug-prop-to-decorator-prop"
+    },
+    {
+      "id": "arialabel-dropdown",
+      "file": "src/Filters.tsx",
+      "symbol": "Dropdown[ariaLabel]",
+      "outcome": "agent-rewrite",
+      "codemodGap": true,
+      "note": "Rename to aria-label."
+    },
+    {
+      "id": "role-search",
+      "file": "src/Filters.tsx",
+      "symbol": "Search[role]",
+      "outcome": "agent-rewrite",
+      "codemodGap": true,
+      "note": "Deprecated with no replacement; remove it. The input keeps its searchbox role."
+    }
+  ],
+  "testGaps": [],
+  "mustNotContain": [
+    {
+      "pattern": "\\slight(\\s|/?>)",
+      "files": "src/**/*.tsx",
+      "reason": "light is replaced by Layer"
+    },
+    {
+      "pattern": "\\sslug=",
+      "files": "src/**/*.tsx",
+      "reason": "slug is replaced by decorator"
+    },
+    {
+      "pattern": "ariaLabel=",
+      "files": "src/**/*.tsx",
+      "reason": "use aria-label"
+    },
+    {
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "reason": "v12 behaviour is the default; the enable-v12-* codemods' FeatureFlags wrappers are for v11 opt-in only"
+    }
+  ],
+  "mustContain": [
+    {
+      "pattern": "<Layer",
+      "files": "src/Filters.tsx"
+    },
+    {
+      "pattern": "decorator=",
+      "files": "src/Filters.tsx"
+    }
+  ],
+  "verify": {
+    "build": true,
+    "test": true
+  }
+}

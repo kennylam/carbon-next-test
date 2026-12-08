@@ -1,0 +1,13 @@
+{
+  "slug": "theme-tokens",
+  "ecosystem": "carbon",
+  "framework": "styles",
+  "title": "Sass config, theme, motion tokens and a removed module",
+  "description": "Sass-only app: custom $prefix and g100 theme, motion duration/easing tokens whose values change, and the removed page-header/page-header module.",
+  "exercises": [
+    "sass",
+    "removed-sass-module",
+    "token-value-change",
+    "no-sass-codemods"
+  ]
+}

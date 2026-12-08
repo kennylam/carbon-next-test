@@ -1,0 +1,79 @@
+{
+  "findings": [
+    {
+      "id": "prefix",
+      "file": "src/index.scss",
+      "symbol": "scss-config:$prefix",
+      "outcome": "no-change",
+      "note": "Still supported. Must not be reported as a problem."
+    },
+    {
+      "id": "theme",
+      "file": "src/index.scss",
+      "symbol": "scss-config:$theme",
+      "outcome": "no-change"
+    },
+    {
+      "id": "page-header-module",
+      "file": "src/index.scss",
+      "symbol": "scss:@carbon/styles/scss/components/page-header/page-header",
+      "outcome": "agent-rewrite",
+      "codemodGap": true,
+      "v12Doc": "Sass deprecated PageHeader styles removed",
+      "note": "Replace the module and the mixin call with @use '@carbon/styles/scss/components/page-header'."
+    },
+    {
+      "id": "duration-moderate-02",
+      "file": "src/index.scss",
+      "symbol": "token:$duration-moderate-02",
+      "outcome": "no-change",
+      "v12Doc": "Duration tokens",
+      "note": "240ms becomes 220ms."
+    },
+    {
+      "id": "duration-slow-02",
+      "file": "src/index.scss",
+      "symbol": "token:$duration-slow-02",
+      "outcome": "no-change",
+      "v12Doc": "Duration tokens",
+      "note": "700ms becomes 520ms."
+    },
+    {
+      "id": "easing-entrance",
+      "file": "src/index.scss",
+      "symbol": "motion(entrance, productive)",
+      "outcome": "no-change",
+      "v12Doc": "Easing tokens",
+      "note": "Curve changes to cubic-bezier(0, 0, 0.2, 1)."
+    },
+    {
+      "id": "easing-exit-expressive",
+      "file": "src/index.scss",
+      "symbol": "token:$easings",
+      "outcome": "no-change",
+      "v12Doc": "Easing tokens",
+      "note": "exit/expressive changes to cubic-bezier(0.8, 0, 1, 1)."
+    }
+  ],
+  "testGaps": [
+    {
+      "id": "animation-timing",
+      "component": "motion",
+      "breaks": false,
+      "reason": "Drawer and toast animation timing changes. There are no tests.",
+      "suggestion": "Check animations by eye or with visual tests that capture motion end states."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "page-header/page-header",
+      "files": "src/**/*.scss",
+      "reason": "removed in v12"
+    }
+  ],
+  "mustContain": [],
+  "verify": {
+    "build": true,
+    "test": false
+  }
+}

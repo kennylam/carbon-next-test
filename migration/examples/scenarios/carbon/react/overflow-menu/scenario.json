@@ -1,0 +1,13 @@
+{
+  "slug": "overflow-menu",
+  "ecosystem": "carbon",
+  "framework": "react",
+  "title": "OverflowMenu with v11 items and trigger props",
+  "description": "Row actions built from OverflowMenuItem, with flipped, menuOptionsClass and an onOpen analytics hook, plus a test that selects v11 item markup.",
+  "exercises": [
+    "codemod:enable-v12-overflowmenu",
+    "codemod-gap",
+    "blocked",
+    "test-gaps"
+  ]
+}

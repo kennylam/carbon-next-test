@@ -1,0 +1,16 @@
+{
+  "name": "scenario-carbon-styles-theme-tokens",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@carbon/styles": "latest"
+  },
+  "devDependencies": {
+    "sass": "latest",
+    "typescript": "latest",
+    "vite": "latest"
+  }
+}

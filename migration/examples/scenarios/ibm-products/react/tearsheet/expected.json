@@ -1,0 +1,67 @@
+{
+  "findings": [
+    {
+      "id": "tearsheet",
+      "file": "src/EditDetails.tsx",
+      "symbol": "import:@carbon/ibm-products#Tearsheet",
+      "outcome": "codemod-partial",
+      "codemod": "ibm-products-update-tearsheet",
+      "note": "The codemod converts to the composable API but imports preview__Tearsheet from @carbon/ibm-products. Finish by importing Tearsheet from @carbon/react (in v12 that package is deprecated)."
+    },
+    {
+      "id": "create-tearsheet",
+      "file": "src/CreateProject.tsx",
+      "symbol": "import:@carbon/ibm-products#CreateTearsheet",
+      "outcome": "blocked",
+      "reason": "Create flows are a documented pattern in v12 (ADR 0009, Patterns and examples), not an exported component.",
+      "remedies": [
+        "Rebuild the flow from @carbon/react Tearsheet and ProgressIndicator, following the Storybook 'Examples' create-flow pattern.",
+        "Keep @carbon/ibm-products for this flow temporarily. It stays on v11 Carbon versions, so this mixes majors."
+      ]
+    },
+    {
+      "id": "products-sass",
+      "file": "src/index.scss",
+      "symbol": "scss:@carbon/ibm-products/scss/index-without-carbon",
+      "outcome": "agent-rewrite",
+      "note": "Remove once nothing imports from @carbon/ibm-products. Migrated components ship their styles in @carbon/react."
+    }
+  ],
+  "testGaps": [
+    {
+      "id": "tearsheet-actions",
+      "file": "src/EditDetails.test.tsx",
+      "test": "saves from the action bar",
+      "component": "Tearsheet",
+      "breaks": false,
+      "reason": "The composable Tearsheet renders actions as children rather than from the actions array. The test queries by role and name, so it should still pass, but it does not cover close behaviour or focus.",
+      "suggestion": "Add tests for closing from the close icon and for initial focus."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "from '@carbon/ibm-products'[^\\n]*\\n?[^\\n]*Tearsheet(?!Step|\\w)",
+      "files": "src/EditDetails.tsx",
+      "reason": "Tearsheet comes from @carbon/react"
+    },
+    {
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "reason": "v12 behaviour is the default; the enable-v12-* codemods' FeatureFlags wrappers are for v11 opt-in only"
+    }
+  ],
+  "mustContain": [
+    {
+      "pattern": "from '@carbon/react'",
+      "files": "src/EditDetails.tsx"
+    }
+  ],
+  "dependencies": {
+    "keep": ["@carbon/ibm-products"],
+    "note": "Stays while CreateTearsheet is blocked."
+  },
+  "verify": {
+    "build": true,
+    "test": true
+  }
+}

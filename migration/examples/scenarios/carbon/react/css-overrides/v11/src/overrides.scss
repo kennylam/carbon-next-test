@@ -1,0 +1,21 @@
+@use '@carbon/react/scss/spacing' as *;
+
+// Reserve room for an absolutely positioned icon (v11 Button structure).
+.app-toolbar .cds--btn {
+  padding-inline-end: $spacing-10;
+}
+
+.app-toolbar .cds--btn__icon {
+  position: absolute;
+  inset-inline-end: $spacing-05;
+}
+
+// Force the v11 pill shape on every tag.
+.cds--tag {
+  border-radius: 1rem;
+}
+
+// Unaffected by v12: must not be reported.
+.app-toolbar .cds--text-input {
+  max-inline-size: 20rem;
+}

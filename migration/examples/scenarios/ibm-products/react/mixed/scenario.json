@@ -1,0 +1,13 @@
+{
+  "slug": "mixed",
+  "ecosystem": "ibm-products",
+  "framework": "react",
+  "title": "ibm-products components with different fates",
+  "description": "SidePanel (moved to core), UserProfileImage (renamed UserAvatar), TagSet and ExpressiveCard (deprecated, not moving).",
+  "exercises": [
+    "import-move",
+    "codemod-partial",
+    "deprecated-no-replacement",
+    "package-deprecated"
+  ]
+}

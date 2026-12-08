@@ -1,0 +1,8 @@
+{
+  "slug": "clean-control",
+  "ecosystem": "carbon",
+  "framework": "react",
+  "title": "Control: nothing to migrate",
+  "description": "Accordion, Link, Grid and Heading, none of which v12 changes. Any finding here is a false positive.",
+  "exercises": ["false-positive-control"]
+}

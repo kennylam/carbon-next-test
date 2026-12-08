@@ -1,0 +1,69 @@
+{
+  "findings": [
+    {
+      "id": "radio-tile-icons",
+      "file": "src/PlanPicker.tsx",
+      "symbol": "RadioTile",
+      "outcome": "no-change",
+      "v12Doc": "React tile radio icons",
+      "note": "Uses RadioButton/RadioButtonChecked icons, shown in both states. Do not run enable-v12-tile-radio-icons: it only adds a FeatureFlags wrapper."
+    },
+    {
+      "id": "structured-list-selection",
+      "file": "src/RegionList.tsx",
+      "symbol": "StructuredListRow",
+      "outcome": "codemod",
+      "codemod": "enable-v12-structured-list-visible-icons",
+      "note": "Adds selection to rows and removes the CheckmarkFilled cell. Ignore its \"enable the Sass flag\" next step; v12 enables it by default."
+    },
+    {
+      "id": "structured-list-header-cell",
+      "file": "src/RegionList.tsx",
+      "symbol": "StructuredListCell[head]",
+      "outcome": "agent-rewrite",
+      "note": "Remove the empty trailing header cell that matched the old checkmark column."
+    }
+  ],
+  "testGaps": [
+    {
+      "id": "tile-snapshot",
+      "file": "src/PlanPicker.test.tsx",
+      "test": "selected plan markup matches the snapshot",
+      "component": "RadioTile",
+      "breaks": true,
+      "reason": "The indicator icon changes from CheckmarkFilled to RadioButton/RadioButtonChecked.",
+      "suggestion": "Review and update the snapshot. Add an assertion that unselected tiles show an indicator too."
+    },
+    {
+      "id": "checkmark-position",
+      "file": "src/PlanPicker.test.tsx",
+      "test": "region checkmark is in the last cell of each row",
+      "component": "StructuredList",
+      "breaks": true,
+      "reason": "v12 renders the selection indicator as a radio button in the first cell.",
+      "suggestion": "Assert a radio indicator in the first cell, and that selecting a row checks it."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "CheckmarkFilled",
+      "files": "src/RegionList.tsx",
+      "reason": "consumer checkmark cells are no longer part of the pattern"
+    },
+    {
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "reason": "v12 behaviour is the default; the enable-v12-* codemods' FeatureFlags wrappers are for v11 opt-in only"
+    }
+  ],
+  "mustContain": [
+    {
+      "pattern": "<StructuredListRow[^>]*selection",
+      "files": "src/RegionList.tsx"
+    }
+  ],
+  "verify": {
+    "build": true,
+    "test": "after-test-updates"
+  }
+}

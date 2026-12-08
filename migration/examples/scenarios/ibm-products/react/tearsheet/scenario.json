@@ -1,0 +1,13 @@
+{
+  "slug": "tearsheet",
+  "ecosystem": "ibm-products",
+  "framework": "react",
+  "title": "Monolithic ibm-products Tearsheet and CreateTearsheet",
+  "description": "A props-driven Tearsheet with an actions array, and a multi-step CreateTearsheet, plus ibm-products Sass.",
+  "exercises": [
+    "codemod:ibm-products-update-tearsheet",
+    "codemod-partial",
+    "pattern-not-component",
+    "package-deprecated"
+  ]
+}

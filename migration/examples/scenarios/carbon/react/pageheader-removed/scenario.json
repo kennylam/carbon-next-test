@@ -1,0 +1,8 @@
+{
+  "slug": "pageheader-removed",
+  "ecosystem": "carbon",
+  "framework": "react",
+  "title": "Deprecated PageHeader namespace",
+  "description": "preview__PageHeader namespace, its removed Sass module and mixin, and an override written against the old markup.",
+  "exercises": ["removed-export", "removed-sass-module", "blocked-override"]
+}

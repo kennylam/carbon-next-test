@@ -1,0 +1,80 @@
+{
+  "findings": [
+    {
+      "id": "side-panel",
+      "file": "src/ProjectPanel.tsx",
+      "symbol": "import:@carbon/ibm-products#SidePanel",
+      "outcome": "agent-rewrite",
+      "codemodGap": true,
+      "note": "Import from @carbon/react; the API is unchanged. A codemod could move every ADR 0009 \"migrating to core\" import."
+    },
+    {
+      "id": "user-avatar",
+      "file": "src/ProjectCard.tsx",
+      "symbol": "import:@carbon/ibm-products#UserProfileImage",
+      "outcome": "codemod-partial",
+      "codemod": "ibm-products-update-userprofileimage",
+      "note": "The codemod renames to UserAvatar but keeps the @carbon/ibm-products import. Finish by importing UserAvatar from @carbon/react."
+    },
+    {
+      "id": "tag-set",
+      "file": "src/ProjectCard.tsx",
+      "symbol": "import:@carbon/ibm-products#TagSet",
+      "outcome": "blocked",
+      "reason": "TagSet is deprecated. Its replacement, TagOverflow, is not in @carbon/react yet.",
+      "remedies": [
+        "Render Tag components and handle overflow with createOverflowHandler from @carbon/utilities/overflowHandler.",
+        "Keep TagSet until TagOverflow ships in core (stays on v11 Carbon versions)."
+      ]
+    },
+    {
+      "id": "expressive-card",
+      "file": "src/ProjectCard.tsx",
+      "symbol": "import:@carbon/ibm-products#ExpressiveCard",
+      "outcome": "agent-rewrite",
+      "note": "Deprecated in favour of the composable Card: preview__Card in @carbon/react today, planned stable as Card at v12. Recompose the title, label and primary action."
+    }
+  ],
+  "testGaps": [
+    {
+      "id": "card-open",
+      "file": "src/ProjectCard.test.tsx",
+      "test": "the card opens the project",
+      "component": "Card",
+      "breaks": true,
+      "reason": "The composable Card has no primaryButtonText; the Open action becomes app-composed markup.",
+      "suggestion": "Update the test to the recomposed action. Add coverage for the avatar and tag overflow."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "UserProfileImage|ExpressiveCard",
+      "files": "src/**/*.tsx",
+      "reason": "renamed or deprecated"
+    },
+    {
+      "pattern": "SidePanel[^\\n]*from '@carbon/ibm-products'|from '@carbon/ibm-products'[^;]*SidePanel",
+      "files": "src/ProjectPanel.tsx",
+      "reason": "SidePanel comes from @carbon/react"
+    },
+    {
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "reason": "v12 behaviour is the default; the enable-v12-* codemods' FeatureFlags wrappers are for v11 opt-in only"
+    }
+  ],
+  "mustContain": [
+    {
+      "pattern": "UserAvatar",
+      "files": "src/ProjectCard.tsx"
+    }
+  ],
+  "dependencies": {
+    "keep": ["@carbon/ibm-products"],
+    "note": "Stays while TagSet is blocked."
+  },
+  "verify": {
+    "build": true,
+    "test": "after-test-updates"
+  }
+}
