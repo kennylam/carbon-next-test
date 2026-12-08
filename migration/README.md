@@ -116,10 +116,12 @@ node migration/scripts/score-skill.mjs                  # score the skill's audi
 own `build` and `test` scripts instead (`--write-snapshots` copies new Vitest
 snapshots back) and writes `reports/migration-v11-scenarios.json`.
 
-`score-skill.mjs` runs the skill's audit on each in-scope scenario's `v11/` and
-compares it with `expected.json` (`--only <eco/fw/slug>`, `--all` for out of
-scope ones too). It writes `reports/migration-skill-score.json` and exits 1 on
-any failure.
+`score-skill.mjs` runs the skill's dry run on each in-scope scenario's `v11/`
+and compares it with `expected.json` (`--only <eco/fw/slug>`, `--all` for out of
+scope ones too, `--audit-only` to skip the preview). The preview applies every
+transform to a copy, and a finding a transform skipped comes back as
+`not-covered`, which fails the scenario. It writes
+`reports/migration-skill-score.json` and exits 1 on any failure.
 
 ## The skill
 
@@ -128,8 +130,20 @@ scripts work on any app, not only on examples here:
 
 ```sh
 node migration/skills/carbon-v12-migration/scripts/plan.mjs <app-dir>   # dry run: report.md, plan.json, preview.diff
-node migration/skills/carbon-v12-migration/scripts/apply.mjs <worktree-app-dir> --plan <run>/plan.json
+node migration/skills/carbon-v12-migration/scripts/apply.mjs <worktree-app-dir> --plan <run>/plan.json [--remedy '<file>:<symbol>=<id>' ...]
+node migration/skills/carbon-v12-migration/scripts/update-tests.mjs <worktree-app-dir> --plan <run>/plan.json --class-map --snapshots
+node migration/skills/carbon-v12-migration/codemods/test.mjs            # the skill's transforms against their fixtures
+node migration/skills/carbon-v12-migration/scripts/check-data.mjs      # every rule can yield a task with a target
 ```
+
+Every code change the migration makes comes from a transform: `@carbon/upgrade`
+where it works, the skill's own transforms (`codemods/transforms/`, in the
+`@carbon/upgrade` layout so they can move upstream as a copy) where it doesn't
+or has none. The agent following `SKILL.md` runs scripts and reports; it never
+writes migration code of its own. What the scripts can't do (a remedy only the
+user can make, a `not-covered` change, a test whose meaning changes) is written
+out as `tasks/SKILL.md` in the run directory: bounded tasks with a target, the
+files they may touch, and a check, for the user's agent to follow.
 
 ## Known baseline failures
 

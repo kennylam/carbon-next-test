@@ -4,18 +4,18 @@
       "id": "namespace",
       "file": "src/ProjectHeader.tsx",
       "symbol": "import:@carbon/react#preview__PageHeader",
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
+      "outcome": "codemod",
       "v12Doc": "Deprecated PageHeader removed",
-      "note": "Root becomes PageHeader; every other member Foo becomes PageHeaderFoo, as named imports. Props carry over."
+      "note": "Root becomes PageHeader; every other member Foo becomes PageHeaderFoo, as named imports. Props carry over.",
+      "codemod": "v12-page-header"
     },
     {
       "id": "sass-module",
       "file": "src/project-header.scss",
       "symbol": "scss:@carbon/react/scss/components/page-header/page-header",
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
-      "note": "Replace the module and the page-header mixin call with @use '@carbon/react/scss/components/page-header'."
+      "outcome": "codemod",
+      "note": "Replace the module and the page-header mixin call with @use '@carbon/react/scss/components/page-header'.",
+      "codemod": "v12-scss-modules"
     },
     {
       "id": "old-markup-override",

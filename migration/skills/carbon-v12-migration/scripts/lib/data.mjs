@@ -13,6 +13,7 @@ export function loadData() {
     rules: read('rules.json'),
     codemods: read('codemods.json'),
     versions: read('versions.json'),
+    testClassMap: read('test-class-map.json'),
     diff: {
       react: read('diff', 'react.json'),
       styles: read('diff', 'styles.json'),
@@ -27,4 +28,28 @@ export function removedScssModules(data) {
     '@carbon/react': new Set(data.diff.react.scssModules?.removed ?? []),
     '@carbon/styles': new Set(data.diff.styles.scssModules?.removed ?? []),
   };
+}
+
+/** test-class-map.json entries with the app's prefix applied. */
+export function testClassMap(data, prefix = 'cds') {
+  return data.testClassMap.classes.map((c) => ({
+    ...c,
+    from: c.from.replace(/^cds--/, `${prefix}--`),
+    to: c.to.replace(/^cds--/, `${prefix}--`),
+  }));
+}
+
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** Replaces whole class names (not prefixes of longer ones). */
+export function applyClassMap(text, map) {
+  let out = text;
+  const used = [];
+  for (const c of map) {
+    const re = new RegExp(`(?<![\\w-])${escape(c.from)}(?![\\w-])`, 'g');
+    if (re.test(out)) {
+      used.push(c);
+      out = out.replace(re, c.to);
+    }
+  }
+  return { text: out, used };
 }

@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 /**
- * Scores the migration skill's audit against each scenario's expected.json.
+ * Scores the migration skill's dry run against each scenario's expected.json.
+ * The dry run includes the preview: every transform runs on a copy, and a
+ * finding a transform didn't handle comes back as not-covered, so it fails
+ * the scenario. --audit-only skips the preview (faster, no npm access).
  *
  *   node migration/scripts/score-skill.mjs                 # scenarios in the skill's scope
  *   node migration/scripts/score-skill.mjs --only carbon/react/overflow-menu
@@ -8,7 +11,8 @@
  *
  * A finding matches when file, symbol and outcome match, and the codemod too
  * when expected.json names one. A test gap matches on file and breaks (and
- * the test name when expected.json gives one). Missing expected entries fail
+ * the test name, and the fix — snapshot, class-map or task — when
+ * expected.json gives them). Missing expected entries fail
  * the scenario; extras are warnings, except in clean-control, where they fail.
  * Writes reports/migration-skill-score.json and exits 1 on any failure.
  */
@@ -16,6 +20,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { audit } from '../skills/carbon-v12-migration/scripts/audit.mjs';
+import { checkData } from '../skills/carbon-v12-migration/scripts/check-data.mjs';
+import { dryRun } from '../skills/carbon-v12-migration/scripts/plan.mjs';
 import { listExamples, migrationRoot, scenariosRoot, toJson } from './lib.mjs';
 
 // What the skill covers so far. Widen as phases land.
@@ -25,6 +31,7 @@ const { values } = parseArgs({
   options: {
     only: { type: 'string', multiple: true, default: [] },
     all: { type: 'boolean', default: false },
+    'audit-only': { type: 'boolean', default: false },
   },
 });
 
@@ -32,7 +39,7 @@ const findingKey = (f) => `${f.file}\0${f.symbol}\0${f.outcome}`;
 const show = (f) =>
   `${f.file} ${f.symbol} ${f.outcome}${f.codemod ? ` (${f.codemod})` : ''}`;
 const showGap = (g) =>
-  `${g.file} breaks=${g.breaks}${g.test ? ` "${g.test}"` : ''}`;
+  `${g.file} breaks=${g.breaks}${g.test ? ` "${g.test}"` : ''}${g.fix ? ` fix=${typeof g.fix === 'string' ? g.fix : g.fix.kind}` : ''}`;
 
 const scenarios = (await listExamples(scenariosRoot))
   .map((dir) => path.relative(scenariosRoot, dir).split(path.sep).join('/'))
@@ -42,13 +49,21 @@ const scenarios = (await listExamples(scenariosRoot))
       : values.all || IN_SCOPE.some((p) => rel.startsWith(p))
   );
 
+const dataProblems = checkData();
+if (dataProblems.length) {
+  for (const p of dataProblems) console.error(`data: ${p}`);
+  process.exit(1);
+}
+
 const results = [];
 for (const rel of scenarios) {
   const dir = path.join(scenariosRoot, rel);
   const expected = JSON.parse(
     await fs.readFile(path.join(dir, 'expected.json'), 'utf8')
   );
-  const actual = await audit(path.join(dir, 'v11'));
+  const actual = values['audit-only']
+    ? await audit(path.join(dir, 'v11'))
+    : (await dryRun(path.join(dir, 'v11'))).result;
   const strict = rel.endsWith('/clean-control');
 
   const failures = [];
@@ -81,7 +96,9 @@ for (const rel of scenarios) {
   const gapMatches = (e, a) =>
     e.file === a.file &&
     e.breaks === a.breaks &&
-    (!e.test || e.test === a.test);
+    (!e.test || e.test === a.test) &&
+    // fix: "snapshot" | "class-map" | "task" (no scripted fix)
+    (!e.fix || e.fix === (a.fix?.kind ?? 'task'));
   const usedGaps = new Set();
   for (const e of expected.testGaps ?? []) {
     const i = actual.testGaps.findIndex(

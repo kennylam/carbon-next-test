@@ -13,35 +13,32 @@
       "file": "src/RowActions.tsx",
       "symbol": "OverflowMenuItem",
       "outcome": "codemod",
-      "codemod": "enable-v12-overflowmenu",
-      "codemodOptions": {
-        "wrapWithFeatureFlag": false
-      },
+      "codemod": "v12-overflowmenu",
       "note": "itemText to label, hasDivider to MenuItemDivider, isDelete to kind=\"danger\". Run without the FeatureFlags wrapper."
     },
     {
       "id": "trigger-label",
       "file": "src/RowActions.tsx",
-      "symbol": "OverflowMenu[aria-label|iconDescription]",
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
-      "note": "Becomes label. The codemod handles item props only."
+      "symbol": "OverflowMenu[label]",
+      "outcome": "codemod",
+      "note": "Becomes label. The codemod handles item props only.",
+      "codemod": "v12-overflowmenu"
     },
     {
       "id": "flipped",
       "file": "src/RowActions.tsx",
-      "symbol": "OverflowMenu[flipped]",
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
-      "note": "Becomes menuAlignment=\"bottom-end\"."
+      "symbol": "OverflowMenu[menuAlignment]",
+      "outcome": "codemod",
+      "note": "Becomes menuAlignment=\"bottom-end\".",
+      "codemod": "v12-overflowmenu"
     },
     {
       "id": "menu-options-class",
       "file": "src/RowActions.tsx",
       "symbol": "OverflowMenu[menuOptionsClass]",
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
-      "note": "Becomes className, which applies to the menu container in v12."
+      "outcome": "blocked",
+      "reason": "menuOptionsClass has no v12 equivalent; v12 drops it, so the class on the menu list stops applying.",
+      "remedies": ["remove", "keep"]
     },
     {
       "id": "on-open",
@@ -63,7 +60,8 @@
       "component": "OverflowMenu",
       "breaks": true,
       "reason": "Selects .cds--overflow-menu-options__option--danger, which the v12 Menu markup does not render.",
-      "suggestion": "Query the menu item by role and name and assert the danger kind on the MenuItem."
+      "suggestion": "Query the menu item by role and name and assert the danger kind on the MenuItem.",
+      "fix": "class-map"
     },
     {
       "id": "on-open-assertion",
@@ -72,7 +70,8 @@
       "component": "OverflowMenu",
       "breaks": true,
       "reason": "Asserts onMenuOpen, which is tied to the removed onOpen prop.",
-      "suggestion": "Assert whatever replaces the analytics hook, or drop the assertion."
+      "suggestion": "Assert whatever replaces the analytics hook, or drop the assertion.",
+      "fix": "task"
     }
   ],
   "mustNotContain": [

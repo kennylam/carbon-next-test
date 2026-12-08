@@ -4,9 +4,9 @@
       "id": "tearsheet",
       "file": "src/EditDetails.tsx",
       "symbol": "import:@carbon/ibm-products#Tearsheet",
-      "outcome": "codemod-partial",
+      "outcome": "codemod",
       "codemod": "ibm-products-update-tearsheet",
-      "note": "The codemod converts to the composable API but imports preview__Tearsheet from @carbon/ibm-products. Finish by importing Tearsheet from @carbon/react (in v12 that package is deprecated)."
+      "note": "The upstream codemod converts to the composable API but imports preview__Tearsheet from @carbon/ibm-products (handoff, missing transforms); v12-ibm-products-to-core then imports Tearsheet from @carbon/react. (Planned skill transform, phase 5.)"
     },
     {
       "id": "create-tearsheet",
@@ -23,8 +23,9 @@
       "id": "products-sass",
       "file": "src/index.scss",
       "symbol": "scss:@carbon/ibm-products/scss/index-without-carbon",
-      "outcome": "agent-rewrite",
-      "note": "Remove once nothing imports from @carbon/ibm-products. Migrated components ship their styles in @carbon/react."
+      "outcome": "codemod",
+      "note": "Removed once nothing imports from @carbon/ibm-products; migrated components ship their styles in @carbon/react. (Planned skill transform, phase 5.)",
+      "codemod": "v12-scss-modules"
     }
   ],
   "testGaps": [

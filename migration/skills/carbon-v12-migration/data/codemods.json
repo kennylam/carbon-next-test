@@ -1,76 +1,113 @@
 {
-  "$comment": "@carbon/upgrade transforms the skill may run, in run order. Behaviour notes are from running each transform (jscodeshift, parser tsx) against the scenarios on the date given. 'run: false' transforms must never run in a v12 migration.",
+  "$comment": "Transforms the skill runs, in run order. source: upgrade = a transform file from @carbon/upgrade at the tag below; skill = codemods/transforms/<name>.js in this skill (same layout as @carbon/upgrade, so it can be upstreamed as a copy); skill-scss = scripts/lib/scss-transforms.mjs. 'run: false' transforms must never run in a v12 migration. Every transform that runs leaves nothing for an agent to finish: a change no transform makes is reported as not-covered.",
   "package": "@carbon/upgrade",
   "tag": "v12-alpha",
   "parser": "tsx",
   "transforms": [
     {
       "name": "slug-prop-to-decorator-prop",
+      "source": "upgrade",
       "run": true,
       "verified": "2026-12-08",
       "behaviour": "Renames slug to decorator. Nothing else."
     },
     {
       "name": "refactor-light-to-layer",
+      "source": "upgrade",
       "run": true,
       "verified": "2026-12-08",
-      "behaviour": "Removes light and wraps each element in its own <Layer>, adding the Layer import.",
-      "followUp": [
-        "Run the project's formatter: the output is unformatted.",
-        "Merge sibling <Layer> wrappers into one where the elements are adjacent."
-      ]
-    },
-    {
-      "name": "enable-v12-overflowmenu",
-      "run": true,
-      "options": { "wrapWithFeatureFlag": false },
-      "verified": "2026-12-08",
-      "behaviour": "Converts OverflowMenuItem children to MenuItem / MenuItemDivider (itemText to label, isDelete to kind='danger', hasDivider to a MenuItemDivider).",
-      "followUp": [
-        "Remove the now-unused OverflowMenuItem import.",
-        "Trigger props are untouched: aria-label/iconDescription to label, flipped/direction to menuAlignment, menuOptionsClass, removed props and tooltip prop renames are agent work.",
-        "Run the project's formatter."
-      ]
-    },
-    {
-      "name": "enable-v12-structured-list-visible-icons",
-      "run": true,
-      "verified": "2026-12-08",
-      "behaviour": "Adds selection to every StructuredListRow (head row included) and removes the cell holding CheckmarkFilled.",
-      "followUp": [
-        "Remove the now-unused CheckmarkFilled import and the blank line left behind.",
-        "Remove the empty trailing header cell that matched the checkmark column.",
-        "Check whether StructuredListInput is still needed once rows render their own indicator."
-      ],
-      "caution": "Reprints files it doesn't change (it rewrote setup-tests.ts parentheses). Pass only the files that have findings."
+      "behaviour": "Removes light and wraps each element in its own <Layer>, adding the Layer import. Output is unformatted; apply.mjs runs the app's Prettier."
     },
     {
       "name": "featureflag-deprecate-flags-prop",
+      "source": "upgrade",
       "run": true,
       "verified": null,
-      "behaviour": "Not yet run against a scenario."
+      "behaviour": "Not yet run against a scenario. The preview's residual check reports anything it leaves as not-covered."
     },
     {
       "name": "unstable-pagination-to-pagination",
+      "source": "upgrade",
       "run": true,
       "verified": null,
-      "behaviour": "Not yet run against a scenario."
+      "behaviour": "Not yet run against a scenario. The preview's residual check reports anything it leaves as not-covered."
+    },
+    {
+      "name": "v12-overflowmenu",
+      "source": "skill",
+      "run": true,
+      "verified": "2026-12-08",
+      "behaviour": "OverflowMenuItem to MenuItem anywhere in the file (other props kept, dynamic className kept), trigger label/menuAlignment/tooltip props as v12 maps them, unused OverflowMenuItem import removed. Props with no v12 equivalent are removed only when named in the remove option (the user's remedy).",
+      "supersedes": "enable-v12-overflowmenu"
+    },
+    {
+      "name": "v12-structured-list-selection",
+      "source": "skill",
+      "run": true,
+      "verified": "2026-12-08",
+      "behaviour": "selection on every row of a selectable list, CheckmarkFilled cells and the empty placeholder header cell removed, unused CheckmarkFilled import removed. Unchanged files are not reprinted.",
+      "supersedes": "enable-v12-structured-list-visible-icons"
+    },
+    {
+      "name": "v12-page-header",
+      "source": "skill",
+      "run": true,
+      "verified": "2026-12-08",
+      "behaviour": "preview__PageHeader / unstable__PageHeader namespace to named PageHeader* imports. Leaves the file alone if the namespace is used other than as Namespace.Member, or a new name collides."
+    },
+    {
+      "name": "v12-deprecated-props",
+      "source": "skill",
+      "run": true,
+      "verified": "2026-12-08",
+      "behaviour": "Table-driven: exact renames (ariaLabel to aria-label, …), props the component ignores, and deprecated values with a fixed map (align, Callout kind). Dynamic values are left alone."
+    },
+    {
+      "name": "v12-scss-modules",
+      "source": "skill-scss",
+      "run": true,
+      "verified": "2026-12-08",
+      "behaviour": "Removed Sass modules: page-header/page-header becomes the page-header entry point; unstable_pagination is dropped; their mixin calls are removed. Skips @forward and configured (with) loads."
+    },
+    {
+      "name": "v12-scss-remove-override",
+      "source": "skill-scss",
+      "run": true,
+      "remedyOnly": true,
+      "verified": "2026-12-08",
+      "behaviour": "Remedy only: deletes the override declarations at the finding's lines, and the rule (with its leading // comment) when nothing else is left in it."
+    },
+    {
+      "name": "enable-v12-overflowmenu",
+      "source": "upgrade",
+      "run": false,
+      "verified": "2026-12-08",
+      "reason": "Superseded by v12-overflowmenu. Drops item props it doesn't know (data-testid, id, key), turns className={expr} into className='', skips items not written as direct children, and never touches trigger props. Handoff bugs 3-5."
+    },
+    {
+      "name": "enable-v12-structured-list-visible-icons",
+      "source": "upgrade",
+      "run": false,
+      "verified": "2026-12-08",
+      "reason": "Superseded by v12-structured-list-selection. Reprints every file it is given and leaves the placeholder header cell, so the header has an extra column. Handoff bugs 6-7."
     },
     {
       "name": "enable-v12-tile-radio-icons",
+      "source": "upgrade",
       "run": false,
       "verified": "2026-12-08",
-      "behaviour": "Only wraps the TileGroup in <FeatureFlags enableV12TileRadioIcons>.",
-      "reason": "v12 has no flag to enable. The output is also broken: it imports FeatureFlags from @carbon/feature-flags and leaves literal parentheses as JSX text around the wrapped element."
+      "reason": "Only adds a FeatureFlags wrapper; v12 has no flag to enable. The output is also broken: FeatureFlags imported from @carbon/feature-flags and literal parentheses as JSX text. Handoff bugs 1-2."
     },
     {
       "name": "enable-v12-tile-default-icons",
+      "source": "upgrade",
       "run": false,
       "verified": null,
-      "reason": "FeatureFlags wrapper only (from the transform source); v12 behaviour is the default."
+      "reason": "FeatureFlags wrapper only (from the transform source), with the same wrong import; v12 behaviour is the default."
     },
     {
       "name": "enable-v12-release",
+      "source": "upgrade",
       "run": false,
       "verified": null,
       "reason": "Wraps the app in <FeatureFlags enableV12Release> for v11 opt-in; meaningless on v12."

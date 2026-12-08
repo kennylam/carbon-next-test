@@ -4,17 +4,17 @@
       "id": "side-panel",
       "file": "src/ProjectPanel.tsx",
       "symbol": "import:@carbon/ibm-products#SidePanel",
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
-      "note": "Import from @carbon/react; the API is unchanged. A codemod could move every ADR 0009 \"migrating to core\" import."
+      "outcome": "codemod",
+      "note": "Import from @carbon/react; the API is unchanged. Covers every ADR 0009 \"migrating to core\" import. (Planned skill transform, phase 5.)",
+      "codemod": "v12-ibm-products-to-core"
     },
     {
       "id": "user-avatar",
       "file": "src/ProjectCard.tsx",
       "symbol": "import:@carbon/ibm-products#UserProfileImage",
-      "outcome": "codemod-partial",
+      "outcome": "codemod",
       "codemod": "ibm-products-update-userprofileimage",
-      "note": "The codemod renames to UserAvatar but keeps the @carbon/ibm-products import. Finish by importing UserAvatar from @carbon/react."
+      "note": "The upstream codemod renames to UserAvatar but keeps the @carbon/ibm-products import (handoff, missing transforms); v12-ibm-products-to-core then moves the import to @carbon/react. (Planned skill transform, phase 5.)"
     },
     {
       "id": "tag-set",
@@ -31,8 +31,9 @@
       "id": "expressive-card",
       "file": "src/ProjectCard.tsx",
       "symbol": "import:@carbon/ibm-products#ExpressiveCard",
-      "outcome": "agent-rewrite",
-      "note": "Deprecated in favour of the composable Card: preview__Card in @carbon/react today, planned stable as Card at v12. Recompose the title, label and primary action."
+      "outcome": "codemod",
+      "note": "Deprecated in favour of the composable Card: preview__Card in @carbon/react today, planned stable as Card at v12. Recompose the title, label and primary action. (Planned skill transform, phase 5.)",
+      "codemod": "v12-ibm-products-expressive-card"
     }
   ],
   "testGaps": [

@@ -32,17 +32,17 @@
       "id": "arialabel-dropdown",
       "file": "src/Filters.tsx",
       "symbol": "Dropdown[ariaLabel]",
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
-      "note": "Rename to aria-label."
+      "outcome": "codemod",
+      "note": "Rename to aria-label.",
+      "codemod": "v12-deprecated-props"
     },
     {
       "id": "role-search",
       "file": "src/Filters.tsx",
       "symbol": "Search[role]",
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
-      "note": "Deprecated with no replacement; remove it. The input keeps its searchbox role."
+      "outcome": "codemod",
+      "note": "Deprecated with no replacement; remove it. The input keeps its searchbox role.",
+      "codemod": "v12-deprecated-props"
     },
     {
       "id": "autoalign-combobox",

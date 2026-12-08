@@ -17,10 +17,10 @@
       "id": "page-header-module",
       "file": "src/index.scss",
       "symbol": "scss:@carbon/styles/scss/components/page-header/page-header",
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
+      "outcome": "codemod",
       "v12Doc": "Sass deprecated PageHeader styles removed",
-      "note": "Replace the module and the mixin call with @use '@carbon/styles/scss/components/page-header'."
+      "note": "Replaced with @use '@carbon/styles/scss/components/page-header'; the mixin call is removed.",
+      "codemod": "v12-scss-modules"
     },
     {
       "id": "duration-moderate-02",

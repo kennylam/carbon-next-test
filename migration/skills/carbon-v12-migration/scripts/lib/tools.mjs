@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { runScssStep } from './scss-transforms.mjs';
 
 const npm = (args, options = {}) =>
   execFileSync('npm', args, {
@@ -62,17 +63,31 @@ export function ensureTools(codemods) {
   return { version, transforms, bin };
 }
 
+/** The skill's own jscodeshift transforms (same layout as @carbon/upgrade). */
+export const SKILL_TRANSFORMS = path.join(
+  import.meta.dirname,
+  '..',
+  '..',
+  'codemods',
+  'transforms'
+);
+
 /**
- * Runs one codemod step ({ codemod, options, files }) in `dir`, on the given
- * files only (some transforms reprint files they don't change).
+ * Runs one codemod step ({ codemod, source, options, files }) in `dir`, on
+ * the given files only (some transforms reprint files they don't change).
  */
 export function runCodemod(tools, dir, step, parser = 'tsx') {
+  if (step.source === 'skill-scss') return runScssStep(dir, step);
+  const transforms =
+    step.source === 'skill' ? SKILL_TRANSFORMS : tools.transforms;
   const args = [
     `--parser=${parser}`,
     '--extensions=tsx,ts,jsx,js',
     '-t',
-    path.join(tools.transforms, `${step.codemod}.js`),
-    ...Object.entries(step.options ?? {}).map(([k, v]) => `--${k}=${v}`),
+    path.join(transforms, `${step.codemod}.js`),
+    ...Object.entries(step.options ?? {})
+      .filter(([, v]) => typeof v !== 'object')
+      .map(([k, v]) => `--${k}=${v}`),
     ...step.files,
   ];
   const out = execFileSync(tools.bin, args, {

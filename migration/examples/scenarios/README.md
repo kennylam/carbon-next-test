@@ -54,11 +54,10 @@ New scenarios start from
       "outcome": "codemod", // see outcomes below
       "codemod": "refactor-light-to-layer",
       "codemodOptions": {}, // options the skill must pass, if any
-      "codemodGap": true, // no codemod covers this but one could
       "v12Doc": "Sass Button structure", // heading in docs/migration/v12.md
       "note": "…", // what the migration does
       "reason": "…", // blocked: why it can't be migrated safely
-      "remedies": ["…"], // blocked: options for the user
+      "remedies": ["…"], // blocked: options for the user (prose or remedy ids; not scored)
     },
   ],
   "testGaps": [
@@ -68,6 +67,8 @@ New scenarios start from
       "test": "marks the delete action as dangerous",
       "component": "OverflowMenu",
       "breaks": true, // true: an existing test breaks; false: coverage is missing
+      "fix": "class-map", // optional: snapshot | class-map (scripted) | task
+      "fix": "class-map", // optional: snapshot | class-map (scripted) | task
       "reason": "…",
       "suggestion": "…",
     },
@@ -86,13 +87,17 @@ New scenarios start from
 
 **Outcomes**
 
-| Outcome           | Meaning                                                                                                  |
-| ----------------- | -------------------------------------------------------------------------------------------------------- |
-| `codemod`         | an `@carbon/upgrade` transform handles it completely                                                     |
-| `codemod-partial` | a transform runs, then the agent finishes (`note` says what)                                             |
-| `agent-rewrite`   | no codemod; the agent rewrites it (`codemodGap: true` if a codemod should exist)                         |
-| `blocked`         | can't be migrated safely: an authoring error or unsupported customization; needs `reason` and `remedies` |
-| `no-change`       | the code stays, but behaviour or visuals change; reported as information                                 |
+| Outcome       | Meaning                                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `codemod`     | a transform handles it completely: `@carbon/upgrade`'s, or the skill's own (`codemod` names it)                      |
+| `blocked`     | can't be migrated without a decision: an authoring error or unsupported customization; needs `reason` and `remedies` |
+| `no-change`   | the code stays, but behaviour or visuals change; reported as information                                             |
+| `not-covered` | a v12 change no transform makes yet; never expected in a passing scenario except to document a known gap             |
+
+There is no "the agent rewrites it" outcome: every change the migration makes
+comes from a transform, so it is reproducible and tested. Where no transform
+exists yet, the expected outcome is still `codemod`, naming the transform to
+build (marked "planned" in `note`).
 
 **Symbol syntax**
 

@@ -13,15 +13,16 @@
       "file": "src/RegionList.tsx",
       "symbol": "StructuredListRow",
       "outcome": "codemod",
-      "codemod": "enable-v12-structured-list-visible-icons",
+      "codemod": "v12-structured-list-selection",
       "note": "Adds selection to rows and removes the CheckmarkFilled cell. Ignore its \"enable the Sass flag\" next step; v12 enables it by default."
     },
     {
       "id": "structured-list-header-cell",
       "file": "src/RegionList.tsx",
       "symbol": "StructuredListCell[head]",
-      "outcome": "agent-rewrite",
-      "note": "Remove the empty trailing header cell that matched the old checkmark column."
+      "outcome": "codemod",
+      "note": "Remove the empty trailing header cell that matched the old checkmark column.",
+      "codemod": "v12-structured-list-selection"
     }
   ],
   "testGaps": [
@@ -32,7 +33,8 @@
       "component": "RadioTile",
       "breaks": true,
       "reason": "The indicator icon changes from CheckmarkFilled to RadioButton/RadioButtonChecked.",
-      "suggestion": "Review and update the snapshot. Add an assertion that unselected tiles show an indicator too."
+      "suggestion": "Review and update the snapshot. Add an assertion that unselected tiles show an indicator too.",
+      "fix": "snapshot"
     },
     {
       "id": "checkmark-position",
@@ -41,7 +43,8 @@
       "component": "StructuredList",
       "breaks": true,
       "reason": "v12 renders the selection indicator as a radio button in the first cell.",
-      "suggestion": "Assert a radio indicator in the first cell, and that selecting a row checks it."
+      "suggestion": "Assert a radio indicator in the first cell, and that selecting a row checks it.",
+      "fix": "task"
     }
   ],
   "mustNotContain": [

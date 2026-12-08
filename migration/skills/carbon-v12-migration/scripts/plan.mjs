@@ -7,7 +7,8 @@
  *
  * Writes to --out (default: <tmp>/carbon-v12-migration/runs/<app>-<time>/):
  *   audit.json    findings and test gaps (audit.mjs)
- *   plan.json     dependency changes, codemod steps, agent tasks, blocked items
+ *   plan.json     dependency changes, codemod steps, blocked items (with their
+ *                 remedies), not-covered items, changes to review
  *   report.md     the dry-run report to show the user
  *   preview.diff  codemods + dependency changes applied to a temp copy
  */
@@ -65,17 +66,20 @@ export function planDependencies(root) {
 export function planCodemods(findings, codemods) {
   const steps = [];
   for (const t of codemods.transforms) {
-    const hits = findings.filter((f) => f.codemod === t.name);
+    if (t.remedyOnly) continue;
+    const hits = findings.filter(
+      (f) => f.outcome === 'codemod' && f.codemod === t.name
+    );
     if (!hits.length) continue;
     const options =
       hits.find((f) => f.codemodOptions)?.codemodOptions ?? t.options;
     steps.push({
       codemod: t.name,
+      source: t.source,
       run: t.run,
       ...(options ? { options } : {}),
       files: [...new Set(hits.map((f) => f.file))].sort(),
       findings: hits.map((f) => f.symbol),
-      ...(t.followUp ? { followUp: t.followUp } : {}),
       ...(t.reason ? { reason: t.reason } : {}),
       verified: t.verified,
     });
@@ -83,27 +87,86 @@ export function planCodemods(findings, codemods) {
   return steps;
 }
 
+/** Key a user's remedy choice refers to: `<file>:<symbol>`. */
+export const findingKey = (f) => `${f.file}:${f.symbol}`;
+
+/**
+ * Scripted remedy steps for the user's choices ({ "<file>:<symbol>":
+ * "<remedy id>" }). One step per transform and file, so a choice in one file
+ * never applies to another. Returns { steps, manual, unknown }.
+ */
+export function planRemedies(blocked, choices, codemods) {
+  const byName = new Map(codemods.transforms.map((t) => [t.name, t]));
+  const grouped = new Map(); // codemod\0file -> step
+  const manual = [];
+  const unknown = [];
+  for (const [key, id] of Object.entries(choices)) {
+    const f = blocked.find((b) => findingKey(b) === key);
+    const remedy = f?.remedies?.find(
+      (r) => typeof r === 'object' && r.id === id
+    );
+    if (!f || !remedy) {
+      unknown.push({ key, remedy: id });
+      continue;
+    }
+    if (!remedy.codemod) {
+      manual.push({ ...f, chosen: remedy });
+      continue;
+    }
+    const gk = `${remedy.codemod}\0${f.file}`;
+    const t = byName.get(remedy.codemod);
+    const step = grouped.get(gk) ?? {
+      codemod: remedy.codemod,
+      source: t.source,
+      files: [f.file],
+      options: {},
+      findings: [],
+    };
+    step.findings.push(f.symbol);
+    for (const [k, v] of Object.entries(remedy.options ?? {}))
+      step.options[k] = step.options[k] ? `${step.options[k]},${v}` : v;
+    if (remedy.codemod === 'v12-scss-remove-override')
+      step.options.lines = {
+        [f.file]: [
+          ...(step.options.lines?.[f.file] ?? []),
+          ...(f.declLines ?? [f.line]),
+        ],
+      };
+    grouped.set(gk, step);
+  }
+  return { steps: [...grouped.values()], manual, unknown };
+}
+
 export function buildPlan(result, data, dependencies) {
   const by = (o) => result.findings.filter((f) => f.outcome === o);
   return {
     target: result.target,
     scope: result.scope,
+    prefix: result.prefix,
     v12: data.codemods.tag,
     dependencies,
     codemods: planCodemods(result.findings, data.codemods).filter((s) => s.run),
-    agent: [...by('codemod-partial'), ...by('agent-rewrite')],
     blocked: by('blocked'),
+    notCovered: by('not-covered'),
     review: by('no-change'),
     testGaps: result.testGaps,
     tests: result.tests,
   };
 }
 
-/** Applies the plan's codemods and dependency changes to `dir` in place. */
-export function applyCodemods(dir, plan, tools, { format = true } = {}) {
+/**
+ * Applies the plan's codemods, chosen remedies (`remedies`: steps from
+ * planRemedies) and dependency changes to `dir` in place.
+ */
+export function applyCodemods(
+  dir,
+  plan,
+  tools,
+  { format = true, remedies = [] } = {}
+) {
   const data = loadData();
   const log = [];
-  for (const step of plan.codemods) {
+  for (const step of [...plan.codemods, ...remedies]) {
     const stats = runCodemod(tools, dir, step, data.codemods.parser);
     log.push({ codemod: step.codemod, files: step.files, ...stats });
   }
@@ -112,9 +175,15 @@ export function applyCodemods(dir, plan, tools, { format = true } = {}) {
   for (const d of plan.dependencies) if (!d.keep) pkg[d.field][d.name] = d.to;
   fs.writeFileSync(pkgFile, `${JSON.stringify(pkg, null, 2)}\n`);
 
-  const prettier = path.join(plan.target, 'node_modules', '.bin', 'prettier');
-  const changed = [...new Set(plan.codemods.flatMap((s) => s.files))];
-  if (format && changed.length && fs.existsSync(prettier)) {
+  // The worktree has no node_modules yet: fall back to the checkout's
+  // Prettier (it still reads the worktree's config).
+  const prettier = [dir, plan.source ?? plan.target]
+    .map((d) => path.join(d, 'node_modules', '.bin', 'prettier'))
+    .find((p) => fs.existsSync(p));
+  const changed = [
+    ...new Set([...plan.codemods, ...remedies].flatMap((s) => s.files)),
+  ];
+  if (format && changed.length && prettier) {
     execFileSync(prettier, ['--write', ...changed], {
       cwd: dir,
       stdio: 'ignore',
@@ -124,7 +193,7 @@ export function applyCodemods(dir, plan, tools, { format = true } = {}) {
   return log;
 }
 
-function preview(plan, outDir) {
+async function preview(plan, outDir) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'carbon-v12-preview-'));
   const copy = (to) =>
     fs.cpSync(plan.target, to, {
@@ -135,6 +204,7 @@ function preview(plan, outDir) {
   copy(path.join(work, 'v12'));
   const tools = ensureTools(loadData().codemods);
   const log = applyCodemods(path.join(work, 'v12'), plan, tools);
+  const residual = await residualFindings(plan, path.join(work, 'v12'));
   for (const side of ['v11', 'v12'])
     fs.rmSync(path.join(work, side, 'node_modules'), {
       recursive: true,
@@ -154,7 +224,92 @@ function preview(plan, outDir) {
   }
   fs.writeFileSync(path.join(outDir, 'preview.diff'), diff);
   fs.rmSync(work, { recursive: true, force: true });
-  return { upgrade: tools.version, log };
+  return { upgrade: tools.version, log, residual };
+}
+
+/**
+ * Codemod findings still present after the codemods ran: a transform didn't
+ * handle that use (a case it skips, or a bug). Rules marked `persists` are
+ * skipped: their trigger stays by design (e.g. StructuredListWrapper
+ * selection).
+ */
+async function residualFindings(plan, dir) {
+  const after = await audit(dir, {
+    components: plan.scope === 'all' ? undefined : plan.scope,
+  });
+  const left = new Set(
+    after.findings
+      .filter((f) => f.outcome === 'codemod' && !f.persists)
+      .map((f) => `${f.file}\0${f.symbol}\0${f.codemod}`)
+  );
+  return plan.codemods.flatMap((step) =>
+    step.findings
+      .map((symbol) => ({ symbol, step }))
+      .filter(({ symbol }) =>
+        step.files.some((file) =>
+          left.has(`${file}\0${symbol}\0${step.codemod}`)
+        )
+      )
+      .map(({ symbol, step }) => ({
+        symbol,
+        codemod: step.codemod,
+        files: step.files.filter((file) =>
+          left.has(`${file}\0${symbol}\0${step.codemod}`)
+        ),
+      }))
+  );
+}
+
+/** Moves findings the preview showed a codemod didn't handle to not-covered. */
+function applyResidual(plan, audited) {
+  const residual = plan.preview?.residual ?? [];
+  if (!residual.length) return;
+  for (const r of residual)
+    for (const file of r.files) {
+      const f = audited.findings.find(
+        (x) =>
+          x.file === file && x.symbol === r.symbol && x.codemod === r.codemod
+      );
+      if (!f) continue;
+      f.outcome = 'not-covered';
+      f.note =
+        `${r.codemod} left this unchanged in the preview (a case it doesn't handle). ${f.note ?? ''}`.trim();
+      plan.notCovered.push(f);
+    }
+}
+
+/**
+ * The whole dry run: audit, plan, preview with its residual check, and (when
+ * outDir is given) audit.json, plan.json, report.md and preview.diff.
+ * Findings a codemod didn't handle in the preview come back as not-covered,
+ * in both `result.findings` and `plan.notCovered`.
+ */
+export async function dryRun(
+  target,
+  { components, outDir, preview: doPreview = true } = {}
+) {
+  const data = loadData();
+  const result = await audit(target, { components });
+  const plan = buildPlan(result, data, planDependencies(target));
+  const dir =
+    outDir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'carbon-v12-dryrun-'));
+  fs.mkdirSync(dir, { recursive: true });
+  if (doPreview && (plan.codemods.length || plan.dependencies.length))
+    plan.preview = await preview(plan, dir);
+  applyResidual(plan, result);
+  if (outDir) {
+    const write = (name, value) =>
+      fs.writeFileSync(
+        path.join(outDir, name),
+        typeof value === 'string'
+          ? value
+          : `${JSON.stringify(value, null, 2)}\n`
+      );
+    write('audit.json', result);
+    write('plan.json', plan);
+    write('report.md', renderReport(plan, { outDir }));
+  } else fs.rmSync(dir, { recursive: true, force: true });
+  return { result, plan };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
@@ -183,29 +338,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
         `${path.basename(target)}-${stamp}`
       )
   );
-  fs.mkdirSync(outDir, { recursive: true });
-
-  const data = loadData();
-  const result = await audit(target, {
+  await dryRun(target, {
+    outDir,
+    preview: !values['no-preview'],
     components: values.components
       ?.split(',')
       .map((s) => s.trim())
       .filter(Boolean),
   });
-  const plan = buildPlan(result, data, planDependencies(target));
-  if (
-    !values['no-preview'] &&
-    (plan.codemods.length || plan.dependencies.length)
-  )
-    plan.preview = preview(plan, outDir);
-
-  const write = (name, value) =>
-    fs.writeFileSync(
-      path.join(outDir, name),
-      typeof value === 'string' ? value : `${JSON.stringify(value, null, 2)}\n`
-    );
-  write('audit.json', result);
-  write('plan.json', plan);
-  write('report.md', renderReport(plan, { outDir }));
   console.log(path.join(outDir, 'report.md'));
 }

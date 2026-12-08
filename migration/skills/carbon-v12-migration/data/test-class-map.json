@@ -1,0 +1,42 @@
+{
+  "$comment": "v11 -> v12 class renames that update-tests.mjs may apply in test files the audit lists as breaking. Only one-to-one renames: same element, same meaning, verified in the v11 (main) and v12 (next) source. Changes of structure or meaning (StructuredList icon now on every row, unstable Pagination markup, NumberInput dividers gone) are not renames; those tests become tasks. Classes use the cds prefix; a custom $prefix is applied at run time.",
+  "verified": "2026-12-08",
+  "classes": [
+    {
+      "from": "cds--overflow-menu-options__option--danger",
+      "to": "cds--menu-item--danger",
+      "component": "OverflowMenu",
+      "evidence": "v11 OverflowMenuItem.tsx:178 (item <li>, isDelete); v12 Menu/MenuItem.tsx:280 (item <li role=menuitem>, kind=danger)"
+    },
+    {
+      "from": "cds--overflow-menu-options__option--disabled",
+      "to": "cds--menu-item--disabled",
+      "component": "OverflowMenu",
+      "evidence": "v11 OverflowMenuItem.tsx:179; v12 Menu/MenuItem.tsx:279"
+    },
+    {
+      "from": "cds--overflow-menu-options__option-content",
+      "to": "cds--menu-item__label",
+      "component": "OverflowMenu",
+      "evidence": "v11 OverflowMenuItem.tsx:195 (item text); v12 Menu/MenuItem.tsx:342 (item label)"
+    },
+    {
+      "from": "cds--overflow-menu-options__option",
+      "to": "cds--menu-item",
+      "component": "OverflowMenu",
+      "evidence": "v11 OverflowMenuItem.tsx (item <li>); v12 Menu/MenuItem.tsx:278 (item <li role=menuitem>)"
+    },
+    {
+      "from": "cds--overflow-menu-options--open",
+      "to": "cds--menu--open",
+      "component": "OverflowMenu",
+      "evidence": "v11 OverflowMenu.tsx (menu <ul>, open); v12 Menu/Menu.tsx:458"
+    },
+    {
+      "from": "cds--overflow-menu-options",
+      "to": "cds--menu",
+      "component": "OverflowMenu",
+      "evidence": "v11 OverflowMenu.tsx (menu <ul>); v12 Menu/Menu.tsx:449"
+    }
+  ]
+}

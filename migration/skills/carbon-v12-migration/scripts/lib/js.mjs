@@ -70,9 +70,15 @@ export function scanJs(file, code) {
       const name = a.name.getText(sf);
       let value = null;
       let identifier = null;
+      // Static value, the same shape the skill's transforms use (v12-utils
+      // staticValue): { bare, literal } | { literal } | { dynamic }.
+      let stat = { bare: true, literal: true };
       if (a.initializer) {
-        if (ts.isStringLiteral(a.initializer)) value = a.initializer.text;
-        else if (
+        stat = { dynamic: true };
+        if (ts.isStringLiteral(a.initializer)) {
+          value = a.initializer.text;
+          stat = { literal: value };
+        } else if (
           ts.isJsxExpression(a.initializer) &&
           a.initializer.expression
         ) {
@@ -81,6 +87,17 @@ export function scanJs(file, code) {
           if (ts.isIdentifier(expr)) identifier = expr.text;
           else if (ts.isPropertyAccessExpression(expr))
             identifier = expr.name.text;
+          if (
+            ts.isStringLiteral(expr) ||
+            ts.isNoSubstitutionTemplateLiteral(expr)
+          )
+            stat = { literal: expr.text };
+          else if (ts.isNumericLiteral(expr))
+            stat = { literal: Number(expr.text) };
+          else if (expr.kind === ts.SyntaxKind.TrueKeyword)
+            stat = { literal: true };
+          else if (expr.kind === ts.SyntaxKind.FalseKeyword)
+            stat = { literal: false };
         }
       }
       out.push({
@@ -88,6 +105,7 @@ export function scanJs(file, code) {
         line: lineOf(a),
         value,
         identifier,
+        static: stat,
         jsx:
           !!a.initializer &&
           ts.isJsxExpression(a.initializer) &&

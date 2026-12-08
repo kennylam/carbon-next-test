@@ -2,15 +2,15 @@
 
 ## Outcomes
 
-Every finding in `audit.json` has one outcome.
+Every finding in `audit.json` has one outcome. No outcome leaves code for an
+agent to write: every change comes from a transform.
 
-| Outcome           | Meaning                                                                                         | Apply phase                             |
-| ----------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `codemod`         | An `@carbon/upgrade` transform handles it (`codemod`, `codemodOptions`).                        | `apply.mjs`, then the step's `followUp` |
-| `codemod-partial` | A transform runs, then the agent finishes it (`note` says what).                                | `apply.mjs`, then the agent             |
-| `agent-rewrite`   | No codemod. The agent rewrites it as `note` says. `codemodGap: true`: a codemod could cover it. | the agent                               |
-| `blocked`         | Can't be migrated safely as written. Has `reason` and `remedies`; the user picks.               | the user's chosen remedy                |
-| `no-change`       | The code stays, but behaviour or visuals change. Reported for review.                           | nothing                                 |
+| Outcome       | Meaning                                                                                                                                      | Apply phase                                    |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `codemod`     | A transform handles it (`codemod`; `data/codemods.json` says whether it is from `@carbon/upgrade` or this skill).                            | `apply.mjs`                                    |
+| `blocked`     | Can't be migrated without a decision. Has `reason` and `remedies`; the user picks one. A remedy with a `codemod` is scripted.                | `apply.mjs --remedy`, or the user for the rest |
+| `no-change`   | The code stays; behaviour or visuals change, or a deprecated API still works in v12. Reported for review.                                    | nothing                                        |
+| `not-covered` | A v12 change no transform makes yet, or one the preview showed a transform skipping. Left unchanged and reported as a gap against the skill. | nothing                                        |
 
 ## Finding
 
@@ -23,25 +23,46 @@ Every finding in `audit.json` has one outcome.
   "outcome": "blocked",
   "codemod": "…",
   "codemodOptions": {},
-  "codemodGap": true,
   "v12Doc": "React OverflowMenu composition", // heading(s) in docs/migration/v12.md
   "note": "…",
   "reason": "…",
-  "remedies": ["…"],
+  "remedies": [
+    // scripted: apply.mjs runs `codemod` with `options` on this file
+    {
+      "id": "remove",
+      "text": "…",
+      "codemod": "v12-overflowmenu",
+      "options": { "remove": "onOpen" },
+    },
+    // not scripted: the user makes it
+    { "id": "keep", "text": "…" },
+  ],
+  "declLines": [9, 10], // Sass findings: the declarations a "remove" remedy deletes
   "testImpact": "markup", // none | visual (CSS only) | markup (DOM changes)
 }
 ```
 
+A blocked item's key, for `apply.mjs --remedy '<key>=<id>'`, is
+`<file>:<symbol>`.
+
 **Symbols**
 
-| Form                      | Example                                                        |
-| ------------------------- | -------------------------------------------------------------- |
-| `Component`               | `Button`                                                       |
-| `Component[prop]`         | `ComboBox[light]`, `OverflowMenu[aria-label\|iconDescription]` |
-| `Component[prop="value"]` | `Toggletip[align="top-left"]`                                  |
-| `import:<package>#<Name>` | `import:@carbon/react#preview__PageHeader`                     |
-| `scss:<module>`           | `scss:@carbon/react/scss/components/page-header/page-header`   |
-| `selector:<class>[prop]`  | `selector:.cds--btn__icon[position]`                           |
+| Form                      | Example                                                      |
+| ------------------------- | ------------------------------------------------------------ |
+| `Component`               | `Button`                                                     |
+| `Component[prop]`         | `ComboBox[light]`, `OverflowMenu[label]` (a rule's own name) |
+| `Component[prop="value"]` | `Toggletip[align="top-left"]`                                |
+| `import:<package>#<Name>` | `import:@carbon/react#preview__PageHeader`                   |
+| `scss:<module>`           | `scss:@carbon/react/scss/components/page-header/page-header` |
+| `selector:<class>[prop]`  | `selector:.cds--btn__icon[position]`                         |
+
+## Residual check
+
+The dry run's preview applies every transform to a copy of the app, then audits
+the copy. A `codemod` finding still there afterwards means the transform skipped
+that use (a case it doesn't handle). It becomes `not-covered` in `plan.json` and
+the report, so nothing is left half-done silently. Rules whose trigger stays by
+design (`persists: true`, e.g. `StructuredListWrapper selection`) are skipped.
 
 ## Test gap
 
@@ -57,7 +78,28 @@ Every finding in `audit.json` has one outcome.
 }
 ```
 
+Breaking gaps also carry:
+
+- `fix`: how a script fixes it, or `null` for a task. `{ "kind": "snapshot" }`
+  re-records that test's snapshots;
+  `{ "kind": "class-map", "classes": ["a → b"] }` renames classes listed in
+  `data/test-class-map.json` inside that test.
+- `cause`: `snapshot`, `pattern` (with the pattern that matched) or
+  `dropped-prop` (with the identifier the test asserts, wired to a prop v12
+  drops; its task asks the user first).
+
 `breaks: true` comes from a test that matches a rule's test patterns (old class
 names, `CheckmarkFilled`, …), snapshots a component whose markup changes, or
 asserts a handler wired to a prop that no longer applies. `breaks: false` covers
 CSS-only changes under existing tests, and any change in a file without tests.
+
+## Tasks
+
+`apply.mjs` (and `update-tests.mjs` after it) writes `<run>/tasks/SKILL.md` and
+`tasks.json`: everything the scripts couldn't do, as bounded tasks for the
+user's agent. One task per blocked item whose chosen remedy isn't scripted
+(no-op remedies such as "keep" excepted), per `not-covered` finding, and per
+breaking test without a scripted fix. Each has **Where**, **Why** (the evidence
+and guide section), **Target** (the v12 end state), **Files**, **Must not**,
+optional **Ask first**, and **Done when**: `audit.mjs --check '<file>:<symbol>'`
+(exits 0 once the finding is gone) or that one test's command.

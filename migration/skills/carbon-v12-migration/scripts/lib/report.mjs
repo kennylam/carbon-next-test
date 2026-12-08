@@ -30,7 +30,6 @@ export function renderReport(plan, { outDir }) {
   );
   const gapsBreaking = plan.testGaps.filter((g) => g.breaks);
   const gapsCoverage = plan.testGaps.filter((g) => !g.breaks);
-  const gapCount = plan.agent.filter((f) => f.codemodGap).length;
   const untouched = plan.review.filter(
     (f) => f.symbol.startsWith('selector:') && !f.v12Doc
   );
@@ -49,12 +48,14 @@ export function renderReport(plan, { outDir }) {
     '',
     '| What happens | Count |',
     '| --- | --- |',
-    `| Migrated by a codemod | ${codemodFindings} |`,
-    `| Rewritten by the agent | ${plan.agent.length}${gapCount ? ` (${gapCount} a codemod could cover)` : ''} |`,
+    `| Migrated by a codemod | ${codemodFindings - plan.notCovered.filter((f) => f.codemod).length} |`,
     `| **Blocked: needs your decision** | **${plan.blocked.length}** |`,
+    `| Not covered by the skill (left as is) | ${plan.notCovered.length} |`,
     `| No code change; behaviour or visuals change | ${review.length} |`,
-    `| Tests that will break | ${gapsBreaking.length} |`,
+    `| Tests that will break | ${gapsBreaking.length}${gapsBreaking.length ? ` (${gapsBreaking.filter((g) => g.fix).length} fixable by script)` : ''} |`,
     `| Changes no test covers | ${gapsCoverage.length} |`,
+    '',
+    `After the migration, what scripts can’t do (blocked items you choose a hand-made remedy for, not-covered items, tests without a scripted fix: ${plan.notCovered.length + gapsBreaking.filter((g) => !g.fix).length} so far) becomes \`tasks/SKILL.md\` next to this report: bounded tasks your agent can follow, each with a target and a check.`,
     ''
   );
 
@@ -62,12 +63,24 @@ export function renderReport(plan, { outDir }) {
     push(
       '## Blocked',
       '',
-      'These can’t be migrated safely as written. Pick a remedy for each, or say to skip it.',
+      'These can’t be migrated safely as written. Pick a remedy for each, or say to leave it as is. Remedies marked “scripted” are applied by the migration; the others are yours to make.',
       ''
     );
     for (const f of plan.blocked) {
-      push(`### ${code(f.symbol)} at ${loc(f)}`, '', f.reason ?? '', '');
-      for (const r of f.remedies ?? []) push(`- ${r}`);
+      push(
+        `### ${code(f.symbol)} at ${loc(f)}`,
+        '',
+        `Key: ${code(`${f.file}:${f.symbol}`)}`,
+        '',
+        f.reason ?? '',
+        ''
+      );
+      for (const r of f.remedies ?? [])
+        push(
+          typeof r === 'string'
+            ? `- ${r}`
+            : `- **${r.id}**${r.codemod ? ' (scripted)' : ''}: ${r.text}`
+        );
       if (f.v12Doc) push('', `Guide: ${docs(f.v12Doc)}`);
       push('');
     }
@@ -77,7 +90,7 @@ export function renderReport(plan, { outDir }) {
     push(
       '## Codemods',
       '',
-      '| Codemod | Files | Handles | Then |',
+      '| Codemod | From | Files | Handles |',
       '| --- | --- | --- | --- |'
     );
     for (const s of plan.codemods)
@@ -90,23 +103,23 @@ export function renderReport(plan, { outDir }) {
                   .join(' ')
               )}`
             : ''
-        } | ${s.files.map(code).join('<br>')} | ${s.findings.map(code).join('<br>')} | ${cell((s.followUp ?? []).join(' '))} |`
+        } | ${s.source === 'upgrade' ? '`@carbon/upgrade`' : 'this skill'} | ${s.files.map(code).join('<br>')} | ${s.findings.map(code).join('<br>')} |`
       );
     push('');
   }
 
-  if (plan.agent.length) {
+  if (plan.notCovered.length) {
     push(
-      '## Agent rewrites',
+      '## Not covered',
       '',
-      '| Where | What | Change |',
+      'v12 changes this skill has no transform for yet. The migration leaves them as they are; nothing improvises a fix. Each is a gap to report against the skill.',
+      '',
+      '| Where | What | Why |',
       '| --- | --- | --- |'
     );
-    for (const f of plan.agent)
-      push(
-        `| ${loc(f)} | ${code(f.symbol)}${f.codemodGap ? ' ⚙︎' : ''} | ${cell(f.note)} |`
-      );
-    push('', '⚙︎ = no codemod covers this yet; one could.', '');
+    for (const f of plan.notCovered)
+      push(`| ${loc(f)} | ${code(f.symbol)} | ${cell(f.note)} |`);
+    push('');
   }
 
   if (plan.testGaps.length) {
@@ -117,12 +130,27 @@ export function renderReport(plan, { outDir }) {
         ''
       );
     else push('No tests found.', '');
-    push('| Test | Breaks | Why | Suggestion |', '| --- | --- | --- | --- |');
+    push(
+      '| Test | Breaks | Why | Fix | Target |',
+      '| --- | --- | --- | --- | --- |'
+    );
+    const fixLabel = (g) =>
+      !g.breaks
+        ? 'add coverage'
+        : g.fix?.kind === 'snapshot'
+          ? 'script: re-record this snapshot'
+          : g.fix?.kind === 'class-map'
+            ? `script: ${g.fix.classes.map(code).join(', ')}`
+            : 'task';
     for (const g of plan.testGaps)
       push(
-        `| \`${g.file}${g.line ? `:${g.line}` : ''}\`${g.test ? `<br>${cell(g.test)}` : ''} | ${g.breaks ? 'yes' : 'no, not covered'} | ${cell(g.reason)} | ${cell(g.suggestion)} |`
+        `| \`${g.file}${g.line ? `:${g.line}` : ''}\`${g.test ? `<br>${cell(g.test)}` : ''} | ${g.breaks ? 'yes' : 'no, not covered'} | ${cell(g.reason)} | ${fixLabel(g)} | ${cell(g.suggestion)} |`
       );
-    push('');
+    push(
+      '',
+      'Scripted fixes run with `update-tests.mjs` after installing v12, only on the tests listed, if you agree.',
+      ''
+    );
   }
 
   if (review.length) {
@@ -175,7 +203,7 @@ export function renderReport(plan, { outDir }) {
   push('## Preview', '');
   if (plan.preview)
     push(
-      `\`${outDir}/preview.diff\` shows the codemods and dependency changes applied to a copy (\`@carbon/upgrade@${plan.preview.upgrade}\`). Agent rewrites aren’t in it; they’re made during the apply step.`
+      `\`${outDir}/preview.diff\` shows the whole migration applied to a copy (\`@carbon/upgrade@${plan.preview.upgrade}\` plus this skill's transforms), except the remedies for blocked items, which depend on your choices.`
     );
   else
     push(

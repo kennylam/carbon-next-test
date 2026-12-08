@@ -1,0 +1,4 @@
+{
+  "$comment": "Transforms use the @carbon/upgrade layout (CommonJS, jscodeshift) so they can be copied to packages/upgrade/transforms upstream.",
+  "type": "commonjs"
+}

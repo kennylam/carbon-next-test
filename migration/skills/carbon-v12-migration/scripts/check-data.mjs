@@ -1,0 +1,54 @@
+#!/usr/bin/env node
+/**
+ * Checks the curated data can produce good tasks: every rule that can make a
+ * test break says why and what the v12 target is, and every blocked rule has
+ * a reason and remedies with ids. Exits 1 with the problems.
+ */
+import path from 'node:path';
+import { loadData } from './lib/data.mjs';
+
+export function checkData(data = loadData()) {
+  const problems = [];
+  const rules = [
+    ...Object.entries(data.rules.defaults).map(([k, r]) => [
+      `defaults.${k}`,
+      r,
+    ]),
+    ...['props', 'values', 'elements', 'imports', 'detectors'].flatMap((g) =>
+      data.rules.react[g].map((r, i) => [`react.${g}[${i}]`, r])
+    ),
+    ...['modules', 'selectors'].flatMap((g) =>
+      data.rules.styles[g].map((r, i) => [`styles.${g}[${i}]`, r])
+    ),
+  ];
+  for (const [id, r] of rules) {
+    if (r.outcome === 'blocked') {
+      if (!r.reason) problems.push(`${id}: blocked without a reason`);
+      if (!r.remedies?.length) problems.push(`${id}: blocked without remedies`);
+      for (const rem of r.remedies ?? [])
+        if (typeof rem !== 'object' || !rem.id || !rem.text)
+          problems.push(`${id}: remedy without id/text`);
+    }
+    if (r.testPatterns?.length && !r.testSuggestion)
+      problems.push(
+        `${id}: testPatterns without a testSuggestion (the task target)`
+      );
+    if (r.outcome === 'codemod' && !r.codemod)
+      problems.push(`${id}: codemod outcome without a codemod`);
+    if (
+      r.codemod &&
+      !data.codemods.transforms.some((t) => t.name === r.codemod && t.run)
+    )
+      problems.push(`${id}: codemod ${r.codemod} isn't a transform that runs`);
+  }
+  for (const c of data.testClassMap.classes)
+    if (!c.evidence) problems.push(`test-class-map ${c.from}: no evidence`);
+  return problems;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
+  const problems = checkData();
+  for (const p of problems) console.error(`✗ ${p}`);
+  console.log(problems.length ? `${problems.length} problems` : 'data ok');
+  process.exit(problems.length ? 1 : 0);
+}

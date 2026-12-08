@@ -5,19 +5,29 @@
  *   node audit.mjs <app-dir> [--components Button,OverflowMenu] [--out audit.json]
  *
  * Finds what the app uses from @carbon/react and Carbon Sass, classifies each
- * use with data/rules.json and data/diff/*.json (codemod, codemod-partial,
- * agent-rewrite, blocked, no-change), and works out which tests break or
- * can't see a change (test gaps). Prints JSON to stdout unless --out is given.
+ * use with data/rules.json and data/diff/*.json (codemod, blocked, no-change,
+ * not-covered; see references/outcomes.md), and works out which tests break
+ * or can't see a change (test gaps). Prints JSON to stdout unless --out is given.
  *
  * Scope (v0): @carbon/react and its Sass (@carbon/react/scss, @carbon/styles).
  */
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { loadData, removedScssModules } from './lib/data.mjs';
+import {
+  applyClassMap,
+  loadData,
+  removedScssModules,
+  testClassMap,
+} from './lib/data.mjs';
 import { JS_EXT, listSourceFiles, resolveRelative } from './lib/files.mjs';
 import { isTestFile, loadTypeScript, scanJs } from './lib/js.mjs';
 import { scanScss } from './lib/scss.mjs';
+
+const require = createRequire(import.meta.url);
+/** The transform's own table decides what it covers. */
+const deprecatedProps = require('../codemods/transforms/v12-deprecated-props.js');
 
 const REACT = '@carbon/react';
 const STYLE_PACKAGES = ['@carbon/react', '@carbon/styles'];
@@ -37,6 +47,27 @@ const asArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const pascal = (kebab) =>
   kebab.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
 
+/** A rule with `$prop` in its remedy options replaced by the prop's name. */
+function withProp(rule, prop) {
+  if (!rule?.remedies?.some((r) => r.options)) return rule;
+  return {
+    ...rule,
+    remedies: rule.remedies.map((r) =>
+      r.options
+        ? {
+            ...r,
+            options: Object.fromEntries(
+              Object.entries(r.options).map(([k, v]) => [
+                k,
+                v === '$prop' ? prop : v,
+              ])
+            ),
+          }
+        : r
+    ),
+  };
+}
+
 /** Fields copied from a rule onto a finding. */
 function fromRule(rule) {
   const out = {};
@@ -44,12 +75,12 @@ function fromRule(rule) {
     'outcome',
     'codemod',
     'codemodOptions',
-    'codemodGap',
     'v12Doc',
     'note',
     'reason',
     'remedies',
     'testImpact',
+    'persists',
     'testPatterns',
     'testReason',
     'testSuggestion',
@@ -157,24 +188,11 @@ export async function audit(targetDir, { components } = {}) {
       const info = reactDiff.components?.[component] ?? {};
       const deprecated = new Set(info.deprecatedInV11 ?? []);
       const deprecatedValues = new Set(info.deprecatedValuesInV11 ?? []);
+      const elInfo = {
+        attrs: el.attrs,
+        hasChildren: !el.selfClosing && el.childrenText !== '',
+      };
       for (const attr of el.attrs) {
-        if (deprecatedValues.has(attr.name) && attr.value != null) {
-          const literal = attr.value.replace(/^\{?\s*['"`]|['"`]\s*\}?$/g, '');
-          const r = rules.react.values.find(
-            (v) =>
-              (v.components === '*' || v.components.includes(component)) &&
-              v.props.includes(attr.name) &&
-              new RegExp(v.pattern).test(literal)
-          );
-          if (r)
-            add(
-              file,
-              attr.line,
-              `${component}[${attr.name}="${literal}"]`,
-              component,
-              r
-            );
-        }
         const specific = rules.react.props.find(
           (r) =>
             Array.isArray(r.components) &&
@@ -187,23 +205,67 @@ export async function audit(targetDir, { components } = {}) {
                 (r) => r.components === '*' && r.props.includes(attr.name)
               )
             : null;
+        if (
+          !specific &&
+          deprecatedValues.has(attr.name) &&
+          attr.static.literal !== undefined &&
+          !attr.static.bare
+        ) {
+          const literal = String(attr.static.literal);
+          const r = rules.react.values.find(
+            (v) =>
+              (v.components === '*' || v.components.includes(component)) &&
+              v.props.includes(attr.name) &&
+              new RegExp(v.pattern).test(literal)
+          );
+          if (r) {
+            const covered =
+              r.codemod !== 'v12-deprecated-props' ||
+              deprecatedProps.covers(component, attr.name, attr.static, elInfo);
+            add(
+              file,
+              attr.line,
+              `${component}[${attr.name}="${literal}"]`,
+              component,
+              covered
+                ? r
+                : {
+                    outcome: 'no-change',
+                    note: 'Deprecated value; v12 still maps it at run time.',
+                  }
+            );
+          }
+        }
         const message = info.deprecationMessages?.[attr.name];
+        const tableCovers =
+          !specific &&
+          !generic &&
+          deprecated.has(attr.name) &&
+          deprecatedProps.covers(component, attr.name, attr.static, elInfo);
         const rule =
           specific ??
           generic ??
-          (deprecated.has(attr.name)
+          (tableCovers
             ? {
-                ...rules.defaults.deprecatedProp,
-                ...(message ? { note: message } : {}),
+                outcome: 'codemod',
+                codemod: 'v12-deprecated-props',
+                note: message ?? 'Replaced as its deprecation says.',
               }
-            : null);
+            : deprecated.has(attr.name)
+              ? {
+                  ...rules.defaults.deprecatedProp,
+                  note: [rules.defaults.deprecatedProp.note, message]
+                    .filter(Boolean)
+                    .join(' '),
+                }
+              : null);
         if (rule)
           add(
             file,
             attr.line,
             rule.symbol ?? `${component}[${attr.name}]`,
             rule.component ?? component,
-            rule,
+            withProp(rule, attr.name),
             {
               identifiers: attr.identifier ? [attr.identifier] : [],
             }
@@ -279,13 +341,13 @@ export async function audit(targetDir, { components } = {}) {
         for (const rule of rules.styles.selectors) {
           if (!new RegExp(rule.class).test(normalized)) continue;
           if (rule.unless && block.selector.includes(rule.unless)) continue;
-          const decl = rule.properties
-            ? block.declarations.find((d) =>
+          const decls = rule.properties
+            ? block.declarations.filter((d) =>
                 rule.properties.some((p) => new RegExp(p).test(d.property))
               )
-            : block.declarations[0];
-          if (decl) {
-            match = { rule, decl };
+            : block.declarations;
+          if (decls.length) {
+            match = { rule, decl: decls[0], decls };
             break;
           }
         }
@@ -293,11 +355,13 @@ export async function audit(targetDir, { components } = {}) {
           match?.rule.component ??
           pascal(normalized.replace(/^cds--/, '').split('__')[0]);
         if (match) {
-          const { rule, decl } = match;
+          const { rule, decl, decls } = match;
           const symbol = rule.properties
             ? `selector:.${cls}[${decl.property}]`
             : `selector:.${cls}`;
-          add(file, decl.line, symbol, component, rule);
+          add(file, decl.line, symbol, component, rule, {
+            declLines: decls.map((d) => d.line),
+          });
         } else {
           const decl = block.declarations[0];
           add(
@@ -318,7 +382,9 @@ export async function audit(targetDir, { components } = {}) {
     list = list.filter((f) => wanted.has(String(f.component).toLowerCase()));
   }
 
-  const testGaps = findTestGaps(list, tests, scans, fileSet, files, root);
+  const testGaps = findTestGaps(list, tests, scans, fileSet, files, root, {
+    classMap: testClassMap(data, prefix),
+  });
   for (const f of list) {
     delete f.testPatterns;
     delete f.testReason;
@@ -369,7 +435,15 @@ function detectTests(root, tests) {
  * Test gaps: tests that a change breaks (breaks: true) and changes no test can
  * see (breaks: false).
  */
-function findTestGaps(findings, tests, scans, fileSet, files, root) {
+function findTestGaps(
+  findings,
+  tests,
+  scans,
+  fileSet,
+  files,
+  root,
+  { classMap }
+) {
   const gaps = new Map();
   const word = (id) => new RegExp(`\\b${id.replace(/[$]/g, '\\$')}\\b`);
 
@@ -424,6 +498,21 @@ function findTestGaps(findings, tests, scans, fileSet, files, root) {
           block.jsx.some((j) => locals.has(j));
         if (!hit && !snapshot) continue;
         const key = `${test.file}\0${block.name}`;
+        // How the test can be fixed by script: a snapshot to re-record, or
+        // class names with a verified one-to-one v12 rename. null: a task.
+        let fix = null;
+        if (snapshot && !hit) fix = { kind: 'snapshot' };
+        else if (hit && !f.identifiers?.includes(hit)) {
+          const mapped = applyClassMap(block.text, classMap);
+          const stillHits = (f.testPatterns ?? []).some((p) =>
+            new RegExp(p).test(mapped.text)
+          );
+          if (mapped.used.length && !stillHits)
+            fix = {
+              kind: 'class-map',
+              classes: mapped.used.map((c) => `${c.from} → ${c.to}`),
+            };
+        }
         const reason = f.identifiers?.includes(hit)
           ? `Asserts ${hit}, which is wired to ${f.symbol}; that no longer applies in v12.`
           : snapshot && !f.testPatterns?.includes(hit)
@@ -434,6 +523,9 @@ function findTestGaps(findings, tests, scans, fileSet, files, root) {
         if (existing) {
           if (!existing.components.includes(f.component))
             existing.components.push(f.component);
+          // Fixed by script only if every cause is.
+          if (JSON.stringify(existing.fix) !== JSON.stringify(fix))
+            existing.fix = null;
         } else {
           gaps.set(key, {
             file: test.file,
@@ -448,6 +540,14 @@ function findTestGaps(findings, tests, scans, fileSet, files, root) {
                 ? 'Review the snapshot diff, then update it.'
                 : 'Update the assertion to the v12 behaviour.'),
             finding: f.symbol,
+            findingFile: f.file,
+            v12Doc: f.v12Doc,
+            cause: f.identifiers?.includes(hit)
+              ? { kind: 'dropped-prop', identifier: hit }
+              : snapshot && !hit
+                ? { kind: 'snapshot' }
+                : { kind: 'pattern', pattern: hit },
+            fix,
           });
         }
         broken.add(`${f.file}\0${f.symbol}`);
@@ -494,10 +594,16 @@ function findTestGaps(findings, tests, scans, fileSet, files, root) {
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { components: { type: 'string' }, out: { type: 'string' } },
+    options: {
+      components: { type: 'string' },
+      out: { type: 'string' },
+      check: { type: 'string', multiple: true, default: [] },
+    },
   });
   if (!positionals[0]) {
-    console.error('Usage: audit.mjs <app-dir> [--components A,B] [--out file]');
+    console.error(
+      "Usage: audit.mjs <app-dir> [--components A,B] [--out file] [--check '<file>:<symbol>' ...]"
+    );
     process.exit(1);
   }
   const result = await audit(positionals[0], {
@@ -506,6 +612,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
       .map((s) => s.trim())
       .filter(Boolean),
   });
+  // --check: a task's "done when". Exits 1 while any named finding remains
+  // (outcome no-change aside: that one is information, not work).
+  if (values.check.length) {
+    const left = values.check.filter((key) =>
+      result.findings.some(
+        (f) => `${f.file}:${f.symbol}` === key && f.outcome !== 'no-change'
+      )
+    );
+    for (const key of values.check)
+      console.log(`${left.includes(key) ? '✗ still there' : '✓ gone'}  ${key}`);
+    process.exit(left.length ? 1 : 0);
+  }
   const json = `${JSON.stringify(result, null, 2)}\n`;
   if (values.out) {
     fs.mkdirSync(path.dirname(path.resolve(values.out)), { recursive: true });

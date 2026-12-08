@@ -40,10 +40,27 @@ hand. `rules.json` and `codemods.json` are curated: see the end of this file.
   codemod mappings, removed-import and Sass-module rules, and rules for
   overrides of `.cds--*` classes. Every rule cites a heading in
   `docs/migration/v12.md` (`v12Doc`) on carbon's `next` branch. `defaults`
-  apply to anything the diff finds that no specific rule covers.
-- `codemods.json`: the `@carbon/upgrade` transforms the skill may run, in run
-  order, with options, the behaviour seen when running them against the
-  scenarios (`verified` date), follow-ups and transforms never to run.
+  apply to anything the diff finds that no specific rule covers: a deprecated
+  prop the `v12-deprecated-props` table doesn't cover is `no-change` (it still
+  works in v12); a removed export or Sass module with no rule is
+  `not-covered`.
+- `codemods.json`: the transforms the skill runs, in run order: from
+  `@carbon/upgrade` (`source: upgrade`) or this skill (`skill`, `skill-scss`),
+  with the behaviour seen when running them against the scenarios
+  (`verified` date), and the transforms never to run with the reason
+  (superseded, or FeatureFlags-only).
+- The `v12-deprecated-props` transform holds its own table of renames,
+  removals and value maps (`codemods/transforms/v12-deprecated-props.js`); the
+  audit reads it through `covers()`, so the two can't disagree.
 
-Check both against the guide and rerun `migration/scripts/score-skill.mjs`
-after any change.
+- `test-class-map.json`: v11 → v12 class renames `update-tests.mjs` may apply
+  inside breaking tests. Only one-to-one renames (same element, same meaning),
+  each with `evidence` from the v11 and v12 source. Structural changes stay
+  tasks.
+
+`scripts/check-data.mjs` checks every rule can produce a usable task (blocked
+rules have a reason and remedies with ids; rules with test patterns have a
+`testSuggestion`, the task's target). `score-skill.mjs` runs it first.
+
+Check them against the guide and rerun `node codemods/test.mjs` and
+`migration/scripts/score-skill.mjs` after any change.

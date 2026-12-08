@@ -1,20 +1,17 @@
 {
-  "$comment": "Curated v11 -> v12 rules. Every rule cites a heading in docs/migration/v12.md on carbon's next branch (v12Doc). Specific rules win over the defaults; the defaults cover what data/diff/*.json finds (deprecated props, removed exports, removed Sass modules) and any other override of a Carbon class. testImpact: none | visual (CSS only; tests can't see it) | markup (DOM changes; snapshots and DOM queries can break).",
+  "$comment": "Curated v11 -> v12 rules. Every rule cites a heading in docs/migration/v12.md on carbon's next branch (v12Doc). Specific rules win over the defaults; the defaults cover what data/diff/*.json finds (deprecated props, removed exports, removed Sass modules) and any other override of a Carbon class. testImpact: none | visual (CSS only; tests can't see it) | markup (DOM changes; snapshots and DOM queries can break). Outcomes: codemod (an @carbon/upgrade or skill transform; data/codemods.json says which), blocked (the user picks a remedy; a remedy with a codemod is applied by apply.mjs), no-change, not-covered (a skill gap: reported, never improvised).",
   "defaults": {
     "deprecatedProp": {
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
-      "note": "Deprecated in v11 and still deprecated in v12. Replace it as its deprecation message says."
+      "outcome": "no-change",
+      "note": "Deprecated, but still works in v12; removal is planned for a later major."
     },
     "removedExport": {
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
-      "note": "Removed from the package in v12."
+      "outcome": "not-covered",
+      "note": "Removed in v12 and no transform covers it yet. Not changed; report it as a skill gap."
     },
     "removedModule": {
-      "outcome": "agent-rewrite",
-      "codemodGap": true,
-      "note": "Sass module removed in v12."
+      "outcome": "not-covered",
+      "note": "Sass module removed in v12 and no transform covers it yet. Not changed; report it as a skill gap."
     },
     "selector": {
       "outcome": "no-change",
@@ -26,95 +23,113 @@
     "props": [
       {
         "components": "*",
-        "props": ["light"],
+        "props": [
+          "light"
+        ],
         "outcome": "codemod",
         "codemod": "refactor-light-to-layer",
         "note": "light is replaced by wrapping in <Layer>."
       },
       {
         "components": "*",
-        "props": ["slug"],
+        "props": [
+          "slug"
+        ],
         "outcome": "codemod",
         "codemod": "slug-prop-to-decorator-prop",
         "note": "slug is renamed to decorator."
       },
       {
-        "components": "*",
-        "props": ["ariaLabel"],
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
-        "note": "Rename to aria-label."
-      },
-      {
-        "components": ["FeatureFlags"],
-        "props": ["flags"],
+        "components": [
+          "FeatureFlags"
+        ],
+        "props": [
+          "flags"
+        ],
         "outcome": "codemod",
         "codemod": "featureflag-deprecate-flags-prop",
         "note": "The flags object becomes one boolean prop per flag. Then remove any enableV12* flags: v12 behaviour is the default."
       },
       {
-        "components": ["Search"],
-        "props": ["role"],
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
-        "note": "Deprecated with no replacement; remove it. The input keeps its searchbox role."
-      },
-      {
-        "components": ["Popover", "Toggletip", "Tooltip", "DefinitionTooltip"],
-        "props": ["caret"],
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
+        "components": [
+          "Popover",
+          "Toggletip"
+        ],
+        "props": [
+          "caret"
+        ],
+        "outcome": "codemod",
         "v12Doc": "Popover Caret",
-        "note": "The caret is removed and caret is forced to false. Remove the prop."
+        "note": "The caret is removed and forced to false in v12; the prop is removed.",
+        "codemod": "v12-deprecated-props"
       },
       {
-        "components": ["OverflowMenu"],
-        "props": ["aria-label", "iconDescription"],
-        "symbol": "OverflowMenu[aria-label|iconDescription]",
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
+        "components": [
+          "OverflowMenu"
+        ],
+        "props": [
+          "aria-label",
+          "iconDescription",
+          "ariaLabel"
+        ],
+        "symbol": "OverflowMenu[label]",
+        "outcome": "codemod",
         "v12Doc": "React OverflowMenu composition",
-        "note": "Becomes label, which names both the trigger and the menu. The codemod handles item props only."
+        "note": "Becomes label (label ?? iconDescription ?? aria-label ?? ariaLabel, as v12 resolves it), which names both the trigger and the menu.",
+        "codemod": "v12-overflowmenu"
       },
       {
-        "components": ["OverflowMenu"],
-        "props": ["flipped", "direction"],
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
+        "components": [
+          "OverflowMenu"
+        ],
+        "props": [
+          "flipped",
+          "direction"
+        ],
+        "outcome": "codemod",
         "v12Doc": "React OverflowMenu composition",
-        "note": "Becomes menuAlignment: \"bottom-end\" where flipped was set, otherwise the default \"bottom-start\"."
+        "note": "Becomes menuAlignment: bottom-end where flipped was set, top-* for direction=\"top\"; the default bottom-start is left implicit.",
+        "symbol": "OverflowMenu[menuAlignment]",
+        "codemod": "v12-overflowmenu"
       },
       {
-        "components": ["OverflowMenu"],
-        "props": ["menuOptionsClass"],
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
-        "v12Doc": "React OverflowMenu composition",
-        "note": "Becomes className, which applies to the menu container in v12."
-      },
-      {
-        "components": ["OverflowMenu"],
-        "props": ["className"],
+        "components": [
+          "OverflowMenu"
+        ],
+        "props": [
+          "className"
+        ],
         "outcome": "no-change",
         "v12Doc": "React OverflowMenu composition",
         "note": "className now applies to the menu container, not the trigger button. Check styles that target it."
       },
       {
-        "components": ["OverflowMenu"],
-        "props": ["autoAlign", "defaultOpen", "enterDelayMs", "leaveDelayMs"],
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
+        "components": [
+          "OverflowMenu"
+        ],
+        "props": [
+          "autoAlign",
+          "defaultOpen",
+          "enterDelayMs",
+          "leaveDelayMs",
+          "align"
+        ],
+        "outcome": "codemod",
         "v12Doc": "React OverflowMenu composition",
-        "note": "Trigger tooltip props are renamed: autoAlign to tooltipAutoAlign, defaultOpen to tooltipDefaultOpen, enterDelayMs to tooltipEnterDelayMs, leaveDelayMs to tooltipLeaveDelayMs. autoAlign now means menu positioning."
+        "note": "Trigger tooltip props are renamed: align to tooltipAlignment (deprecated values mapped), autoAlign to tooltipAutoAlign, defaultOpen to tooltipDefaultOpen, enterDelayMs to tooltipEnterDelayMs, leaveDelayMs to tooltipLeaveDelayMs. v12 OverflowMenu has no align prop, so without the rename the tooltip alignment is lost.",
+        "codemod": "v12-overflowmenu"
       },
       {
-        "components": ["OverflowMenu"],
+        "components": [
+          "OverflowMenu"
+        ],
         "props": [
           "focusTrap",
           "iconClass",
-          "light",
+          "innerRef",
           "menuOffset",
           "menuOffsetFlip",
+          "menuOptionsClass",
           "onClose",
           "onOpen",
           "open",
@@ -122,22 +137,37 @@
         ],
         "outcome": "blocked",
         "v12Doc": "React OverflowMenu composition",
-        "reason": "No longer applies: the Menu implementation manages its own positioning, open state and markup. What the prop did can't be carried over as written.",
+        "reason": "No v12 equivalent: the Menu implementation manages its own positioning, open state and markup, and v12 drops this prop at run time. What it did (a callback, a class on the menu list, a ref to the trigger button) stops happening.",
         "remedies": [
-          "For open/close side effects (analytics, focus), act from the trigger's onClick or the item handlers.",
-          "Remove the prop if it isn't needed."
+          {
+            "id": "remove",
+            "text": "Remove the prop. Do this when nothing depends on it.",
+            "codemod": "v12-overflowmenu",
+            "options": {
+              "remove": "$prop"
+            }
+          },
+          {
+            "id": "keep",
+            "text": "Leave it for now: v12 ignores it, nothing breaks at build time. Move what it did (open/close side effects, menu styling) yourself later.",
+            "noop": true
+          }
         ],
         "testImpact": "markup"
       },
       {
-        "components": ["StructuredListWrapper"],
-        "props": ["selection"],
+        "components": [
+          "StructuredListWrapper"
+        ],
+        "props": [
+          "selection"
+        ],
         "symbol": "StructuredListRow",
         "component": "StructuredList",
         "outcome": "codemod",
-        "codemod": "enable-v12-structured-list-visible-icons",
+        "codemod": "v12-structured-list-selection",
         "v12Doc": "React StructuredList selection",
-        "note": "Adds selection to rows and removes the CheckmarkFilled cell. Ignore its \"enable the Sass flag\" next step; v12 enables it by default.",
+        "note": "Adds selection to every row, removes the CheckmarkFilled cell and its import, and the empty placeholder header cell. StructuredListInput stays.",
         "testImpact": "markup",
         "testPatterns": [
           "structured-list-(td|svg)",
@@ -145,30 +175,49 @@
           "cells\\[cells\\.length - 1\\]"
         ],
         "testReason": "v12 renders the selection indicator as a radio button in the first cell, not a checkmark in the last.",
-        "testSuggestion": "Assert a radio indicator in the first cell, and that selecting a row checks it."
+        "testSuggestion": "v12 renders a leading cell in every body row holding .cds--structured-list__icon (RadioButton, or RadioButtonChecked for the selected row); .cds--structured-list-td still marks cells. Assert the icon in the first cell (cells[0]) instead of a checkmark in the last, and that selecting a row switches its icon to the checked one.",
+        "persists": true
       }
     ],
     "values": [
       {
         "components": "*",
-        "props": ["align"],
+        "props": [
+          "align",
+          "tooltipAlignment"
+        ],
         "pattern": "^(top|bottom|left|right)-(left|right|top|bottom)$",
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
-        "note": "Deprecated alignment value. Use the logical form: top-left to top-start, top-right to top-end, left-top to left-start, and so on."
+        "outcome": "codemod",
+        "codemod": "v12-deprecated-props",
+        "note": "Deprecated alignment value, replaced with the logical form (top-left to top-start, \u2026)."
+      },
+      {
+        "components": [
+          "Callout"
+        ],
+        "props": [
+          "kind"
+        ],
+        "pattern": "^(error|success)$",
+        "outcome": "codemod",
+        "codemod": "v12-deprecated-props",
+        "note": "Deprecated Callout kind: error becomes warning and success becomes info, as v11 already maps them at run time."
       }
     ],
     "elements": [
       {
-        "components": ["OverflowMenuItem"],
+        "components": [
+          "OverflowMenuItem"
+        ],
         "outcome": "codemod",
-        "codemod": "enable-v12-overflowmenu",
-        "codemodOptions": { "wrapWithFeatureFlag": false },
+        "codemod": "v12-overflowmenu",
         "v12Doc": "React OverflowMenu composition",
-        "note": "itemText to label, hasDivider to MenuItemDivider, isDelete to kind=\"danger\". Run without the FeatureFlags wrapper."
+        "note": "Becomes MenuItem: itemText to label, isDelete to kind=\"danger\", hasDivider to a MenuItemDivider, wrapperClassName merged into className; other props kept."
       },
       {
-        "components": ["OverflowMenu"],
+        "components": [
+          "OverflowMenu"
+        ],
         "outcome": "no-change",
         "v12Doc": [
           "React OverflowMenu composition",
@@ -178,22 +227,32 @@
         ],
         "note": "Menu-based markup; autoAlign defaults to true; fixed-position floating styles; rounded menu.",
         "testImpact": "markup",
-        "testPatterns": ["cds--overflow-menu-options", "cds--overflow-menu__"],
+        "testPatterns": [
+          "cds--overflow-menu-options",
+          "cds--overflow-menu__"
+        ],
         "testReason": "Targets v11 OverflowMenu markup that the v12 Menu does not render.",
-        "testSuggestion": "Query menu items by role and name; assert the danger kind on the MenuItem."
+        "testSuggestion": "Open the menu, then query items by role and name (getByRole('menuitem', { name: 'Delete' })). v12 marks danger items with .cds--menu-item--danger and disabled ones with .cds--menu-item--disabled on that same <li>."
       },
       {
-        "components": ["TableToolbarMenu", "TableToolbarAction"],
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
+        "components": [
+          "TableToolbarMenu",
+          "TableToolbarAction"
+        ],
+        "outcome": "no-change",
         "v12Doc": "React OverflowMenu composition",
-        "note": "Follows the OverflowMenu change. TableToolbarAction renders an <li> and its closeMenu prop no longer applies.",
+        "note": "v12 keeps the v11 API: TableToolbarMenu passes iconDescription as the menu label, TableToolbarAction children become the item label and closeMenu is ignored. Markup changes: TableToolbarAction renders an <li>.",
         "testImpact": "markup"
       },
       {
-        "components": ["Button"],
+        "components": [
+          "Button"
+        ],
         "outcome": "no-change",
-        "v12Doc": ["React Button structure", "React Button radius"],
+        "v12Doc": [
+          "React Button structure",
+          "React Button radius"
+        ],
         "note": "No API change. Padding and label/icon gap follow the button size; content is centered; radius comes from CSS custom properties.",
         "testImpact": "visual"
       },
@@ -211,50 +270,68 @@
         "testImpact": "visual"
       },
       {
-        "components": ["RadioTile"],
+        "components": [
+          "RadioTile"
+        ],
         "outcome": "no-change",
         "v12Doc": "React tile radio icons",
         "note": "Uses RadioButton/RadioButtonChecked icons, shown in both states. Do not run enable-v12-tile-radio-icons: it only adds a FeatureFlags wrapper.",
         "testImpact": "markup",
-        "testPatterns": ["CheckmarkFilled", "cds--tile__checkmark"],
-        "testReason": "The indicator icon changes from CheckmarkFilled to RadioButton/RadioButtonChecked.",
-        "testSuggestion": "Review and update the snapshot. Add an assertion that unselected tiles show an indicator too."
+        "testPatterns": [
+          "CheckmarkFilled"
+        ],
+        "testReason": "The indicator icon changes from CheckmarkFilled to RadioButton/RadioButtonChecked (the .cds--tile__checkmark wrapper stays), and it shows in both states.",
+        "testSuggestion": "Re-record the snapshot after checking its diff shows only the indicator icon change. Add an assertion that unselected tiles show an indicator too."
       },
       {
-        "components": ["ClickableTile"],
+        "components": [
+          "ClickableTile"
+        ],
         "outcome": "no-change",
         "v12Doc": "React tile default icons",
         "note": "Supplies an ArrowRight icon when there's no renderIcon; disabled tiles use Error.",
         "testImpact": "markup"
       },
       {
-        "components": ["TextInput", "PasswordInput"],
+        "components": [
+          "TextInput",
+          "PasswordInput"
+        ],
         "outcome": "no-change",
         "v12Doc": "Sass TextInput and PasswordInput layout and radius",
         "note": "No API change. Fixed 16px start padding; smaller, rounded password toggle.",
         "testImpact": "visual"
       },
       {
-        "components": ["Search", "ExpandableSearch"],
+        "components": [
+          "Search",
+          "ExpandableSearch"
+        ],
         "outcome": "no-change",
         "v12Doc": "Sass Search close button border radius and sizing",
         "note": "No API change. The close button is rounded and resized.",
         "testImpact": "visual"
       },
       {
-        "components": ["Toggle"],
+        "components": [
+          "Toggle"
+        ],
         "outcome": "no-change",
         "v12Doc": "React Toggle label spacing",
         "note": "No API change. Less space between label and control.",
         "testImpact": "visual"
       },
       {
-        "components": ["NumberInput"],
+        "components": [
+          "NumberInput"
+        ],
         "outcome": "no-change",
         "v12Doc": "React NumberInput spacing",
         "note": "No API change. New stepper spacing; the rule dividers are no longer rendered.",
         "testImpact": "markup",
-        "testPatterns": ["number__rule-divider"],
+        "testPatterns": [
+          "number__rule-divider"
+        ],
         "testReason": "Queries .cds--number__rule-divider, which v12 no longer renders.",
         "testSuggestion": "Drop the divider assertion; assert the stepper buttons by role instead."
       },
@@ -271,14 +348,20 @@
         "testImpact": "visual"
       },
       {
-        "components": ["ProgressBar"],
+        "components": [
+          "ProgressBar"
+        ],
         "outcome": "no-change",
         "v12Doc": "ProgressBar border radius",
         "note": "No API change. Rounded track and fill.",
         "testImpact": "visual"
       },
       {
-        "components": ["Menu", "MenuButton", "ComboButton"],
+        "components": [
+          "Menu",
+          "MenuButton",
+          "ComboButton"
+        ],
         "outcome": "no-change",
         "v12Doc": [
           "Sass Menu border radius",
@@ -329,12 +412,17 @@
         "testImpact": "none"
       },
       {
-        "components": ["ToggletipButton"],
+        "components": [
+          "ToggletipButton"
+        ],
         "outcome": "no-change",
         "v12Doc": "React Toggletip trigger description",
         "note": "No longer sets aria-describedby to the content while open.",
         "testImpact": "markup",
-        "testPatterns": ["aria-describedby", "toHaveAccessibleDescription"],
+        "testPatterns": [
+          "aria-describedby",
+          "toHaveAccessibleDescription"
+        ],
         "testReason": "Expects the trigger to be described by the toggletip content.",
         "testSuggestion": "Assert aria-expanded/aria-controls instead."
       },
@@ -351,13 +439,20 @@
     ],
     "imports": [
       {
-        "names": ["preview__PageHeader", "unstable__PageHeader"],
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
+        "names": [
+          "preview__PageHeader",
+          "unstable__PageHeader"
+        ],
+        "outcome": "codemod",
         "v12Doc": "Deprecated PageHeader removed",
         "note": "Root becomes PageHeader; every other member Foo becomes PageHeaderFoo, as named imports. Props carry over.",
         "testImpact": "markup",
-        "testPatterns": ["cds--page-header"]
+        "testPatterns": [
+          "cds--page-header"
+        ],
+        "codemod": "v12-page-header",
+        "testReason": "Targets deprecated PageHeader markup (.cds--page-header without __next); the stable components render .cds--page-header__next elements.",
+        "testSuggestion": "Query the header by role and text (getByRole(\"heading\", { name })), or target the stable markup (.cds--page-header__next) after checking the rendered DOM."
       },
       {
         "names": [
@@ -371,22 +466,37 @@
         "v12Doc": "React Pagination preview APIs",
         "note": "Use the stable Pagination; renderPageSelect replaces a PageSelector child.",
         "testImpact": "markup",
-        "testPatterns": ["cds--unstable-pagination"]
+        "testPatterns": [
+          "cds--unstable-pagination"
+        ],
+        "testReason": "Targets .cds--unstable-pagination markup; the stable Pagination renders .cds--pagination with a different structure.",
+        "testSuggestion": "Query the stable controls by role and name (the previous/next page buttons, the page select) instead of .cds--unstable-pagination; the stable root is .cds--pagination."
       }
     ],
     "detectors": [
       {
         "detector": "selection-head-placeholder-cell",
         "symbol": "StructuredListCell[head]",
-        "outcome": "agent-rewrite",
+        "outcome": "codemod",
         "v12Doc": "React StructuredList selection",
-        "note": "Remove the empty trailing header cell that matched the old checkmark column."
+        "note": "The empty trailing header cell is removed; v12 renders its own leading header cell for the selection column.",
+        "codemod": "v12-structured-list-selection"
       },
       {
         "detector": "interactive-label-content",
-        "outcome": "agent-rewrite",
+        "outcome": "blocked",
         "v12Doc": "React label content and decorator placement",
-        "note": "Label-like props must not contain interactive content; v12 throws a development error. Move it to a sibling element or the decorator prop."
+        "reason": "Label-like props must not contain interactive content; v12 throws a development error. There are two valid layouts, so the user picks.",
+        "remedies": [
+          {
+            "id": "sibling",
+            "text": "Render the interactive element next to the field, outside the label."
+          },
+          {
+            "id": "decorator",
+            "text": "Move it to the component's decorator prop, where the slot's placement fits."
+          }
+        ]
       },
       {
         "detector": "decorator-placement",
@@ -394,55 +504,88 @@
         "v12Doc": "React label content and decorator placement",
         "note": "Decorators such as AILabel render outside the native label/legend.",
         "testImpact": "markup",
-        "testPatterns": ["label .*ai-label", "within\\(.*label"]
+        "testPatterns": [
+          "label .*ai-label",
+          "within\\(.*label"
+        ],
+        "testReason": "Assumes the decorator (e.g. AILabel) is inside the label or legend; v12 renders it beside them.",
+        "testSuggestion": "Find the decorator from the field's container or by its own role and name, not within the label (no within(label) or 'label .cds--ai-label')."
       }
     ]
   },
   "styles": {
     "modules": [
       {
-        "modules": ["scss/components/page-header/page-header"],
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
+        "modules": [
+          "scss/components/page-header/page-header"
+        ],
+        "outcome": "codemod",
         "v12Doc": "Sass deprecated PageHeader styles removed",
-        "note": "Replace the module and the page-header mixin call with @use '<package>/scss/components/page-header'."
+        "note": "Replaced with @use '<package>/scss/components/page-header', which emits the stable PageHeader styles; the page-header mixin call is removed.",
+        "codemod": "v12-scss-modules"
       },
       {
-        "modules": ["scss/components/pagination/unstable_pagination"],
-        "outcome": "agent-rewrite",
-        "codemodGap": true,
+        "modules": [
+          "scss/components/pagination/unstable_pagination"
+        ],
+        "outcome": "codemod",
         "v12Doc": "React Pagination preview APIs",
-        "note": "Remove the @use and the unstable_pagination mixin call; the stable pagination module covers it."
+        "note": "The @use and the unstable_pagination mixin call are removed; the stable pagination module covers it.",
+        "codemod": "v12-scss-modules"
       }
     ],
     "selectors": [
       {
         "class": "^cds--btn$",
-        "properties": ["^padding", "^min-(inline-size|width)$"],
+        "properties": [
+          "^padding",
+          "^min-(inline-size|width)$"
+        ],
         "component": "Button",
         "outcome": "blocked",
         "v12Doc": "Sass Button structure",
         "reason": "Written against the v11 structure, which reserved inline-end space for the icon. v12 uses equal, size-based padding with centered content, so this override now distorts the button.",
         "remedies": [
-          "Remove the override and let v12 padding apply.",
-          "If a minimum width is the goal, set it on the surrounding layout instead of on .cds--btn."
+          {
+            "id": "remove",
+            "text": "Remove the override and let v12 padding apply.",
+            "codemod": "v12-scss-remove-override"
+          },
+          {
+            "id": "layout-min-width",
+            "text": "If a minimum width is the goal, set it on the surrounding layout instead of on .cds--btn."
+          }
         ]
       },
       {
         "class": "^cds--btn__icon$",
-        "properties": ["^position$", "^inset", "^(left|right)$", "^margin"],
+        "properties": [
+          "^position$",
+          "^inset",
+          "^(left|right)$",
+          "^margin"
+        ],
         "component": "Button",
         "outcome": "blocked",
         "v12Doc": "Sass Button structure",
         "reason": "v12 lays the icon out in flow with a size-based gap. Positioning or offsetting it overlaps the label.",
         "remedies": [
-          "Remove the override.",
-          "Use renderIcon/hasIconOnly for icon placement instead of positioning the icon."
+          {
+            "id": "remove",
+            "text": "Remove the override.",
+            "codemod": "v12-scss-remove-override"
+          },
+          {
+            "id": "render-icon",
+            "text": "Use renderIcon/hasIconOnly for icon placement instead of positioning the icon."
+          }
         ]
       },
       {
         "class": "^cds--btn",
-        "properties": ["radius"],
+        "properties": [
+          "radius"
+        ],
         "component": "Button",
         "outcome": "no-change",
         "v12Doc": "Sass Button radius",
@@ -450,19 +593,33 @@
       },
       {
         "class": "^cds--tag",
-        "properties": ["radius"],
+        "properties": [
+          "radius"
+        ],
         "component": "Tag",
         "outcome": "blocked",
         "v12Doc": "Sass Tag border radius",
         "reason": "v12 intentionally replaces pill tags with size-based radii. Keeping the override is a design deviation, not a migration.",
         "remedies": [
-          "Remove the override to adopt the v12 shape.",
-          "Keep it deliberately and record the deviation with design."
+          {
+            "id": "remove",
+            "text": "Remove the override to adopt the v12 shape.",
+            "codemod": "v12-scss-remove-override"
+          },
+          {
+            "id": "keep",
+            "text": "Keep it deliberately and record the deviation with design.",
+            "noop": true
+          }
         ]
       },
       {
         "class": "^cds--(text-input|password-input)",
-        "properties": ["^padding", "radius", "^inset"],
+        "properties": [
+          "^padding",
+          "radius",
+          "^inset"
+        ],
         "component": "TextInput",
         "outcome": "no-change",
         "v12Doc": "Sass TextInput and PasswordInput layout and radius",
@@ -476,8 +633,15 @@
         "v12Doc": "Sass deprecated PageHeader styles removed",
         "reason": "It targets deprecated PageHeader markup that v12 removes. Stable PageHeader elements carry the __next class, so the override silently stops applying.",
         "remedies": [
-          "Re-target the rule at the stable PageHeader markup (.cds--page-header__next) after checking the rendered DOM.",
-          "Remove the override if the stable spacing is acceptable."
+          {
+            "id": "retarget",
+            "text": "Re-target the rule at the stable PageHeader markup (.cds--page-header__next) after checking the rendered DOM."
+          },
+          {
+            "id": "remove",
+            "text": "Remove the override if the stable spacing is acceptable.",
+            "codemod": "v12-scss-remove-override"
+          }
         ]
       },
       {
@@ -487,8 +651,14 @@
         "v12Doc": "React OverflowMenu composition",
         "reason": "Targets OverflowMenuItem markup; v12 OverflowMenu renders a Menu.",
         "remedies": [
-          "Re-target the rule at the Menu markup (.cds--menu, .cds--menu-item) after checking the rendered DOM.",
-          "Use the className prop, which now applies to the menu container."
+          {
+            "id": "retarget",
+            "text": "Re-target the rule at the Menu markup (.cds--menu, .cds--menu-item) after checking the rendered DOM."
+          },
+          {
+            "id": "class-name",
+            "text": "Use the className prop, which now applies to the menu container."
+          }
         ]
       },
       {
@@ -497,7 +667,13 @@
         "outcome": "blocked",
         "v12Doc": "React NumberInput spacing",
         "reason": "v12 no longer renders the rule dividers, so the override has nothing to apply to.",
-        "remedies": ["Remove the override."]
+        "remedies": [
+          {
+            "id": "remove",
+            "text": "Remove the override.",
+            "codemod": "v12-scss-remove-override"
+          }
+        ]
       },
       {
         "class": "^cds--popover-caret",
@@ -505,11 +681,19 @@
         "outcome": "blocked",
         "v12Doc": "Popover Caret",
         "reason": "The caret is removed in v12.",
-        "remedies": ["Remove the override."]
+        "remedies": [
+          {
+            "id": "remove",
+            "text": "Remove the override.",
+            "codemod": "v12-scss-remove-override"
+          }
+        ]
       },
       {
         "class": "^cds--structured-list",
-        "properties": ["^(inline-size|width|padding)"],
+        "properties": [
+          "^(inline-size|width|padding)"
+        ],
         "component": "StructuredList",
         "outcome": "no-change",
         "v12Doc": "Sass structured-list selection icons",
@@ -517,7 +701,12 @@
       },
       {
         "class": "^cds--tile",
-        "properties": ["^padding", "^visibility$", "^display$", "^opacity$"],
+        "properties": [
+          "^padding",
+          "^visibility$",
+          "^display$",
+          "^opacity$"
+        ],
         "component": "RadioTile",
         "outcome": "no-change",
         "v12Doc": "Sass tile radio icons",
