@@ -15,6 +15,7 @@ const SKIP_DIRS = new Set([
 ]);
 export const JS_EXT = /\.(m?[jt]sx?|cjs)$/;
 export const STYLE_EXT = /\.(scss|css)$/;
+export const HTML_EXT = /\.html$/;
 
 /** Source files under `root`, relative and POSIX-style, sorted. */
 export function listSourceFiles(root) {
@@ -25,7 +26,9 @@ export function listSourceFiles(root) {
         if (!SKIP_DIRS.has(entry.name) && !entry.name.startsWith('.'))
           walk(path.join(dir, entry.name));
       } else if (
-        (JS_EXT.test(entry.name) || STYLE_EXT.test(entry.name)) &&
+        (JS_EXT.test(entry.name) ||
+          STYLE_EXT.test(entry.name) ||
+          HTML_EXT.test(entry.name)) &&
         !entry.name.endsWith('.d.ts') &&
         !/\.config\.[cm]?[jt]s$/.test(entry.name)
       ) {

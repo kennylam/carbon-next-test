@@ -11,7 +11,7 @@
     "snapshotsUnchanged": null
   },
   "patch": {
-    "sha256": "45513b6034b17aa539f0cf6626fe9ea14dcc82cee00089c690ead5a23ba92ef8",
+    "sha256": "f4b9fd7acd1b802398b4b4dc3cf4b9aafaee9dd9fd5e214ef2f2e03c2fe59a93",
     "files": [
       "package.json",
       "src/RowActions.test.tsx",
@@ -20,9 +20,9 @@
   },
   "versions": {
     "@carbon/react": {
-      "tag": "v12-alpha",
-      "planned": "2.0.0-alpha.25",
-      "installed": "2.0.0-alpha.25"
+      "tag": "v12-beta",
+      "planned": "2.0.0-beta.0",
+      "installed": "2.0.0-beta.0"
     }
   },
   "remedies": {

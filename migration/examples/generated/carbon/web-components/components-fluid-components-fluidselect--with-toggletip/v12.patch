@@ -1,0 +1,19 @@
+diff --git a/src/story.ts b/src/story.ts
+index f982cc4..afc19b1 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,11 +1,11 @@
+ import { html, render } from 'lit';
+ import { ifDefined } from 'lit/directives/if-defined.js';
+ import '@carbon/web-components/es/components/fluid-select/index.js';
+-import '@carbon/web-components/es/components/form/form-item.js';
++import '@carbon/web-components/es/components/form/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ import '@carbon/web-components/es/components/icon-button/index.js';
+-import '@carbon/web-components/es/components/select/select-item.js';
+-import '@carbon/web-components/es/components/toggle-tip/toggletip.js';
++import '@carbon/web-components/es/components/select/index.js';
++import '@carbon/web-components/es/components/toggle-tip/index.js';
+ 
+ const args = {
+   defaultWidth: 400,

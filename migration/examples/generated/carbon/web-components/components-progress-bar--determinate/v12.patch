@@ -1,0 +1,13 @@
+diff --git a/src/story.ts b/src/story.ts
+index b547c2e..6c11289 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -6,7 +6,7 @@ import {
+   PROGRESS_BAR_STATUS,
+   PROGRESS_BAR_TYPE,
+ } from '@carbon/web-components/es/components/progress-bar/progress-bar.js';
+-import '@carbon/web-components/es/components/progress-bar/progress-bar.js';
++import '@carbon/web-components/es/components/progress-bar/index.js';
+ 
+ const args = {
+   helperText: '75 MB of 100 MB',

@@ -1,0 +1,13 @@
+diff --git a/src/story-files/src/components/page-header/_story-assets/tags-data.ts b/src/story-files/src/components/page-header/_story-assets/tags-data.ts
+index 9811129..39fe94d 100644
+--- a/src/story-files/src/components/page-header/_story-assets/tags-data.ts
++++ b/src/story-files/src/components/page-header/_story-assets/tags-data.ts
+@@ -8,6 +8,8 @@
+ import { TAG_TYPE, TAG_SIZE } from '@carbon/web-components/es/components/tag/defs.js';
+ import { TagType } from '@carbon/web-components/es/components/page-header/page-header-tags-set/utils.js';
+ 
++import '@carbon/web-components/es/components/page-header/index.js';
++
+ const tagTypes: TAG_TYPE[] = Object.values(TAG_TYPE);
+ 
+ const randomWords =

@@ -27,7 +27,7 @@
       "file": "src/index.scss",
       "symbol": "token:$duration-moderate-02",
       "outcome": "no-change",
-      "v12Doc": "Duration tokens",
+      "v12Doc": "Sass motion duration tokens",
       "note": "240ms becomes 220ms."
     },
     {
@@ -35,7 +35,7 @@
       "file": "src/index.scss",
       "symbol": "token:$duration-slow-02",
       "outcome": "no-change",
-      "v12Doc": "Duration tokens",
+      "v12Doc": "Sass motion duration tokens",
       "note": "700ms becomes 520ms."
     },
     {
@@ -43,7 +43,7 @@
       "file": "src/index.scss",
       "symbol": "motion(entrance, productive)",
       "outcome": "no-change",
-      "v12Doc": "Easing tokens",
+      "v12Doc": "Sass motion easing curves",
       "note": "Curve changes to cubic-bezier(0, 0, 0.2, 1)."
     },
     {
@@ -51,16 +51,16 @@
       "file": "src/index.scss",
       "symbol": "token:$easings",
       "outcome": "no-change",
-      "v12Doc": "Easing tokens",
+      "v12Doc": "Sass motion easing curves",
       "note": "exit/expressive changes to cubic-bezier(0.8, 0, 1, 1)."
     }
   ],
   "testGaps": [
     {
       "id": "animation-timing",
-      "component": "motion",
+      "file": "src/main.ts",
       "breaks": false,
-      "reason": "Drawer and toast animation timing changes. There are no tests.",
+      "reason": "Drawer and toast animation timing changes. The app has no tests.",
       "suggestion": "Check animations by eye or with visual tests that capture motion end states."
     }
   ],

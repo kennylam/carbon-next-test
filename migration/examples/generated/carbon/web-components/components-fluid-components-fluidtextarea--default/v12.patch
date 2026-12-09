@@ -1,0 +1,13 @@
+diff --git a/src/story.ts b/src/story.ts
+index e060e1e..1cebf2e 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,7 +1,7 @@
+ import { html, render } from 'lit';
+ import { ifDefined } from 'lit/directives/if-defined.js';
+ import '@carbon/web-components/es/components/fluid-textarea/index.js';
+-import '@carbon/web-components/es/components/toggle-tip/toggletip.js';
++import '@carbon/web-components/es/components/toggle-tip/index.js';
+ 
+ const args = {
+   cols: 0,

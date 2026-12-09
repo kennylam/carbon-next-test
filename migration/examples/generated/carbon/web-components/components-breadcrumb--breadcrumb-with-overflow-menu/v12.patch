@@ -1,0 +1,20 @@
+diff --git a/src/story.ts b/src/story.ts
+index 1851bb7..357fcde 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,14 +1,8 @@
+ import { html, render } from 'lit';
+ import { enabled } from '@carbon/feature-flags';
+-import '@carbon/web-components/es/components/breadcrumb/breadcrumb.js';
+-import '@carbon/web-components/es/components/breadcrumb/breadcrumb-item.js';
+-import '@carbon/web-components/es/components/breadcrumb/breadcrumb-link.js';
+-import '@carbon/web-components/es/components/breadcrumb/breadcrumb-overflow-menu.js';
+-import '@carbon/web-components/es/components/overflow-menu/overflow-menu-body.js';
+-import '@carbon/web-components/es/components/overflow-menu/overflow-menu-item.js';
++import '@carbon/web-components/es/components/breadcrumb/index.js';
+ import '@carbon/web-components/es/components/overflow-menu/index.js';
+ import '@carbon/web-components/es/components/menu/index.js';
+-import '@carbon/web-components/es/components/breadcrumb/breadcrumb-skeleton.js';
+ import { BREADCRUMB_SIZE } from '@carbon/web-components/es/components/breadcrumb/defs.js';
+ import { prefix } from '@carbon/web-components/es/globals/settings.js';
+ import OverflowMenuHorizontal16 from '@carbon/icons/es/overflow-menu--horizontal/16.js';

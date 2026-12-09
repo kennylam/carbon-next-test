@@ -11,7 +11,7 @@
     "snapshotsUnchanged": null
   },
   "patch": {
-    "sha256": "e82d6a9a74f6554e75aee42ae6f2bf2c73cfd991e53713e2b31cc48a110cdbab",
+    "sha256": "79c6068e57fc19d3eff0bb9752da0aa7807d705dd3a782efaf92f1ec7b0eef71",
     "files": [
       "package.json",
       "src/Filters.tsx"
@@ -19,9 +19,9 @@
   },
   "versions": {
     "@carbon/react": {
-      "tag": "v12-alpha",
-      "planned": "2.0.0-alpha.25",
-      "installed": "2.0.0-alpha.25"
+      "tag": "v12-beta",
+      "planned": "2.0.0-beta.0",
+      "installed": "2.0.0-beta.0"
     }
   },
   "remedies": {},

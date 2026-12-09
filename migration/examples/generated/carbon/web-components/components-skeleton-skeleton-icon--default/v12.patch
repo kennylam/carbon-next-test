@@ -1,0 +1,11 @@
+diff --git a/src/story.ts b/src/story.ts
+index 09f9e8f..55a3e03 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,5 +1,5 @@
+ import { html, render } from 'lit';
+-import '@carbon/web-components/es/components/skeleton-icon/skeleton-icon.js';
++import '@carbon/web-components/es/components/skeleton-icon/index.js';
+ 
+ const Default = {
+   args: {

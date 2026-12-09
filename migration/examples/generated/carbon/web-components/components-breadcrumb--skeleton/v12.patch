@@ -1,0 +1,19 @@
+diff --git a/src/story.ts b/src/story.ts
+index e0c4ec3..813a1b8 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,13 +1,7 @@
+ import { html, render } from 'lit';
+-import '@carbon/web-components/es/components/breadcrumb/breadcrumb.js';
+-import '@carbon/web-components/es/components/breadcrumb/breadcrumb-item.js';
+-import '@carbon/web-components/es/components/breadcrumb/breadcrumb-link.js';
+-import '@carbon/web-components/es/components/breadcrumb/breadcrumb-overflow-menu.js';
+-import '@carbon/web-components/es/components/overflow-menu/overflow-menu-body.js';
+-import '@carbon/web-components/es/components/overflow-menu/overflow-menu-item.js';
++import '@carbon/web-components/es/components/breadcrumb/index.js';
+ import '@carbon/web-components/es/components/overflow-menu/index.js';
+ import '@carbon/web-components/es/components/menu/index.js';
+-import '@carbon/web-components/es/components/breadcrumb/breadcrumb-skeleton.js';
+ import { BREADCRUMB_SIZE } from '@carbon/web-components/es/components/breadcrumb/defs.js';
+ 
+ const args = {

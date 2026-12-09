@@ -17,9 +17,16 @@ export function checkData(data = loadData()) {
     ...['props', 'values', 'elements', 'imports', 'detectors'].flatMap((g) =>
       data.rules.react[g].map((r, i) => [`react.${g}[${i}]`, r])
     ),
-    ...['modules', 'selectors'].flatMap((g) =>
+    ...['modules', 'selectors', 'motion'].flatMap((g) =>
       data.rules.styles[g].map((r, i) => [`styles.${g}[${i}]`, r])
     ),
+    ...['imports', 'elements', 'attributes', 'detectors'].flatMap((g) =>
+      data.rules.wc[g].map((r, i) => [`wc.${g}[${i}]`, r])
+    ),
+    ['wc.classFile', data.rules.wc.classFile],
+    ['wc.register', data.rules.wc.register],
+    ['wc.featureFlags.on', data.rules.wc.featureFlags.on],
+    ['wc.featureFlags.off', data.rules.wc.featureFlags.off],
   ];
   for (const [id, r] of rules) {
     if (r.outcome === 'blocked') {

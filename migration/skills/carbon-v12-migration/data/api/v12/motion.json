@@ -1,6 +1,6 @@
 {
   "package": "@carbon/motion",
-  "version": "12.0.0-alpha.12",
+  "version": "12.0.0-beta.0",
   "exports": [
     "defineMotionSurface",
     "describeSurface",
@@ -27,5 +27,38 @@
     "slow02",
     "surfaces",
     "unstable_tokens"
-  ]
+  ],
+  "motionValues": {
+    "durations": {
+      "durationFast00": "40ms",
+      "durationFast01": "80ms",
+      "durationFast02": "120ms",
+      "durationModerate01": "160ms",
+      "durationModerate02": "220ms",
+      "durationModerate03": "300ms",
+      "durationSlow01": "400ms",
+      "durationSlow02": "520ms",
+      "durationSlow03": "660ms",
+      "fast01": "80ms",
+      "fast02": "120ms",
+      "moderate01": "160ms",
+      "moderate02": "220ms",
+      "slow01": "400ms",
+      "slow02": "520ms"
+    },
+    "easings": {
+      "standard": {
+        "productive": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "expressive": "cubic-bezier(0.8, 0, 0, 1)"
+      },
+      "entrance": {
+        "productive": "cubic-bezier(0, 0, 0.2, 1)",
+        "expressive": "cubic-bezier(0, 0, 0, 1)"
+      },
+      "exit": {
+        "productive": "cubic-bezier(0.4, 0, 1, 1)",
+        "expressive": "cubic-bezier(0.8, 0, 1, 1)"
+      }
+    }
+  }
 }

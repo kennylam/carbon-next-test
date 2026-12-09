@@ -1,0 +1,12 @@
+diff --git a/src/story.ts b/src/story.ts
+index 0a11a29..6b3151b 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,6 +1,6 @@
+ import { html, render } from 'lit';
+ import '@carbon/web-components/es/components/select/index.js';
+-import '@carbon/web-components/es/components/form/form-item.js';
++import '@carbon/web-components/es/components/form/index.js';
+ import '@carbon/web-components/es/components/layer/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ import '@carbon/web-components/es/components/icon-button/index.js';

@@ -122,6 +122,18 @@ export function renderReport(plan, { outDir }) {
     push('');
   }
 
+  for (const fix of plan.testEnvFixes ?? []) {
+    push('## Test setup', '');
+    push(
+      `The tests run in jsdom and the app uses v12 form controls (${fix.components.map((c) => code(c)).join(', ')}). ${fix.reason}`,
+      '',
+      fix.setupFile
+        ? `Scripted fix: a small stub for the missing methods goes into ${code(fix.setupFile)} (${code('update-tests.mjs --element-internals')}).`
+        : `No test setup file was found, so this is a task: create one with the stub and register it in ${code(fix.config ?? 'the test config')}.`,
+      ''
+    );
+  }
+
   if (plan.testGaps.length) {
     push('## Tests', '');
     if (plan.tests.files.length)

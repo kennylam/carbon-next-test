@@ -1,0 +1,17 @@
+diff --git a/src/story.ts b/src/story.ts
+index 20f8d1a..fb707bb 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,9 +1,7 @@
+ import { html, render } from 'lit';
+-import '@carbon/web-components/es/components/toggle-tip/toggletip.js';
+-import '@carbon/web-components/es/components/select/select-item.js';
+-import '@carbon/web-components/es/components/fluid-time-picker/fluid-time-picker.js';
+-import '@carbon/web-components/es/components/fluid-time-picker/fluid-time-picker-select.js';
+-import '@carbon/web-components/es/components/fluid-time-picker/fluid-time-picker-skeleton.js';
++import '@carbon/web-components/es/components/toggle-tip/index.js';
++import '@carbon/web-components/es/components/select/index.js';
++import '@carbon/web-components/es/components/fluid-time-picker/index.js';
+ 
+ const Skeleton = {
+   render: () => html`

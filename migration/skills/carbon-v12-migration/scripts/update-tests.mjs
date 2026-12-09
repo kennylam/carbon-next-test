@@ -7,6 +7,10 @@
  *                rename (data/test-class-map.json), inside that test only
  *   --snapshots  re-record that test's snapshots only (runner -u -t <name>);
  *                run after installing v12
+ *   --element-internals
+ *                add the ElementInternals stub to the test setup file when
+ *                the plan lists it (plan.testEnvFixes: jsdom + v12 Web
+ *                Components form controls)
  *
  *   node update-tests.mjs <app-dir-in-worktree> --plan <run>/plan.json [--class-map] [--snapshots]
  *
@@ -19,6 +23,7 @@ import { parseArgs } from 'node:util';
 import { applyClassMap, loadData, testClassMap } from './lib/data.mjs';
 import { loadTypeScript, scanJs } from './lib/js.mjs';
 import { writeTasks } from './lib/tasks.mjs';
+import { applyTestEnvFix } from './lib/test-env.mjs';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -26,12 +31,13 @@ const { values, positionals } = parseArgs({
     plan: { type: 'string' },
     'class-map': { type: 'boolean', default: false },
     snapshots: { type: 'boolean', default: false },
+    'element-internals': { type: 'boolean', default: false },
     'in-place': { type: 'boolean', default: false },
   },
 });
 if (!positionals[0] || !values.plan) {
   console.error(
-    'Usage: update-tests.mjs <app-dir> --plan plan.json [--class-map] [--snapshots]'
+    'Usage: update-tests.mjs <app-dir> --plan plan.json [--class-map] [--snapshots] [--element-internals]'
   );
   process.exit(1);
 }
@@ -45,7 +51,11 @@ if (dir === plan.target && !values['in-place']) {
 }
 
 const breaking = plan.testGaps.filter((g) => g.breaks);
-const out = { classMap: [], snapshots: [], remaining: [] };
+const out = { classMap: [], snapshots: [], testEnv: [], remaining: [] };
+
+if (values['element-internals'])
+  for (const fix of plan.testEnvFixes ?? [])
+    out.testEnv.push(applyTestEnvFix(dir, fix));
 
 if (values['class-map']) {
   loadTypeScript(dir);
@@ -127,6 +137,7 @@ if (fs.existsSync(applied)) {
     app: dir,
     manual,
     testsUpdated: done,
+    envFixed: new Set(out.testEnv.filter((x) => x.ok).map((x) => x.kind)),
   });
   out.tasks = {
     count: tasks.length,

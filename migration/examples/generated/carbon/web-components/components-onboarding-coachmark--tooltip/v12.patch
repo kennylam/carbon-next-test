@@ -1,0 +1,11 @@
+diff --git a/src/story.ts b/src/story.ts
+index b13c0fe..ff1be84 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,6 +1,5 @@
+ import { html, render } from 'lit';
+ import '@carbon/web-components/es/components/coachmark/index.js';
+-import '@carbon/web-components/es/components/coachmark/coachmark-beacon/index.js';
+ import '@carbon/web-components/es/components/popover/defs.js';
+ import '@carbon/web-components/es/components/button/index.js';
+ import { POPOVER_ALIGNMENT } from '@carbon/web-components/es/components/popover/defs.js';

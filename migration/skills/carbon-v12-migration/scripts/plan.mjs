@@ -71,14 +71,24 @@ export function planCodemods(findings, codemods) {
       (f) => f.outcome === 'codemod' && f.codemod === t.name
     );
     if (!hits.length) continue;
-    const options =
+    let options =
       hits.find((f) => f.codemodOptions)?.codemodOptions ?? t.options;
+    let files = [...new Set(hits.map((f) => f.file))].sort();
+    // Barrel imports go where the audit says (an HTML file's module script).
+    if (t.name === 'v12-wc-register') {
+      const imports = {};
+      for (const f of hits)
+        (imports[f.registerIn] ??= []).includes(f.barrel) ||
+          imports[f.registerIn].push(f.barrel);
+      options = { imports };
+      files = Object.keys(imports).sort();
+    }
     steps.push({
       codemod: t.name,
       source: t.source,
       run: t.run,
       ...(options ? { options } : {}),
-      files: [...new Set(hits.map((f) => f.file))].sort(),
+      files,
       findings: hits.map((f) => f.symbol),
       ...(t.reason ? { reason: t.reason } : {}),
       verified: t.verified,
@@ -151,6 +161,7 @@ export function buildPlan(result, data, dependencies) {
     notCovered: by('not-covered'),
     review: by('no-change'),
     testGaps: result.testGaps,
+    testEnvFixes: result.testEnvFixes ?? [],
     tests: result.tests,
   };
 }

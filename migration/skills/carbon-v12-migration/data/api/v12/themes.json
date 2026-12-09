@@ -1,6 +1,6 @@
 {
   "package": "@carbon/themes",
-  "version": "12.0.0-alpha.12",
+  "version": "12.0.0-beta.0",
   "exports": [
     "aiAuraEnd",
     "aiAuraHoverBackground",

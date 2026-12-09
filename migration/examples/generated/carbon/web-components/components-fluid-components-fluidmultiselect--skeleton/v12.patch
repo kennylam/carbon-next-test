@@ -1,0 +1,18 @@
+diff --git a/src/story.ts b/src/story.ts
+index aed582e..8b12708 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,10 +1,10 @@
+ import { html, render } from 'lit';
+ import '@carbon/web-components/es/components/fluid-multi-select/index.js';
+-import '@carbon/web-components/es/components/form/form-item.js';
++import '@carbon/web-components/es/components/form/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ import '@carbon/web-components/es/components/icon-button/index.js';
+-import '@carbon/web-components/es/components/select/select-item.js';
+-import '@carbon/web-components/es/components/toggle-tip/toggletip.js';
++import '@carbon/web-components/es/components/select/index.js';
++import '@carbon/web-components/es/components/toggle-tip/index.js';
+ import '@carbon/web-components/es/components/multi-select/index.js';
+ 
+ const renderFluidMultiSelectStory = (story: unknown) =>

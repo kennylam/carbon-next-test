@@ -24,5 +24,35 @@
     "slow02",
     "surfaces",
     "unstable_tokens"
-  ]
+  ],
+  "motionValues": {
+    "durations": {
+      "durationFast01": "70ms",
+      "durationFast02": "110ms",
+      "durationModerate01": "150ms",
+      "durationModerate02": "240ms",
+      "durationSlow01": "400ms",
+      "durationSlow02": "700ms",
+      "fast01": "70ms",
+      "fast02": "110ms",
+      "moderate01": "150ms",
+      "moderate02": "240ms",
+      "slow01": "400ms",
+      "slow02": "700ms"
+    },
+    "easings": {
+      "standard": {
+        "productive": "cubic-bezier(0.2, 0, 0.38, 0.9)",
+        "expressive": "cubic-bezier(0.4, 0.14, 0.3, 1)"
+      },
+      "entrance": {
+        "productive": "cubic-bezier(0, 0, 0.38, 0.9)",
+        "expressive": "cubic-bezier(0, 0, 0.3, 1)"
+      },
+      "exit": {
+        "productive": "cubic-bezier(0.2, 0, 1, 0.9)",
+        "expressive": "cubic-bezier(0.4, 0.14, 1, 1)"
+      }
+    }
+  }
 }

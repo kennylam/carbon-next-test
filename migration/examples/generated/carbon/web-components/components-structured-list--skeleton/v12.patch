@@ -1,0 +1,18 @@
+diff --git a/src/story.ts b/src/story.ts
+index 2626ed3..66954bd 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,12 +1,5 @@
+ import { html, render } from 'lit';
+-import '@carbon/web-components/es/components/structured-list/structured-list.js';
+-import '@carbon/web-components/es/components/structured-list/structured-list-head.js';
+-import '@carbon/web-components/es/components/structured-list/structured-list-header-row.js';
+-import '@carbon/web-components/es/components/structured-list/structured-list-header-cell.js';
+-import '@carbon/web-components/es/components/structured-list/structured-list-body.js';
+-import '@carbon/web-components/es/components/structured-list/structured-list-row.js';
+-import '@carbon/web-components/es/components/structured-list/structured-list-cell.js';
+-import '@carbon/web-components/es/components/structured-list/structured-list-header-cell-skeleton.js';
++import '@carbon/web-components/es/components/structured-list/index.js';
+ 
+ const Skeleton = {
+   args: {

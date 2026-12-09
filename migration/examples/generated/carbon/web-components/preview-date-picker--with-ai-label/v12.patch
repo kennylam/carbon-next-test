@@ -1,0 +1,44 @@
+diff --git a/src/story.ts b/src/story.ts
+index 8a06d6b..43da75d 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -4,10 +4,7 @@ import { INPUT_SIZE } from '@carbon/web-components/es/components/date-picker/def
+ import View16 from '@carbon/icons/es/view/16.js';
+ import FolderOpen16 from '@carbon/icons/es/folder--open/16.js';
+ import Folders16 from '@carbon/icons/es/folders/16.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker-input.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker-input-skeleton.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/calendar-renderer.js';
++import '@carbon/web-components/es/components/date-picker/index.js';
+ import '@carbon/web-components/es/components/layer/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ 
+@@ -76,14 +73,14 @@ const WithAILabel = {
+     warnText,
+   }) => {
+     return html`
+-      <cds-preview-date-picker
++      <cds-date-picker
+         date-format="${dateFormat}"
+         ?disabled="${disabled}"
+         locale="${locale}"
+         max-date="${maxDate}"
+         min-date="${minDate}"
+         ?readonly="${readonly}">
+-        <cds-preview-date-picker-input
++        <cds-date-picker-input
+           kind="single"
+           label-text="Date Picker label"
+           placeholder="${placeholder}"
+@@ -95,8 +92,8 @@ const WithAILabel = {
+           <cds-ai-label alignment="bottom-left">
+             ${content}${actions}</cds-ai-label
+           >
+-        </cds-preview-date-picker-input>
+-      </cds-preview-date-picker>
++        </cds-date-picker-input>
++      </cds-date-picker>
+     `;
+   },
+ };

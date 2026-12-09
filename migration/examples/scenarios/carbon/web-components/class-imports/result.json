@@ -1,0 +1,78 @@
+{
+  "scenario": "carbon/web-components/class-imports",
+  "ok": true,
+  "checks": {
+    "build": true,
+    "test": true,
+    "content": true,
+    "patchApplies": true,
+    "reproduces": true,
+    "onlyDependencyChanges": null,
+    "snapshotsUnchanged": null
+  },
+  "patch": {
+    "sha256": "2ea139274bd0eb7c34cd0ef093f1a50c78f002704eb0373de5b28069bd85d10a",
+    "files": [
+      "package.json",
+      "src/main.ts",
+      "src/setup-tests.ts",
+      "src/status-badge.ts"
+    ]
+  },
+  "versions": {
+    "@carbon/styles": {
+      "tag": "v12-beta",
+      "planned": "2.0.0-beta.0",
+      "installed": "2.0.0-beta.0"
+    },
+    "@carbon/web-components": {
+      "tag": "v12-beta",
+      "planned": "3.0.0-beta.0",
+      "installed": "3.0.0-beta.0"
+    }
+  },
+  "remedies": {},
+  "notCovered": [],
+  "scriptedTestFixes": {
+    "classMap": [],
+    "snapshots": []
+  },
+  "tasks": [],
+  "build": "pass",
+  "tests": {
+    "total": 2,
+    "failed": []
+  },
+  "content": [
+    {
+      "kind": "mustContain",
+      "pattern": "components/button/index.js",
+      "files": "src/main.ts",
+      "ok": true
+    },
+    {
+      "kind": "mustContain",
+      "pattern": "components/text-input/index.js",
+      "files": "src/main.ts",
+      "ok": true
+    },
+    {
+      "kind": "mustContain",
+      "pattern": "customElement",
+      "files": "src/status-badge.ts",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "import '@carbon/web-components/es/components/button/button.js'",
+      "files": "src/**/*.ts",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "carbonElement",
+      "files": "src/**/*.ts",
+      "ok": true
+    }
+  ]
+}

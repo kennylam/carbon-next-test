@@ -1,0 +1,14 @@
+diff --git a/src/story.ts b/src/story.ts
+index 08f2cd9..b7f0b0c 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -4,8 +4,7 @@ import {
+   DROPDOWN_DIRECTION,
+   DROPDOWN_TYPE,
+ } from '@carbon/web-components/es/components/dropdown/dropdown.js';
+-import '@carbon/web-components/es/components/dropdown/dropdown-item.js';
+-import '@carbon/web-components/es/components/dropdown/dropdown-skeleton.js';
++import '@carbon/web-components/es/components/dropdown/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ import '@carbon/web-components/es/components/toggle-tip/index.js';
+ import '@carbon/web-components/es/components/link/index.js';

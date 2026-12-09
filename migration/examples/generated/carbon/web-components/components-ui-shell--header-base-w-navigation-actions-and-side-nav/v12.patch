@@ -1,0 +1,13 @@
+diff --git a/src/story.ts b/src/story.ts
+index 0d09a10..9a86119 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -10,7 +10,7 @@ import { classMap } from 'lit/directives/class-map.js';
+ import '@carbon/web-components/es/components/ui-shell/index.js';
+ import '@carbon/web-components/es/components/skip-to-content/index.js';
+ import '@carbon/web-components/es/components/modal/index.js';
+-import '@carbon/web-components/es/components/button/button.js';
++import '@carbon/web-components/es/components/button/index.js';
+ import styles from './story-files/src/components/ui-shell/ui-shell-story.scss?lit';
+ import { prefix } from '@carbon/web-components/es/globals/settings.js';
+ import '@carbon/web-components/es/components/badge-indicator/index.js';

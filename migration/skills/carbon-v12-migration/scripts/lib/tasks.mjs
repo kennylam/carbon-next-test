@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { skillRoot } from './data.mjs';
+import { ELEMENT_INTERNALS_STUB } from './test-env.mjs';
 
 const GUIDE =
   'https://github.com/carbon-design-system/carbon/blob/next/docs/migration/v12.md';
@@ -40,11 +41,12 @@ function testCommand(plan, file, name) {
  * @param options.skill the skill directory
  * @param options.manual blocked findings with the user's non-scripted remedy ({ ...finding, chosen })
  * @param options.testsUpdated gaps update-tests.mjs fixed ("<file>\0<test>")
+ * @param options.envFixed     testEnvFixes kinds update-tests.mjs applied
  * @returns {{ markdown: string, tasks: object[] }}
  */
 export function renderTasks(
   plan,
-  { app, skill, manual = [], testsUpdated = new Set() }
+  { app, skill, manual = [], testsUpdated = new Set(), envFixed = new Set() }
 ) {
   const audit = `node ${skill}/scripts/audit.mjs ${app}`;
   const tasks = [];
@@ -80,6 +82,28 @@ export function renderTasks(
       ask: 'If the target can only be reached by changing behaviour or content (e.g. rich content where v12 takes a string), stop and ask the user.',
       mustNot: [],
       done: `${audit} --check ${sh(`${f.file}:${f.symbol}`)}`,
+    });
+  }
+
+  for (const fix of plan.testEnvFixes ?? []) {
+    if (envFixed.has(fix.kind)) continue;
+    const where = fix.setupFile ?? fix.config ?? 'package.json';
+    tasks.push({
+      kind: 'test-env',
+      title: 'Test setup: ElementInternals form methods for jsdom',
+      where,
+      symbol: fix.components.join(', '),
+      why: fix.reason,
+      v12Doc: fix.v12Doc,
+      target: fix.setupFile
+        ? `Append this to \`${fix.setupFile}\` (scripted: \`update-tests.mjs --element-internals\`; do it by hand only if the user declined the script or it failed):\n\n\`\`\`ts\n${ELEMENT_INTERNALS_STUB}\`\`\``
+        : `The tests run in jsdom without a setup file. Create one (e.g. \`src/setup-tests.ts\`) containing the code below, and register it in \`${where}\` (Vitest: \`test.setupFiles\`; Jest: \`setupFiles\`):\n\n\`\`\`ts\n${ELEMENT_INTERNALS_STUB}\`\`\``,
+      files: [where, ...(fix.setupFile ? [] : ['src/setup-tests.ts'])],
+      ask: null,
+      mustNot: [
+        'Change component or app code, or skip tests, to avoid the error.',
+      ],
+      done: plan.tests?.script ? 'npm test' : 'run the test suite',
     });
   }
 

@@ -1,0 +1,12 @@
+diff --git a/src/story.ts b/src/story.ts
+index 648ddbd..7543326 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,6 +1,6 @@
+ import { html, render } from 'lit';
+ import { keyed } from 'lit/directives/keyed.js';
+-import '@carbon/web-components/es/components/toggle-tip/toggletip.js';
++import '@carbon/web-components/es/components/toggle-tip/index.js';
+ import '@carbon/web-components/es/components/button/index.js';
+ import '@carbon/web-components/es/components/link/index.js';
+ 

@@ -10,7 +10,9 @@
  * declaration), else the range declared by the package's workspace
  * (packages/<repoDir>/package.json: dependencies, devDependencies), else by
  * the root package.json. A peer dependency (react, sass) uses the workspace's
- * devDependency of the same name. Packages Carbon doesn't resolve come back
+ * devDependency of the same name. Failing those, a package with exactly one
+ * version in the lockfile (a dependency of a dependency, e.g. lit-element via
+ * lit) gets that version. Packages Carbon doesn't resolve come back
  * in `unresolved`; callers must not pick a version for them silently.
  */
 import fs from 'node:fs/promises';
@@ -102,6 +104,18 @@ export async function carbonResolutions({ gitTag, repoDir, names }) {
         found = { version, where: `${where} ${range}` };
         break;
       }
+    }
+    // Not declared by Carbon but installed as a dependency of something it
+    // declares (lit-element through lit): the lockfile's version, when it
+    // has exactly one.
+    if (!found) {
+      const locked = new Set(
+        [...lock]
+          .filter(([d]) => d.startsWith(`${name}@npm:`))
+          .map(([, v]) => v)
+      );
+      if (locked.size === 1)
+        found = { version: [...locked][0], where: 'only locked version' };
     }
     if (found) {
       versions[name] = found.version;

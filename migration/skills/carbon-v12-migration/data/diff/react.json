@@ -1,7 +1,7 @@
 {
   "package": "@carbon/react",
   "from": "1.122.1",
-  "to": "2.0.0-alpha.25",
+  "to": "2.0.0-beta.0",
   "exports": {
     "removed": [
       "preview_PageSelector",

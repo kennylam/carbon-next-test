@@ -1,5 +1,5 @@
 {
-  "$comment": "Transforms the skill runs, in run order. source: upgrade = a transform file from @carbon/upgrade at the tag below; skill = codemods/transforms/<name>.js in this skill (same layout as @carbon/upgrade, so it can be upstreamed as a copy); skill-scss = scripts/lib/scss-transforms.mjs. 'run: false' transforms must never run in a v12 migration. Every transform that runs leaves nothing for an agent to finish: a change no transform makes is reported as not-covered.",
+  "$comment": "Transforms the skill runs, in run order. source: upgrade = a transform file from @carbon/upgrade at the tag below; skill = codemods/transforms/<name>.js in this skill (same layout as @carbon/upgrade, so it can be upstreamed as a copy); skill-scss = scripts/lib/scss-transforms.mjs; skill-markup = scripts/lib/markup-transforms.mjs (imports and markup in HTML files and JS templates). 'run: false' transforms must never run in a v12 migration. Every transform that runs leaves nothing for an agent to finish: a change no transform makes is reported as not-covered.",
   "package": "@carbon/upgrade",
   "tag": "v12-alpha",
   "parser": "tsx",
@@ -69,6 +69,41 @@
       "run": true,
       "verified": "2026-12-08",
       "behaviour": "Table-driven: exact renames (ariaLabel to aria-label, …), props the component ignores, and deprecated values with a fixed map (align, Callout kind). Dynamic values are left alone."
+    },
+    {
+      "name": "v12-wc-imports",
+      "source": "skill-markup",
+      "run": true,
+      "verified": null,
+      "behaviour": "Imports of removed files: page-header-deprecated/* becomes the page-header barrel; <component>/next/* (preview form components) becomes the component barrel. Runs before wc-add-barrel-imports."
+    },
+    {
+      "name": "v12-wc-preview-tags",
+      "source": "skill-markup",
+      "run": true,
+      "verified": null,
+      "behaviour": "cds-preview-<name> tags (opening and closing, in HTML and JS templates, and in querySelector strings) become cds-<name>."
+    },
+    {
+      "name": "wc-add-barrel-imports",
+      "source": "upgrade",
+      "run": true,
+      "verified": null,
+      "behaviour": "Side-effect class-file imports become the component barrel; value imports keep their binding and get the barrel imported beside them. Type-only and defs imports are left alone."
+    },
+    {
+      "name": "wc-carbon-element-to-lit",
+      "source": "upgrade",
+      "run": true,
+      "verified": null,
+      "behaviour": "carbonElement becomes Lit's customElement, merged into an existing lit/decorators.js import."
+    },
+    {
+      "name": "v12-wc-register",
+      "source": "skill-markup",
+      "run": true,
+      "verified": null,
+      "behaviour": "Adds the barrel import for each rendered element nothing registers in v12: to the JS file that renders it, or to the module script of the HTML file that does. Runs after the import transforms."
     },
     {
       "name": "v12-scss-modules",

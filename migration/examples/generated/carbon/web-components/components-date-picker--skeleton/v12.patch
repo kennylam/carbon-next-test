@@ -1,0 +1,12 @@
+diff --git a/src/story.ts b/src/story.ts
+index a9dff61..2b17f0e 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,6 +1,5 @@
+ import { html, render } from 'lit';
+-import '@carbon/web-components/es/components/date-picker/date-picker.js';
+-import '@carbon/web-components/es/components/date-picker/date-picker-input-skeleton.js';
++import '@carbon/web-components/es/components/date-picker/index.js';
+ import '@carbon/web-components/es/components/layer/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ 

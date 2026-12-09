@@ -1,7 +1,7 @@
 {
   "package": "@carbon/motion",
   "from": "11.58.0",
-  "to": "12.0.0-alpha.12",
+  "to": "12.0.0-beta.0",
   "exports": {
     "removed": [],
     "added": [
@@ -9,5 +9,75 @@
       "durationModerate03",
       "durationSlow03"
     ]
+  },
+  "motionValues": {
+    "durations": {
+      "durationFast01": {
+        "v11": "70ms",
+        "v12": "80ms"
+      },
+      "durationFast02": {
+        "v11": "110ms",
+        "v12": "120ms"
+      },
+      "durationModerate01": {
+        "v11": "150ms",
+        "v12": "160ms"
+      },
+      "durationModerate02": {
+        "v11": "240ms",
+        "v12": "220ms"
+      },
+      "durationSlow02": {
+        "v11": "700ms",
+        "v12": "520ms"
+      },
+      "fast01": {
+        "v11": "70ms",
+        "v12": "80ms"
+      },
+      "fast02": {
+        "v11": "110ms",
+        "v12": "120ms"
+      },
+      "moderate01": {
+        "v11": "150ms",
+        "v12": "160ms"
+      },
+      "moderate02": {
+        "v11": "240ms",
+        "v12": "220ms"
+      },
+      "slow02": {
+        "v11": "700ms",
+        "v12": "520ms"
+      }
+    },
+    "easings": {
+      "entrance.expressive": {
+        "v11": "cubic-bezier(0, 0, 0.3, 1)",
+        "v12": "cubic-bezier(0, 0, 0, 1)"
+      },
+      "entrance.productive": {
+        "v11": "cubic-bezier(0, 0, 0.38, 0.9)",
+        "v12": "cubic-bezier(0, 0, 0.2, 1)"
+      },
+      "exit.expressive": {
+        "v11": "cubic-bezier(0.4, 0.14, 1, 1)",
+        "v12": "cubic-bezier(0.8, 0, 1, 1)"
+      },
+      "exit.productive": {
+        "v11": "cubic-bezier(0.2, 0, 1, 0.9)",
+        "v12": "cubic-bezier(0.4, 0, 1, 1)"
+      },
+      "standard.expressive": {
+        "v11": "cubic-bezier(0.4, 0.14, 0.3, 1)",
+        "v12": "cubic-bezier(0.8, 0, 0, 1)"
+      },
+      "standard.productive": {
+        "v11": "cubic-bezier(0.2, 0, 0.38, 0.9)",
+        "v12": "cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    }
   }
 }

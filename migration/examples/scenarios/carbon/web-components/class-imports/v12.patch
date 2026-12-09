@@ -1,0 +1,89 @@
+diff --git a/package.json b/package.json
+index dbf39cd..f7b9735 100644
+--- a/package.json
++++ b/package.json
+@@ -7,8 +7,8 @@
+     "test": "vitest run"
+   },
+   "dependencies": {
+-    "@carbon/styles": "latest",
+-    "@carbon/web-components": "latest",
++    "@carbon/styles": "v12-beta",
++    "@carbon/web-components": "v12-beta",
+     "lit": "3.3.3"
+   },
+   "devDependencies": {
+diff --git a/src/main.ts b/src/main.ts
+index 7a6befa..4ffdec4 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,7 +1,8 @@
+ import './index.scss';
+ // v11: importing a class file registers its element (and what it renders).
+-import '@carbon/web-components/es/components/button/button.js';
++import '@carbon/web-components/es/components/button/index.js';
+ import CDSTextInput from '@carbon/web-components/es/components/text-input/text-input.js';
++import '@carbon/web-components/es/components/text-input/index.js';
+ import { BUTTON_KIND } from '@carbon/web-components/es/components/button/defs.js';
+ import './status-badge';
+ 
+diff --git a/src/setup-tests.ts b/src/setup-tests.ts
+index 5b5d477..3ea6bec 100644
+--- a/src/setup-tests.ts
++++ b/src/setup-tests.ts
+@@ -1 +1,43 @@
+ // Test setup for vitest (jsdom).
++
++// carbon-v12-migration: ElementInternals form methods for jsdom.
++// Carbon v12 Web Components form controls are form-associated; jsdom has
++// attachInternals() but not its form methods, so without these the elements
++// fail to upgrade in tests. Remove once jsdom implements them.
++if (
++  typeof ElementInternals !== 'undefined' &&
++  !('setFormValue' in ElementInternals.prototype)
++) {
++  Object.assign(ElementInternals.prototype, {
++    setFormValue() {},
++    setValidity() {},
++    checkValidity() {
++      return true;
++    },
++    reportValidity() {
++      return true;
++    },
++  });
++  Object.defineProperties(ElementInternals.prototype, {
++    form: { get: () => null, configurable: true },
++    labels: { get: () => [], configurable: true },
++    validationMessage: { get: () => '', configurable: true },
++    willValidate: { get: () => true, configurable: true },
++    validity: {
++      get: () => ({
++        valid: true,
++        badInput: false,
++        customError: false,
++        patternMismatch: false,
++        rangeOverflow: false,
++        rangeUnderflow: false,
++        stepMismatch: false,
++        tooLong: false,
++        tooShort: false,
++        typeMismatch: false,
++        valueMissing: false,
++      }),
++      configurable: true,
++    },
++  });
++}
+diff --git a/src/status-badge.ts b/src/status-badge.ts
+index d1c0894..8e7a5b4 100644
+--- a/src/status-badge.ts
++++ b/src/status-badge.ts
+@@ -1,6 +1,5 @@
+ import { LitElement, html } from 'lit';
+-import { property } from 'lit/decorators.js';
+-import { carbonElement as customElement } from '@carbon/web-components/es/globals/decorators/carbon-element.js';
++import { customElement, property } from 'lit/decorators.js';
+ 
+ /** An app element built the way v11's own components are. */
+ @customElement('status-badge')

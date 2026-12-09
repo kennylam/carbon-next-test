@@ -1,5 +1,5 @@
 {
-  "$comment": "Curated v11 -> v12 rules. Every rule cites a heading in docs/migration/v12.md on carbon's next branch (v12Doc). Specific rules win over the defaults; the defaults cover what data/diff/*.json finds (deprecated props, removed exports, removed Sass modules) and any other override of a Carbon class. testImpact: none | visual (CSS only; tests can't see it) | markup (DOM changes; snapshots and DOM queries can break). Outcomes: codemod (an @carbon/upgrade or skill transform; data/codemods.json says which), blocked (the user picks a remedy; a remedy with a codemod is applied by apply.mjs), no-change, not-covered (a skill gap: reported, never improvised).",
+  "$comment": "Curated v11 -> v12 rules. Every rule cites a heading in docs/migration/v12.md on carbon's next branch (v12Doc); Web Components rules may cite docs/guides/cwc-v3-migration.md instead, which v12.md points to (\"Web Components v3 migration guide: <heading>\"). Specific rules win over the defaults; the defaults cover what data/diff/*.json finds (deprecated props, removed exports, removed Sass modules) and any other override of a Carbon class. testImpact: none | visual (CSS only; tests can't see it) | markup (DOM changes; snapshots and DOM queries can break). Outcomes: codemod (an @carbon/upgrade or skill transform; data/codemods.json says which), blocked (the user picks a remedy; a remedy with a codemod is applied by apply.mjs), no-change, not-covered (a skill gap: reported, never improvised).",
   "defaults": {
     "deprecatedProp": {
       "outcome": "no-change",
@@ -16,6 +16,34 @@
     "selector": {
       "outcome": "no-change",
       "note": "Override of a Carbon class that no documented v12 change touches. Check it visually after upgrading."
+    },
+    "scssConfig": {
+      "outcome": "no-change",
+      "note": "Still configurable in v12."
+    },
+    "removedScssConfig": {
+      "outcome": "not-covered",
+      "note": "This configuration variable no longer exists in v12 and no transform covers it yet. Not changed; report it as a skill gap."
+    },
+    "removedElement": {
+      "outcome": "not-covered",
+      "note": "Element removed in v12 and no transform covers it yet. Not changed; report it as a skill gap."
+    },
+    "removedWcModule": {
+      "outcome": "not-covered",
+      "note": "This @carbon/web-components file no longer exists in v12 and no transform covers it yet. Not changed; report it as a skill gap."
+    },
+    "deprecatedAttribute": {
+      "outcome": "no-change",
+      "note": "Deprecated, but still accepted in v12; removal is planned for a later major."
+    },
+    "removedMember": {
+      "outcome": "not-covered",
+      "note": "This attribute, property or event no longer exists on the v12 element and no transform covers it yet. Not changed; report it as a skill gap."
+    },
+    "unregisteredInHtml": {
+      "outcome": "not-covered",
+      "note": "Rendered in this HTML file, which has no module script to add the import to, and nothing the app imports registers it in v12. Import <barrel> in the page's script."
     }
   },
   "react": {
@@ -23,54 +51,35 @@
     "props": [
       {
         "components": "*",
-        "props": [
-          "light"
-        ],
+        "props": ["light"],
         "outcome": "codemod",
         "codemod": "refactor-light-to-layer",
         "note": "light is replaced by wrapping in <Layer>."
       },
       {
         "components": "*",
-        "props": [
-          "slug"
-        ],
+        "props": ["slug"],
         "outcome": "codemod",
         "codemod": "slug-prop-to-decorator-prop",
         "note": "slug is renamed to decorator."
       },
       {
-        "components": [
-          "FeatureFlags"
-        ],
-        "props": [
-          "flags"
-        ],
+        "components": ["FeatureFlags"],
+        "props": ["flags"],
         "outcome": "no-change",
         "note": "The flags prop still works in v12 (deprecated for the individual enable* props). Its v12 flags are handled per flag."
       },
       {
-        "components": [
-          "Popover",
-          "Toggletip"
-        ],
-        "props": [
-          "caret"
-        ],
+        "components": ["Popover", "Toggletip"],
+        "props": ["caret"],
         "outcome": "codemod",
         "v12Doc": "Popover Caret",
         "note": "The caret is removed and forced to false in v12; the prop is removed.",
         "codemod": "v12-deprecated-props"
       },
       {
-        "components": [
-          "OverflowMenu"
-        ],
-        "props": [
-          "aria-label",
-          "iconDescription",
-          "ariaLabel"
-        ],
+        "components": ["OverflowMenu"],
+        "props": ["aria-label", "iconDescription", "ariaLabel"],
         "symbol": "OverflowMenu[label]",
         "outcome": "codemod",
         "v12Doc": "React OverflowMenu composition",
@@ -78,13 +87,8 @@
         "codemod": "v12-overflowmenu"
       },
       {
-        "components": [
-          "OverflowMenu"
-        ],
-        "props": [
-          "flipped",
-          "direction"
-        ],
+        "components": ["OverflowMenu"],
+        "props": ["flipped", "direction"],
         "outcome": "codemod",
         "v12Doc": "React OverflowMenu composition",
         "note": "Becomes menuAlignment: bottom-end where flipped was set, top-* for direction=\"top\"; the default bottom-start is left implicit.",
@@ -92,20 +96,14 @@
         "codemod": "v12-overflowmenu"
       },
       {
-        "components": [
-          "OverflowMenu"
-        ],
-        "props": [
-          "className"
-        ],
+        "components": ["OverflowMenu"],
+        "props": ["className"],
         "outcome": "no-change",
         "v12Doc": "React OverflowMenu composition",
         "note": "className now applies to the menu container, not the trigger button. Check styles that target it."
       },
       {
-        "components": [
-          "OverflowMenu"
-        ],
+        "components": ["OverflowMenu"],
         "props": [
           "autoAlign",
           "defaultOpen",
@@ -119,9 +117,7 @@
         "codemod": "v12-overflowmenu"
       },
       {
-        "components": [
-          "OverflowMenu"
-        ],
+        "components": ["OverflowMenu"],
         "props": [
           "focusTrap",
           "iconClass",
@@ -155,12 +151,8 @@
         "testImpact": "markup"
       },
       {
-        "components": [
-          "StructuredListWrapper"
-        ],
-        "props": [
-          "selection"
-        ],
+        "components": ["StructuredListWrapper"],
+        "props": ["selection"],
         "symbol": "StructuredListRow",
         "component": "StructuredList",
         "outcome": "codemod",
@@ -181,22 +173,15 @@
     "values": [
       {
         "components": "*",
-        "props": [
-          "align",
-          "tooltipAlignment"
-        ],
+        "props": ["align", "tooltipAlignment"],
         "pattern": "^(top|bottom|left|right)-(left|right|top|bottom)$",
         "outcome": "codemod",
         "codemod": "v12-deprecated-props",
         "note": "Deprecated alignment value, replaced with the logical form (top-left to top-start, …)."
       },
       {
-        "components": [
-          "Callout"
-        ],
-        "props": [
-          "kind"
-        ],
+        "components": ["Callout"],
+        "props": ["kind"],
         "pattern": "^(error|success)$",
         "outcome": "codemod",
         "codemod": "v12-deprecated-props",
@@ -205,18 +190,14 @@
     ],
     "elements": [
       {
-        "components": [
-          "OverflowMenuItem"
-        ],
+        "components": ["OverflowMenuItem"],
         "outcome": "codemod",
         "codemod": "v12-overflowmenu",
         "v12Doc": "React OverflowMenu composition",
         "note": "Becomes MenuItem: itemText to label, isDelete to kind=\"danger\", hasDivider to a MenuItemDivider, wrapperClassName merged into className; other props kept."
       },
       {
-        "components": [
-          "OverflowMenu"
-        ],
+        "components": ["OverflowMenu"],
         "outcome": "no-change",
         "v12Doc": [
           "React OverflowMenu composition",
@@ -226,32 +207,21 @@
         ],
         "note": "Menu-based markup; autoAlign defaults to true; fixed-position floating styles; rounded menu.",
         "testImpact": "markup",
-        "testPatterns": [
-          "cds--overflow-menu-options",
-          "cds--overflow-menu__"
-        ],
+        "testPatterns": ["cds--overflow-menu-options", "cds--overflow-menu__"],
         "testReason": "Targets v11 OverflowMenu markup that the v12 Menu does not render.",
         "testSuggestion": "Open the menu, then query items by role and name (getByRole('menuitem', { name: 'Delete' })). v12 marks danger items with .cds--menu-item--danger and disabled ones with .cds--menu-item--disabled on that same <li>."
       },
       {
-        "components": [
-          "TableToolbarMenu",
-          "TableToolbarAction"
-        ],
+        "components": ["TableToolbarMenu", "TableToolbarAction"],
         "outcome": "no-change",
         "v12Doc": "React OverflowMenu composition",
         "note": "v12 keeps the v11 API: TableToolbarMenu passes iconDescription as the menu label, TableToolbarAction children become the item label and closeMenu is ignored. Markup changes: TableToolbarAction renders an <li>.",
         "testImpact": "markup"
       },
       {
-        "components": [
-          "Button"
-        ],
+        "components": ["Button"],
         "outcome": "no-change",
-        "v12Doc": [
-          "React Button structure",
-          "React Button radius"
-        ],
+        "v12Doc": ["React Button structure", "React Button radius"],
         "note": "No API change. Padding and label/icon gap follow the button size; content is centered; radius comes from CSS custom properties.",
         "testImpact": "visual"
       },
@@ -269,68 +239,50 @@
         "testImpact": "visual"
       },
       {
-        "components": [
-          "RadioTile"
-        ],
+        "components": ["RadioTile"],
         "outcome": "no-change",
         "v12Doc": "React tile radio icons",
         "note": "Uses RadioButton/RadioButtonChecked icons, shown in both states. Do not run enable-v12-tile-radio-icons: it only adds a FeatureFlags wrapper.",
         "testImpact": "markup",
-        "testPatterns": [
-          "CheckmarkFilled"
-        ],
+        "testPatterns": ["CheckmarkFilled"],
         "testReason": "The indicator icon changes from CheckmarkFilled to RadioButton/RadioButtonChecked (the .cds--tile__checkmark wrapper stays), and it shows in both states.",
         "testSuggestion": "Re-record the snapshot after checking its diff shows only the indicator icon change. Add an assertion that unselected tiles show an indicator too."
       },
       {
-        "components": [
-          "ClickableTile"
-        ],
+        "components": ["ClickableTile"],
         "outcome": "no-change",
         "v12Doc": "React tile default icons",
         "note": "Supplies an ArrowRight icon when there's no renderIcon; disabled tiles use Error.",
         "testImpact": "markup"
       },
       {
-        "components": [
-          "TextInput",
-          "PasswordInput"
-        ],
+        "components": ["TextInput", "PasswordInput"],
         "outcome": "no-change",
         "v12Doc": "Sass TextInput and PasswordInput layout and radius",
         "note": "No API change. Fixed 16px start padding; smaller, rounded password toggle.",
         "testImpact": "visual"
       },
       {
-        "components": [
-          "Search",
-          "ExpandableSearch"
-        ],
+        "components": ["Search", "ExpandableSearch"],
         "outcome": "no-change",
         "v12Doc": "Sass Search close button border radius and sizing",
         "note": "No API change. The close button is rounded and resized.",
         "testImpact": "visual"
       },
       {
-        "components": [
-          "Toggle"
-        ],
+        "components": ["Toggle"],
         "outcome": "no-change",
         "v12Doc": "React Toggle label spacing",
         "note": "No API change. Less space between label and control.",
         "testImpact": "visual"
       },
       {
-        "components": [
-          "NumberInput"
-        ],
+        "components": ["NumberInput"],
         "outcome": "no-change",
         "v12Doc": "React NumberInput spacing",
         "note": "No API change. New stepper spacing; the rule dividers are no longer rendered.",
         "testImpact": "markup",
-        "testPatterns": [
-          "number__rule-divider"
-        ],
+        "testPatterns": ["number__rule-divider"],
         "testReason": "Queries .cds--number__rule-divider, which v12 no longer renders.",
         "testSuggestion": "Drop the divider assertion; assert the stepper buttons by role instead."
       },
@@ -347,20 +299,14 @@
         "testImpact": "visual"
       },
       {
-        "components": [
-          "ProgressBar"
-        ],
+        "components": ["ProgressBar"],
         "outcome": "no-change",
         "v12Doc": "ProgressBar border radius",
         "note": "No API change. Rounded track and fill.",
         "testImpact": "visual"
       },
       {
-        "components": [
-          "Menu",
-          "MenuButton",
-          "ComboButton"
-        ],
+        "components": ["Menu", "MenuButton", "ComboButton"],
         "outcome": "no-change",
         "v12Doc": [
           "Sass Menu border radius",
@@ -411,17 +357,12 @@
         "testImpact": "none"
       },
       {
-        "components": [
-          "ToggletipButton"
-        ],
+        "components": ["ToggletipButton"],
         "outcome": "no-change",
         "v12Doc": "React Toggletip trigger description",
         "note": "No longer sets aria-describedby to the content while open.",
         "testImpact": "markup",
-        "testPatterns": [
-          "aria-describedby",
-          "toHaveAccessibleDescription"
-        ],
+        "testPatterns": ["aria-describedby", "toHaveAccessibleDescription"],
         "testReason": "Expects the trigger to be described by the toggletip content.",
         "testSuggestion": "Assert aria-expanded/aria-controls instead."
       },
@@ -438,17 +379,12 @@
     ],
     "imports": [
       {
-        "names": [
-          "preview__PageHeader",
-          "unstable__PageHeader"
-        ],
+        "names": ["preview__PageHeader", "unstable__PageHeader"],
         "outcome": "codemod",
         "v12Doc": "Deprecated PageHeader removed",
         "note": "Root becomes PageHeader; every other member Foo becomes PageHeaderFoo, as named imports. Props carry over.",
         "testImpact": "markup",
-        "testPatterns": [
-          "cds--page-header"
-        ],
+        "testPatterns": ["cds--page-header"],
         "codemod": "v12-page-header",
         "testReason": "Targets deprecated PageHeader markup (.cds--page-header without __next); the stable components render .cds--page-header__next elements.",
         "testSuggestion": "Query the header by role and text (getByRole(\"heading\", { name })), or target the stable markup (.cds--page-header__next) after checking the rendered DOM."
@@ -465,9 +401,7 @@
         "v12Doc": "React Pagination preview APIs",
         "note": "Use the stable Pagination; renderPageSelect replaces a PageSelector child.",
         "testImpact": "markup",
-        "testPatterns": [
-          "cds--unstable-pagination"
-        ],
+        "testPatterns": ["cds--unstable-pagination"],
         "testReason": "Targets .cds--unstable-pagination markup; the stable Pagination renders .cds--pagination with a different structure.",
         "testSuggestion": "Query the stable controls by role and name (the previous/next page buttons, the page select) instead of .cds--unstable-pagination; the stable root is .cds--pagination."
       }
@@ -503,10 +437,7 @@
         "v12Doc": "React label content and decorator placement",
         "note": "Decorators such as AILabel render outside the native label/legend.",
         "testImpact": "markup",
-        "testPatterns": [
-          "label .*ai-label",
-          "within\\(.*label"
-        ],
+        "testPatterns": ["label .*ai-label", "within\\(.*label"],
         "testReason": "Assumes the decorator (e.g. AILabel) is inside the label or legend; v12 renders it beside them.",
         "testSuggestion": "Find the decorator from the field's container or by its own role and name, not within the label (no within(label) or 'label .cds--ai-label')."
       },
@@ -567,18 +498,14 @@
   "styles": {
     "modules": [
       {
-        "modules": [
-          "scss/components/page-header/page-header"
-        ],
+        "modules": ["scss/components/page-header/page-header"],
         "outcome": "codemod",
         "v12Doc": "Sass deprecated PageHeader styles removed",
         "note": "Replaced with @use '<package>/scss/components/page-header', which emits the stable PageHeader styles; the page-header mixin call is removed.",
         "codemod": "v12-scss-modules"
       },
       {
-        "modules": [
-          "scss/components/pagination/unstable_pagination"
-        ],
+        "modules": ["scss/components/pagination/unstable_pagination"],
         "outcome": "codemod",
         "v12Doc": "React Pagination preview APIs",
         "note": "The @use and the unstable_pagination mixin call are removed; the stable pagination module covers it.",
@@ -588,10 +515,7 @@
     "selectors": [
       {
         "class": "^cds--btn$",
-        "properties": [
-          "^padding",
-          "^min-(inline-size|width)$"
-        ],
+        "properties": ["^padding", "^min-(inline-size|width)$"],
         "component": "Button",
         "outcome": "blocked",
         "v12Doc": "Sass Button structure",
@@ -610,12 +534,7 @@
       },
       {
         "class": "^cds--btn__icon$",
-        "properties": [
-          "^position$",
-          "^inset",
-          "^(left|right)$",
-          "^margin"
-        ],
+        "properties": ["^position$", "^inset", "^(left|right)$", "^margin"],
         "component": "Button",
         "outcome": "blocked",
         "v12Doc": "Sass Button structure",
@@ -634,9 +553,7 @@
       },
       {
         "class": "^cds--btn",
-        "properties": [
-          "radius"
-        ],
+        "properties": ["radius"],
         "component": "Button",
         "outcome": "no-change",
         "v12Doc": "Sass Button radius",
@@ -644,9 +561,7 @@
       },
       {
         "class": "^cds--tag",
-        "properties": [
-          "radius"
-        ],
+        "properties": ["radius"],
         "component": "Tag",
         "outcome": "blocked",
         "v12Doc": "Sass Tag border radius",
@@ -666,11 +581,7 @@
       },
       {
         "class": "^cds--(text-input|password-input)",
-        "properties": [
-          "^padding",
-          "radius",
-          "^inset"
-        ],
+        "properties": ["^padding", "radius", "^inset"],
         "component": "TextInput",
         "outcome": "no-change",
         "v12Doc": "Sass TextInput and PasswordInput layout and radius",
@@ -742,9 +653,7 @@
       },
       {
         "class": "^cds--structured-list",
-        "properties": [
-          "^(inline-size|width|padding)"
-        ],
+        "properties": ["^(inline-size|width|padding)"],
         "component": "StructuredList",
         "outcome": "no-change",
         "v12Doc": "Sass structured-list selection icons",
@@ -752,17 +661,273 @@
       },
       {
         "class": "^cds--tile",
-        "properties": [
-          "^padding",
-          "^visibility$",
-          "^display$",
-          "^opacity$"
-        ],
+        "properties": ["^padding", "^visibility$", "^display$", "^opacity$"],
         "component": "RadioTile",
         "outcome": "no-change",
         "v12Doc": "Sass tile radio icons",
         "note": "Radio tile icons are always visible and the tile reserves inline-end space for them. Check padding and icon visibility overrides."
       }
+    ],
+    "motion": [
+      {
+        "kind": "duration",
+        "outcome": "no-change",
+        "v12Doc": "Sass motion duration tokens",
+        "testImpact": "visual",
+        "note": "<token> changes from <v11> to <v12>. Nothing to change in the code; animations using it run at the new time."
+      },
+      {
+        "kind": "easing",
+        "outcome": "no-change",
+        "v12Doc": "Sass motion easing curves",
+        "testImpact": "visual",
+        "note": "The <token> curve changes from <v11> to <v12>. Nothing to change in the code."
+      },
+      {
+        "kind": "easings",
+        "outcome": "no-change",
+        "v12Doc": "Sass motion easing curves",
+        "testImpact": "visual",
+        "note": "The <token> curve changes from <v11> to <v12>. Nothing to change in the code.",
+        "noteAny": "Every curve in $easings changes in v12. Nothing to change in the code; review the transitions that read it."
+      }
     ]
+  },
+  "wc": {
+    "imports": [
+      {
+        "match": "^@carbon/web-components/es-custom(/|$)",
+        "outcome": "blocked",
+        "v12Doc": "Web Components v3 migration guide: The es-custom build is removed",
+        "reason": "The prebuilt es-custom bundle (every element under the cds-custom- prefix) is removed in v3. Which replacement fits depends on why the app needed a separate prefix.",
+        "remedies": [
+          {
+            "id": "custom-tag",
+            "text": "Register the components the app uses under tag names you choose (pass name to defineCustomElement), and update the markup to those tags."
+          },
+          {
+            "id": "prefixed-build",
+            "text": "Generate a prefixed build of the whole package with the create-prefixed-build binary and import from it."
+          },
+          {
+            "id": "scoped-registry",
+            "text": "Register Carbon in a scoped custom element registry, isolated from other versions on the page."
+          }
+        ]
+      },
+      {
+        "match": "^@carbon/web-components/(es|lib)/globals/decorators/carbon-element(\\.js)?$",
+        "outcome": "codemod",
+        "codemod": "wc-carbon-element-to-lit",
+        "v12Doc": "Web Components v3 migration guide: The carbonElement decorator is removed",
+        "note": "Becomes Lit's customElement (merged into an existing lit/decorators.js import). It doesn't keep carbonElement's protection against defining the same tag twice."
+      },
+      {
+        "match": "^@carbon/web-components/(es|lib)/components/page-header-deprecated(/|$)",
+        "outcome": "codemod",
+        "codemod": "v12-wc-imports",
+        "v12Doc": "Web Components deprecated PageHeader removed",
+        "note": "The import becomes the stable PageHeader barrel (components/page-header/index.js); the cds-page-header* markup is unchanged.",
+        "testImpact": "visual"
+      },
+      {
+        "match": "^@carbon/web-components/(es|lib)/components/[^/]+/next(/|$)",
+        "outcome": "codemod",
+        "codemod": "v12-wc-imports",
+        "v12Doc": "Web Components v3 migration guide: Form participation moves to ElementInternals",
+        "note": "The preview (next/) import becomes the component barrel; the stable component now has the preview behaviour."
+      }
+    ],
+    "classFile": {
+      "outcome": "codemod",
+      "codemod": "wc-add-barrel-imports",
+      "v12Doc": "Web Components v3 migration guide: What changes",
+      "note": "In v3 importing a class file registers nothing. A side-effect import becomes the component barrel; a value import keeps its binding and gets the barrel imported beside it."
+    },
+    "register": {
+      "outcome": "codemod",
+      "codemod": "v12-wc-register",
+      "v12Doc": "Web Components v3 migration guide: What changes",
+      "note": "Rendered here, but in v12 nothing the app imports registers it: registration is no longer transitive. Adds an import of <barrel>."
+    },
+    "elements": [
+      {
+        "pattern": "^cds-preview-(.+)$",
+        "outcome": "codemod",
+        "codemod": "v12-wc-preview-tags",
+        "v12Doc": "Web Components v3 migration guide: What changes when it becomes the default",
+        "note": "The preview tag becomes cds-$1, which now has the preview form behaviour (it is a real form control).",
+        "testImpact": "markup",
+        "testSuggestion": "Query the stable tag. Review form.elements counts, clicks on disabled controls, :disabled styles and wrapping <label> behaviour (see \"Check these in your app\")."
+      },
+      {
+        "tags": ["cds-overflow-menu-body", "cds-overflow-menu-item"],
+        "outcome": "blocked",
+        "v12Doc": "Web Components OverflowMenu composition",
+        "reason": "v12 cds-overflow-menu expects a direct cds-menu child; the cds-overflow-menu-body / cds-overflow-menu-item composition is deprecated and no longer builds the menu.",
+        "remedies": [
+          {
+            "id": "rewrite",
+            "text": "Rewrite the menu as <cds-menu> with <cds-menu-item label=\"…\"> items and <cds-menu-item-divider> (see the example in the doc). Item handlers move to the menu items."
+          }
+        ],
+        "testImpact": "markup",
+        "testSuggestion": "Query cds-menu-item by its label instead of cds-overflow-menu-item."
+      },
+      {
+        "tags": ["cds-clickable-tile"],
+        "outcome": "no-change",
+        "v12Doc": "Web Components tile default icons",
+        "note": "Renders ArrowRight when it has no icon (Error when disabled).",
+        "testImpact": "visual"
+      },
+      {
+        "tags": ["cds-radio-tile"],
+        "outcome": "no-change",
+        "v12Doc": "Web Components tile radio icons",
+        "note": "Shows an empty or checked radio icon in both states instead of CheckmarkFilled only when selected.",
+        "testImpact": "visual"
+      },
+      {
+        "tags": ["cds-toggle"],
+        "outcome": "no-change",
+        "v12Doc": "Web Components Toggle label spacing",
+        "note": "Less space between the label and the control.",
+        "testImpact": "visual"
+      },
+      {
+        "tags": [
+          "cds-tag",
+          "cds-dismissible-tag",
+          "cds-selectable-tag",
+          "cds-operational-tag",
+          "cds-tag-skeleton"
+        ],
+        "outcome": "no-change",
+        "v12Doc": "Web Components Tag border radius",
+        "note": "Size-based corner radii instead of pills.",
+        "testImpact": "visual"
+      },
+      {
+        "tags": ["cds-number-input"],
+        "outcome": "no-change",
+        "v12Doc": "Web Components NumberInput spacing",
+        "note": "New stepper and input spacing; the rule dividers between the stepper buttons are gone (.cds--number__rule-divider).",
+        "testImpact": "visual"
+      },
+      {
+        "tags": ["cds-button"],
+        "outcome": "no-change",
+        "v12Doc": [
+          "Web Components Button structure",
+          "Web Components Button radius"
+        ],
+        "note": "Size-based padding and label/icon spacing; radius from CSS custom properties.",
+        "testImpact": "visual"
+      },
+      {
+        "tags": ["cds-tearsheet-header-content"],
+        "outcome": "no-change",
+        "v12Doc": "Web Components Tearsheet header layout",
+        "note": "Fixed md close button and sm AI label; no collapse-aware sizing.",
+        "testImpact": "visual"
+      },
+      {
+        "tags": [
+          "cds-popover",
+          "cds-tooltip",
+          "cds-definition-tooltip",
+          "cds-toggletip",
+          "cds-ai-label",
+          "cds-icon-button",
+          "cds-copy-button",
+          "cds-overflow-menu",
+          "cds-dropdown",
+          "cds-combo-box",
+          "cds-multi-select",
+          "cds-truncated-text",
+          "cds-icon-indicator",
+          "cds-shape-indicator"
+        ],
+        "outcome": "no-change",
+        "v12Doc": [
+          "Web Components autoalign default",
+          "Web Components dynamic floating styles"
+        ],
+        "note": "autoalign defaults to true (set autoalign=\"false\" to keep a fixed placement).",
+        "testImpact": "none",
+        "unlessAttribute": "autoalign"
+      }
+    ],
+    "attributes": [
+      {
+        "tags": ["cds-popover", "cds-tooltip", "cds-toggletip"],
+        "attribute": "caret",
+        "outcome": "no-change",
+        "v12Doc": "Popover Caret",
+        "note": "Deprecated: v12 removes the caret and forces it off.",
+        "testImpact": "visual"
+      }
+    ],
+    "featureFlags": {
+      "on": {
+        "outcome": "no-change",
+        "v12Doc": "Web Components v3 migration guide: What changes",
+        "note": "Every enable-v12-* flag is on by default in v12, so this attribute no longer changes anything. Safe to remove when convenient."
+      },
+      "off": {
+        "outcome": "blocked",
+        "v12Doc": "Web Components v3 migration guide: What changes",
+        "reason": "Set to false: this subtree opts out of a v12 behaviour that is now the default. Whether to keep the opt-out is a product decision.",
+        "remedies": [
+          {
+            "id": "remove",
+            "text": "Remove the attribute and take the v12 behaviour."
+          },
+          {
+            "id": "keep",
+            "text": "Keep the opt-out for now.",
+            "noop": true
+          }
+        ]
+      }
+    },
+    "detectors": [
+      {
+        "detector": "custom-elements-json",
+        "symbol": "custom-elements.json",
+        "outcome": "blocked",
+        "v12Doc": "Web Components `custom-elements.json` format",
+        "reason": "The manifest is now a standard Custom Elements Manifest: code that reads it must move from the top-level tags list to modules[].declarations[] (tagName, members, lowercase attribute names, { text } types).",
+        "remedies": [
+          {
+            "id": "rewrite",
+            "text": "Rewrite the manifest reading as in the doc: manifest.modules.flatMap((m) => m.declarations ?? []).find((d) => d.tagName === …)."
+          }
+        ]
+      },
+      {
+        "detector": "formdata-listener",
+        "symbol": "formdata",
+        "outcome": "blocked",
+        "v12Doc": "Web Components v3 migration guide: If you built a workaround, remove it",
+        "reason": "Carbon form controls now submit themselves through ElementInternals. A formdata listener that appends Carbon values by hand submits them twice.",
+        "remedies": [
+          {
+            "id": "remove-workaround",
+            "text": "Remove the manual collection of Carbon values and rely on new FormData(form)."
+          },
+          {
+            "id": "keep",
+            "text": "Keep it: the listener handles values other than Carbon controls.",
+            "noop": true
+          }
+        ]
+      }
+    ],
+    "testEnv": {
+      "v12Doc": "Web Components v3 migration guide: Form participation moves to ElementInternals",
+      "reason": "v12 form controls are form-associated: they call ElementInternals form methods (setFormValue, setValidity, …) while upgrading. jsdom implements attachInternals() but none of those methods, so the element throws during upgrade and stays inert in tests (its properties read undefined). Carbon's docs don't cover this yet."
+    }
   }
 }

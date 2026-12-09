@@ -1,0 +1,13 @@
+diff --git a/src/story.ts b/src/story.ts
+index d0c302a..f4e3915 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -5,7 +5,7 @@ import {
+   DROPDOWN_DIRECTION,
+   SELECTION_FEEDBACK_OPTION,
+ } from '@carbon/web-components/es/components/multi-select/multi-select.js';
+-import '@carbon/web-components/es/components/multi-select/multi-select-item.js';
++import '@carbon/web-components/es/components/multi-select/index.js';
+ import '@carbon/web-components/es/components/layer/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ import '@carbon/web-components/es/components/button/index.js';

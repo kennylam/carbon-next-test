@@ -1,0 +1,13 @@
+diff --git a/src/story.ts b/src/story.ts
+index 8a0f838..aa8d700 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,7 +1,6 @@
+ import { html, render } from 'lit';
+ import { ifDefined } from 'lit/directives/if-defined.js';
+-import '@carbon/web-components/es/components/fluid-search/fluid-search.js';
+-import '@carbon/web-components/es/components/fluid-search/fluid-search-skeleton.js';
++import '@carbon/web-components/es/components/fluid-search/index.js';
+ 
+ const args = {
+   autoComplete: 'off',

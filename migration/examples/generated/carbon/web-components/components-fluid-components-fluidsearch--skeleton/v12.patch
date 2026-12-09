@@ -1,0 +1,12 @@
+diff --git a/src/story.ts b/src/story.ts
+index 5a13d62..d6c0d57 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,6 +1,5 @@
+ import { html, render } from 'lit';
+-import '@carbon/web-components/es/components/fluid-search/fluid-search.js';
+-import '@carbon/web-components/es/components/fluid-search/fluid-search-skeleton.js';
++import '@carbon/web-components/es/components/fluid-search/index.js';
+ 
+ const Skeleton = {
+   args: {

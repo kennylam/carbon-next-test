@@ -1,0 +1,11 @@
+diff --git a/src/story.ts b/src/story.ts
+index 9832e89..6638f4c 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,5 +1,5 @@
+ import { html, render } from 'lit';
+-import '@carbon/web-components/es/components/ai-skeleton/ai-skeleton-icon.js';
++import '@carbon/web-components/es/components/ai-skeleton/index.js';
+ 
+ const AISkeletonIcon = {
+   args: {},

@@ -1,6 +1,7 @@
 /**
- * Minimal SCSS/CSS scanner: module loads (@use/@forward/@import), @include
- * calls and style rules with their declarations. Enough to find what a v11
+ * Minimal SCSS/CSS scanner: module loads (@use/@forward/@import, with the
+ * variables a `with (…)` configures), @include calls, style rules with their
+ * declarations, and uses of Carbon motion tokens. Enough to find what a v11
  * app loads from Carbon and which Carbon classes it overrides. Not a full
  * Sass parser: no control flow or placeholder evaluation.
  */
@@ -36,8 +37,9 @@ const lineAt = (code, index) => code.slice(0, index).split('\n').length;
  * @param {string} code
  * @param {{prefix?: string}} [options]
  * @returns {{
- *   loads: {kind, url, namespace, line}[],
+ *   loads: {kind, url, namespace, line, config: {name, line}[]}[],
  *   includes: {name, line}[],
+ *   motion: {kind: 'duration'|'easing'|'easings', token, curve?, mode?, line}[],
  *   rules: {selector, carbonClasses: string[], declarations: {property, value, line}[], line}[],
  * }}
  */
@@ -46,10 +48,19 @@ export function scanScss(code, { prefix = 'cds' } = {}) {
   const loads = [];
   const includes = [];
   const rules = [];
+  const motion = [];
 
   for (const m of src.matchAll(/@(use|forward|import)\s+([^;]+);/g)) {
     const kind = m[1];
     const body = code.slice(m.index, m.index + m[0].length);
+    const withAt = body.search(/\bwith\s*\(/);
+    const config =
+      withAt === -1
+        ? []
+        : [...body.slice(withAt).matchAll(/\$([\w-]+)\s*:/g)].map((v) => ({
+            name: v[1],
+            line: lineAt(src, m.index + withAt + v.index),
+          }));
     for (const u of body.matchAll(/["']([^"']+)["']/g)) {
       const url = u[1];
       const ns = /\bas\s+([\w-]+|\*)/.exec(body)?.[1];
@@ -66,6 +77,7 @@ export function scanScss(code, { prefix = 'cds' } = {}) {
                 .replace(/\.s?css$/, ''))
             : null,
         line: lineAt(src, m.index),
+        config,
       });
       if (kind !== 'import') break;
     }
@@ -126,7 +138,40 @@ export function scanScss(code, { prefix = 'cds' } = {}) {
       start = i + 1;
     }
   }
-  return { loads, includes, rules };
+
+  // Motion tokens, with or without a module namespace (motion.$duration-…).
+  for (const m of src.matchAll(
+    /(?<![\w-])(?:[\w-]+\.)?\$((?:duration-)?(?:fast|moderate|slow)-\d+)(?![\w-])/g
+  ))
+    if (!/^\s*:/.test(src.slice(m.index + m[0].length)))
+      motion.push({
+        kind: 'duration',
+        token: m[1],
+        line: lineAt(src, m.index),
+      });
+  for (const m of src.matchAll(
+    /(?<![\w-])(?:[\w-]+\.)?motion\(\s*['"]?(standard|entrance|exit)['"]?\s*,\s*['"]?(productive|expressive)['"]?\s*\)/g
+  ))
+    motion.push({
+      kind: 'easing',
+      token: `motion(${m[1]}, ${m[2]})`,
+      curve: m[1],
+      mode: m[2],
+      line: lineAt(src, m.index),
+    });
+  for (const m of src.matchAll(/(?<![\w-])(?:[\w-]+\.)?\$easings(?![\w-])/g)) {
+    const get =
+      /^\s*,\s*['"]?(standard|entrance|exit)['"]?\s*,\s*['"]?(productive|expressive)['"]?/.exec(
+        src.slice(m.index + m[0].length)
+      );
+    motion.push({
+      kind: 'easings',
+      token: '$easings',
+      ...(get ? { curve: get[1], mode: get[2] } : {}),
+      line: lineAt(src, m.index),
+    });
+  }
+  return { loads, includes, rules, motion };
 }
 
 function resolveSelector(selector, parent) {

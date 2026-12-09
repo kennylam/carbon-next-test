@@ -1,0 +1,26 @@
+diff --git a/src/story.ts b/src/story.ts
+index 61e2e9c..2b17f0e 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,18 +1,15 @@
+ import { html, render } from 'lit';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker-input.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker-input-skeleton.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/calendar-renderer.js';
++import '@carbon/web-components/es/components/date-picker/index.js';
+ import '@carbon/web-components/es/components/layer/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ 
+ const Skeleton = {
+   args: { hideLabel: false, range: true },
+   render: ({ hideLabel, range }) => html`
+-    <cds-preview-date-picker-input-skeleton
++    <cds-date-picker-input-skeleton
+       ?hide-label="${hideLabel}"
+       ?range="${range}">
+-    </cds-preview-date-picker-input-skeleton>
++    </cds-date-picker-input-skeleton>
+   `,
+ };
+ 

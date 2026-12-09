@@ -1,0 +1,28 @@
+diff --git a/package.json b/package.json
+index 0de9450..d8eabf6 100644
+--- a/package.json
++++ b/package.json
+@@ -6,7 +6,7 @@
+     "build": "tsc --noEmit && vite build"
+   },
+   "dependencies": {
+-    "@carbon/styles": "latest"
++    "@carbon/styles": "v12-beta"
+   },
+   "devDependencies": {
+     "sass": "1.93.2",
+diff --git a/src/index.scss b/src/index.scss
+index ad0464c..2926d58 100644
+--- a/src/index.scss
++++ b/src/index.scss
+@@ -9,9 +9,7 @@
+ @use '@carbon/styles/scss/reset';
+ @use '@carbon/styles/scss/motion' as *;
+ @use '@carbon/styles/scss/components/button';
+-@use '@carbon/styles/scss/components/page-header/page-header';
+-
+-@include page-header.page-header;
++@use '@carbon/styles/scss/components/page-header';
+ 
+ .drawer {
+   transition: transform $duration-moderate-02 motion(entrance, productive);

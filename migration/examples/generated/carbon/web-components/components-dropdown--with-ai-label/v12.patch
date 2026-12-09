@@ -1,0 +1,14 @@
+diff --git a/src/story.ts b/src/story.ts
+index 4276014..8e97888 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -5,8 +5,7 @@ import { iconLoader } from '@carbon/web-components/es/globals/internal/icon-load
+ import View16 from '@carbon/icons/es/view/16.js';
+ import FolderOpen16 from '@carbon/icons/es/folder--open/16.js';
+ import Folders16 from '@carbon/icons/es/folders/16.js';
+-import '@carbon/web-components/es/components/dropdown/dropdown-item.js';
+-import '@carbon/web-components/es/components/dropdown/dropdown-skeleton.js';
++import '@carbon/web-components/es/components/dropdown/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ import '@carbon/web-components/es/components/toggle-tip/index.js';
+ import '@carbon/web-components/es/components/link/index.js';

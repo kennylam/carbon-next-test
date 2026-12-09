@@ -1,0 +1,20 @@
+diff --git a/src/story.ts b/src/story.ts
+index d702399..0e1ca8f 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -4,12 +4,12 @@ import '@carbon/web-components/es/components/fluid-select/index.js';
+ import View16 from '@carbon/icons/es/view/16.js';
+ import FolderOpen16 from '@carbon/icons/es/folder--open/16.js';
+ import Folders16 from '@carbon/icons/es/folders/16.js';
+-import '@carbon/web-components/es/components/form/form-item.js';
++import '@carbon/web-components/es/components/form/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ import '@carbon/web-components/es/components/icon-button/index.js';
+ import { iconLoader } from '@carbon/web-components/es/globals/internal/icon-loader.js';
+-import '@carbon/web-components/es/components/select/select-item.js';
+-import '@carbon/web-components/es/components/toggle-tip/toggletip.js';
++import '@carbon/web-components/es/components/select/index.js';
++import '@carbon/web-components/es/components/toggle-tip/index.js';
+ 
+ const content = html`
+   <div slot="body-text">

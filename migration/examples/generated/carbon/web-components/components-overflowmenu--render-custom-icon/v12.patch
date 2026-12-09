@@ -1,0 +1,14 @@
+diff --git a/src/story.ts b/src/story.ts
+index 98b50e6..232672c 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,8 +1,7 @@
+ import { html, render } from 'lit';
+ import { enabled } from '@carbon/feature-flags';
+ import { OVERFLOW_MENU_SIZE } from '@carbon/web-components/es/components/overflow-menu/overflow-menu.js';
+-import '@carbon/web-components/es/components/overflow-menu/overflow-menu-body.js';
+-import '@carbon/web-components/es/components/overflow-menu/overflow-menu-item.js';
++import '@carbon/web-components/es/components/overflow-menu/index.js';
+ import '@carbon/web-components/es/components/menu/index.js';
+ import { prefix } from '@carbon/web-components/es/globals/settings.js';
+ import Filter16 from '@carbon/icons/es/filter/16.js';

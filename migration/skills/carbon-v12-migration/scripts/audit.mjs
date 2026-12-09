@@ -24,6 +24,7 @@ import {
 import { JS_EXT, listSourceFiles, resolveRelative } from './lib/files.mjs';
 import { isTestFile, loadTypeScript, scanJs } from './lib/js.mjs';
 import { scanScss } from './lib/scss.mjs';
+import { auditWebComponents } from './lib/wc-audit.mjs';
 
 const require = createRequire(import.meta.url);
 /** The transform's own table decides what it covers. */
@@ -98,6 +99,11 @@ export async function audit(targetDir, { components, paths } = {}) {
   const reactDiff = data.diff.react;
   const removedExports = new Set(reactDiff.exports?.removed ?? []);
   const removedModules = removedScssModules(data);
+  const scssConfig = {
+    v11: new Set(data.api.v11.styles.scssConfig ?? []),
+    v12: new Set(data.api.v12.styles.scssConfig ?? []),
+  };
+  const motionValues = data.diff.motion.motionValues ?? {};
 
   const files = listSourceFiles(root);
   const fileSet = new Set(files);
@@ -351,8 +357,27 @@ export async function audit(targetDir, { components, paths } = {}) {
   function auditStyles(file, scan) {
     for (const load of scan.loads) {
       const url = load.url.replace(/^~/, '');
-      const pkg = STYLE_PACKAGES.find((p) => url.startsWith(`${p}/`));
+      const pkg = STYLE_PACKAGES.find(
+        (p) => url === p || url.startsWith(`${p}/`)
+      );
       if (!pkg) continue;
+      // with (…): still configurable in v12, or gone.
+      for (const v of load.config ?? []) {
+        const rule = scssConfig.v12.has(v.name)
+          ? rules.defaults.scssConfig
+          : scssConfig.v11.has(v.name)
+            ? rules.defaults.removedScssConfig
+            : null;
+        if (rule)
+          add(
+            file,
+            v.line,
+            `scss-config:$` + v.name,
+            pascal(url.split('/').pop().replace(/^_/, '')),
+            rule
+          );
+      }
+      if (url === pkg) continue;
       const sub = url
         .slice(pkg.length + 1)
         .replace(/\/_([^/]+)$/, '/$1')
@@ -365,6 +390,50 @@ export async function audit(targetDir, { components, paths } = {}) {
         ...rule,
         note: rule.note?.replace('<package>', pkg),
       });
+    }
+
+    // Motion tokens whose values change, when the file loads Carbon motion.
+    const loadsMotion = scan.loads.some((l) =>
+      /^@carbon\/(motion(\/|$)|(styles|react)(\/scss\/_?motion(\.scss)?)?$)/.test(
+        l.url.replace(/^~/, '')
+      )
+    );
+    for (const use of loadsMotion ? scan.motion : []) {
+      const camel = use.token.replace(/-(\w)/g, (_, c) => c.toUpperCase());
+      const change =
+        use.kind === 'duration'
+          ? motionValues.durations?.[camel]
+          : use.curve
+            ? motionValues.easings?.[`${use.curve}.${use.mode}`]
+            : null;
+      if (use.kind !== 'easings' && !change) continue;
+      const rule = rules.styles.motion.find((r) => r.kind === use.kind);
+      const fill = (s) =>
+        s
+          ?.replaceAll(
+            '<token>',
+            use.curve
+              ? `${use.curve}/${use.mode}`
+              : use.kind === 'duration'
+                ? '$' + use.token
+                : use.token
+          )
+          .replaceAll('<v11>', change?.v11)
+          .replaceAll('<v12>', change?.v12);
+      add(
+        file,
+        use.line,
+        use.kind === 'duration'
+          ? 'token:$' + use.token
+          : use.kind === 'easings'
+            ? 'token:$easings'
+            : use.token,
+        'Motion',
+        {
+          ...rule,
+          note: fill(change || !rule.noteAny ? rule.note : rule.noteAny),
+        }
+      );
     }
 
     for (const block of scan.rules) {
@@ -421,6 +490,14 @@ export async function audit(targetDir, { components, paths } = {}) {
     }
   }
 
+  const wc = auditWebComponents({
+    files: files.filter((f) => !scans.has(f) || !isTestFile(f)),
+    scans,
+    read,
+    data,
+    add,
+  });
+
   let list = [...findings.values()];
   if (components?.length) {
     const wanted = new Set(components.map((c) => c.toLowerCase()));
@@ -443,13 +520,28 @@ export async function audit(targetDir, { components, paths } = {}) {
     delete f.identifiers;
   }
 
+  const testInfo = detectTests(root, tests);
+  // Test-environment fixes: jsdom has attachInternals() but none of the form
+  // methods v12's form-associated Web Components call while upgrading.
+  const testEnvFixes = [];
+  if (wc?.formControls.length && testInfo.environment === 'jsdom')
+    testEnvFixes.push({
+      kind: 'element-internals',
+      setupFile: testInfo.setupFile,
+      config: testInfo.config,
+      components: wc.formControls,
+      v12Doc: data.rules.wc.testEnv.v12Doc,
+      reason: data.rules.wc.testEnv.reason,
+    });
+
   return {
     target: root,
     scope: components?.length ? components : 'all',
     paths: under,
     prefix,
     files: files.length,
-    tests: detectTests(root, tests),
+    tests: testInfo,
+    testEnvFixes,
     findings: list.sort(
       (a, b) =>
         a.file.localeCompare(b.file) ||
@@ -475,9 +567,64 @@ function detectTests(root, tests) {
     '@playwright/test',
     'cypress',
   ].filter((r) => r in deps);
+  // Test environment and setup file, from the Vitest/Jest config.
+  let environment = null;
+  let setupFile = null;
+  let config = null;
+  const configs = fs
+    .readdirSync(root)
+    .filter((f) => /^(vite|vitest|jest)\.config\.[cm]?[jt]s$/.test(f))
+    .sort(
+      (a, b) =>
+        (a.startsWith('vite.') ? 1 : 0) - (b.startsWith('vite.') ? 1 : 0)
+    );
+  for (const f of configs) {
+    const text = fs.readFileSync(path.join(root, f), 'utf8');
+    const env =
+      /\b(?:test)?[eE]nvironment\s*:\s*['"](?:jest-environment-)?(jsdom|happy-dom|node)['"]/.exec(
+        text
+      )?.[1];
+    const setup = /\bsetupFiles(?:AfterEnv)?\s*:\s*\[?\s*['"]([^'"]+)['"]/.exec(
+      text
+    )?.[1];
+    if (env || setup) {
+      config ??= f;
+      environment ??= env ?? null;
+      setupFile ??= setup ?? null;
+    }
+  }
+  if (pkg.jest) {
+    config ??= 'package.json';
+    environment ??= /jsdom/.test(pkg.jest.testEnvironment ?? '')
+      ? 'jsdom'
+      : null;
+    setupFile ??=
+      [
+        ...(pkg.jest.setupFilesAfterEnv ?? []),
+        ...(pkg.jest.setupFiles ?? []),
+      ][0] ?? null;
+  }
+  if (
+    !environment &&
+    tests.some((t) =>
+      /@(vitest|jest)-environment\s+jsdom/.test(
+        fs.readFileSync(path.join(root, t.file), 'utf8')
+      )
+    )
+  )
+    environment = 'jsdom';
+  if (setupFile) {
+    setupFile = path.posix.normalize(
+      setupFile.replace(/^<rootDir>\//, '').replace(/^\.\//, '')
+    );
+    if (!fs.existsSync(path.join(root, setupFile))) setupFile = null;
+  }
   return {
     script: pkg.scripts?.test ?? null,
     runners: runner,
+    environment,
+    setupFile,
+    config,
     files: tests.map((t) => t.file),
     count: tests.reduce((n, t) => n + t.scan.tests.length, 0),
   };

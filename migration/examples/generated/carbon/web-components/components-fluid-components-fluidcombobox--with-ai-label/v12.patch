@@ -1,0 +1,18 @@
+diff --git a/src/story.ts b/src/story.ts
+index ca70de6..8baaa85 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -4,11 +4,11 @@ import '@carbon/web-components/es/components/fluid-combo-box/index.js';
+ import View16 from '@carbon/icons/es/view/16.js';
+ import FolderOpen16 from '@carbon/icons/es/folder--open/16.js';
+ import Folders16 from '@carbon/icons/es/folders/16.js';
+-import '@carbon/web-components/es/components/combo-box/combo-box-item.js';
++import '@carbon/web-components/es/components/combo-box/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ import '@carbon/web-components/es/components/icon-button/index.js';
+ import { iconLoader } from '@carbon/web-components/es/globals/internal/icon-loader.js';
+-import '@carbon/web-components/es/components/toggle-tip/toggletip.js';
++import '@carbon/web-components/es/components/toggle-tip/index.js';
+ 
+ const content = html`
+   <div slot="body-text">

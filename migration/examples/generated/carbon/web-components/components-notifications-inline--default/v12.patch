@@ -1,0 +1,13 @@
+diff --git a/src/story.ts b/src/story.ts
+index 5e333f8..e9be733 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -2,6 +2,8 @@ import { html, render } from 'lit';
+ import { ifDefined } from 'lit/directives/if-defined.js';
+ import { NOTIFICATION_KIND } from '@carbon/web-components/es/components/notification/inline-notification.js';
+ 
++import '@carbon/web-components/es/components/notification/index.js';
++
+ const noop = () => {};
+ 
+ const args = {

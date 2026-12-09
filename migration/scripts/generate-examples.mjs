@@ -229,9 +229,19 @@ async function writeStackBlitzExample(
     repoDir: source.repoDir,
     names,
   });
-  if (resolved.unresolved.length)
+  const unresolved = [];
+  for (const name of resolved.unresolved) {
+    const pin = source.notResolvedByCarbon?.[name];
+    if (!pin) {
+      unresolved.push(name);
+      continue;
+    }
+    resolved.versions[name] = pin.version;
+    resolved.from[name] = `sources.mjs notResolvedByCarbon (${pin.reason})`;
+  }
+  if (unresolved.length)
     throw new Error(
-      `not resolved by Carbon at ${gitTag}: ${resolved.unresolved.join(', ')}`
+      `not resolved by Carbon at ${gitTag}: ${unresolved.join(', ')}`
     );
   pinDependencies(pkg, resolved.versions);
   Object.assign(dependencies.versions, resolved.versions);

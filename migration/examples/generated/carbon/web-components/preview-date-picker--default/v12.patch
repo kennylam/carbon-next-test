@@ -1,0 +1,58 @@
+diff --git a/src/story.ts b/src/story.ts
+index 992b52a..284a430 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,9 +1,6 @@
+ import { html, render } from 'lit';
+ import { INPUT_SIZE } from '@carbon/web-components/es/components/date-picker/defs.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker-input.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker-input-skeleton.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/calendar-renderer.js';
++import '@carbon/web-components/es/components/date-picker/index.js';
+ import '@carbon/web-components/es/components/layer/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ 
+@@ -46,14 +43,14 @@ const Default = {
+     warnText,
+   }) => {
+     return html`
+-      <cds-preview-date-picker
++      <cds-date-picker
+         date-format="${dateFormat}"
+         ?disabled="${disabled}"
+         locale="${locale}"
+         max-date="${maxDate}"
+         min-date="${minDate}"
+         ?readonly="${readonly}">
+-        <cds-preview-date-picker-input
++        <cds-date-picker-input
+           kind="${kind === 'range' ? 'from' : kind}"
+           label-text="Date Picker label"
+           placeholder="${placeholder}"
+@@ -62,10 +59,10 @@ const Default = {
+           invalid-text="${invalidText}"
+           ?warn="${warn}"
+           warn-text="${warnText}">
+-        </cds-preview-date-picker-input>
++        </cds-date-picker-input>
+         ${kind === 'range'
+           ? html`
+-              <cds-preview-date-picker-input
++              <cds-date-picker-input
+                 kind="to"
+                 label-text="End date"
+                 placeholder="${placeholder}"
+@@ -74,10 +71,10 @@ const Default = {
+                 invalid-text="${invalidText}"
+                 ?warn="${warn}"
+                 warn-text="${warnText}">
+-              </cds-preview-date-picker-input>
++              </cds-date-picker-input>
+             `
+           : null}
+-      </cds-preview-date-picker>
++      </cds-date-picker>
+     `;
+   },
+ };

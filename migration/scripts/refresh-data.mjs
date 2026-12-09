@@ -40,14 +40,16 @@ const cacheDir = path.join(migrationRoot, '.cache', 'data');
  *  js                export names
  *  scss              Sass modules a consumer can `@use`
  *  theme-tokens      token names from the white theme
+ *  scss-config       variables a consumer can configure (`$name: … !default`)
+ *  motion-values     duration and easing values
  */
 const PACKAGES = {
   '@carbon/react': ['react-components', 'scss'],
   '@carbon/web-components': ['custom-elements'],
-  '@carbon/styles': ['scss'],
+  '@carbon/styles': ['scss', 'scss-config'],
   '@carbon/themes': ['theme-tokens'],
   '@carbon/layout': ['js'],
-  '@carbon/motion': ['js'],
+  '@carbon/motion': ['js', 'motion-values'],
   '@carbon/type': ['js'],
   '@carbon/icons-react': ['js'],
 };
@@ -98,6 +100,10 @@ function readKind(dir, name, kind, prefix) {
       return evalInPrefix(prefix, THEME_TOKENS(name));
     case 'custom-elements':
       return customElements(dir);
+    case 'scss-config':
+      return { scssConfig: scssConfig(dir) };
+    case 'motion-values':
+      return evalInPrefix(prefix, MOTION_VALUES(name));
     default:
       throw new Error(`Unknown kind ${kind}`);
   }
@@ -163,6 +169,43 @@ const THEME_TOKENS = (name) => `
 const mod = await import(${JSON.stringify(name)});
 const theme = mod.white ?? mod.themes?.white;
 console.log(JSON.stringify({ exports: Object.keys(mod).filter((k) => k !== 'default').sort(), tokens: Object.keys(theme ?? {}).sort() }));
+`;
+
+/**
+ * Every `$name: … !default` in the package's Sass, including the ones in
+ * `@forward … with (…)` lists: the variables `@use … with (…)` can set.
+ * One set per package, not per module.
+ */
+function scssConfig(dir) {
+  const names = new Set();
+  const walk = (d) => {
+    for (const e of fsSync.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith('.scss')) {
+        const code = fsSync
+          .readFileSync(p, 'utf8')
+          .replace(/\/\*[^]*?\*\//g, '')
+          .replace(/\/\/.*$/gm, '');
+        for (const m of code.matchAll(
+          /\$([\w-]+)\s*:((?!\$[\w-]+\s*:)[^;])*?!default/g
+        ))
+          names.add(m[1]);
+      }
+    }
+  };
+  walk(path.join(dir, 'scss'));
+  return [...names].sort();
+}
+
+/** Duration tokens (`durationModerate02`, v10 aliases like `moderate02`) and easing curves. */
+const MOTION_VALUES = (name) => `
+const mod = await import(${JSON.stringify(name)});
+const m = mod.default ?? mod;
+const durations = {};
+for (const [k, v] of Object.entries(m))
+  if (typeof v === 'string' && /^(duration)?(fast|moderate|slow)\\d+$/i.test(k)) durations[k] = v;
+console.log(JSON.stringify({ motionValues: { durations, easings: m.easings ?? {} } }));
 `;
 
 const LIT_STATICS = new Set([
@@ -243,7 +286,24 @@ function customElements(dir) {
   } else {
     for (const tag of manifest.tags ?? []) add(tag.name, tag);
   }
+  // The manifest isn't the full list (v11's WCA manifest omits e.g.
+  // cds-button-skeleton). Elements are what the package registers; the
+  // manifest adds the detail. Registered but unlisted elements are marked, so
+  // their empty attribute lists aren't read as changes.
+  const registered = registeredTags(path.join(dir, 'es'));
+  for (const tag of registered)
+    elements[tag] ??= {
+      attributes: [],
+      properties: [],
+      events: [],
+      slots: [],
+      unlisted: true,
+    };
+  for (const tag of Object.keys(elements))
+    if (!registered.has(tag)) delete elements[tag];
   return {
+    esModules: esModules(path.join(dir, 'es')),
+    barrels: barrels(path.join(dir, 'es')),
     manifestFormat: Array.isArray(manifest.modules)
       ? 'custom-elements-manifest'
       : 'web-component-analyzer',
@@ -251,6 +311,98 @@ function customElements(dir) {
       Object.entries(elements).sort(([a], [b]) => a.localeCompare(b))
     ),
   };
+}
+
+/** Importable es/ files (no stories, maps or type declarations). */
+function esModules(esDir) {
+  const out = [];
+  const walk = (d) => {
+    for (const e of fsSync.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) {
+        if (!/^(__stories__|__tests__|stories|_virtual)$/.test(e.name)) walk(p);
+      } else if (e.name.endsWith('.js') && !/story|stories/.test(e.name))
+        out.push(path.relative(esDir, p).split(path.sep).join('/'));
+    }
+  };
+  walk(esDir);
+  return out.sort();
+}
+
+/**
+ * Which tags each component barrel (components/<name>/index.js) registers when
+ * imported: the classes it passes to defineCustomElement (v3), or the class
+ * files it imports, which register themselves (v2); plus whatever the barrels
+ * and class files it imports register in turn.
+ */
+function barrels(esDir) {
+  const tagOf = new Map(); // file -> tag it defines
+  const importsOf = new Map(); // file -> imported files
+  const read = (file) => {
+    if (importsOf.has(file)) return;
+    const p = path.join(esDir, file);
+    if (!fsSync.existsSync(p)) return importsOf.set(file, []);
+    const code = fsSync.readFileSync(p, 'utf8');
+    const tag =
+      /(?:carbonElement\(\s*|\bis\s*=\s*)[`'"]([a-z][a-z0-9]*-[a-z0-9-]+)[`'"]/.exec(
+        code
+      )?.[1];
+    if (tag) tagOf.set(file, tag);
+    const deps = [
+      ...code.matchAll(
+        /(?:^|\n)\s*import\s+(?:[^'";]*?\s+from\s+)?["']([^"']+)["']/g
+      ),
+    ]
+      .map((m) => m[1])
+      .filter((s) => s.startsWith('.'))
+      .map((s) =>
+        path.posix.normalize(path.posix.join(path.posix.dirname(file), s))
+      );
+    importsOf.set(file, deps);
+    deps.forEach(read);
+  };
+  const registers = (file, seen = new Set()) => {
+    if (seen.has(file)) return [];
+    seen.add(file);
+    return [
+      ...(tagOf.has(file) ? [tagOf.get(file)] : []),
+      ...(importsOf.get(file) ?? []).flatMap((d) => registers(d, seen)),
+    ];
+  };
+  const out = {};
+  // The package entry (es/index.js): what importing the package root registers.
+  if (fsSync.existsSync(path.join(esDir, 'index.js'))) {
+    read('index.js');
+    out['index.js'] = [...new Set(registers('index.js'))].sort();
+  }
+  const components = path.join(esDir, 'components');
+  for (const name of fsSync.readdirSync(components).sort()) {
+    const file = `components/${name}/index.js`;
+    if (!fsSync.existsSync(path.join(esDir, file))) continue;
+    read(file);
+    out[file] = [...new Set(registers(file))].sort();
+  }
+  return out;
+}
+
+/** Tags registered in es/: carbonElement(`tag`) / customElement('tag') (v2), this.is = `tag` (v3). */
+function registeredTags(esDir) {
+  const tags = new Set();
+  const walk = (d) => {
+    for (const e of fsSync.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith('.js'))
+        for (const m of fsSync
+          .readFileSync(p, 'utf8')
+          .matchAll(
+            /(?:(?:carbonElement|customElement)\(\s*|\bis\s*=\s*)[`'"]([a-z][a-z0-9]*-[a-z0-9-]+)[`'"]/g
+          ))
+          if (m[1].startsWith('cds-')) tags.add(m[1]);
+    }
+  };
+  walk(esDir);
+  return tags;
 }
 
 function diffList(before = [], after = []) {
@@ -264,7 +416,13 @@ function diffList(before = [], after = []) {
 
 function diffPackage(v11, v12) {
   const diff = { package: v11.package, from: v11.version, to: v12.version };
-  for (const field of ['exports', 'scssModules', 'tokens']) {
+  for (const field of [
+    'exports',
+    'scssModules',
+    'tokens',
+    'scssConfig',
+    'esModules',
+  ]) {
     if (v11[field] || v12[field])
       diff[field] = diffList(v11[field], v12[field]);
   }
@@ -294,6 +452,31 @@ function diffPackage(v11, v12) {
       if (Object.keys(entry).length) diff.components[name] = entry;
     }
   }
+  if (v11.motionValues || v12.motionValues) {
+    const changed = (a = {}, b = {}) =>
+      Object.fromEntries(
+        Object.keys(a)
+          .filter((k) => k in b && a[k] !== b[k])
+          .sort()
+          .map((k) => [k, { v11: a[k], v12: b[k] }])
+      );
+    const flat = (easings = {}) =>
+      Object.fromEntries(
+        Object.entries(easings).flatMap(([curve, modes]) =>
+          Object.entries(modes).map(([mode, v]) => [`${curve}.${mode}`, v])
+        )
+      );
+    diff.motionValues = {
+      durations: changed(
+        v11.motionValues?.durations,
+        v12.motionValues?.durations
+      ),
+      easings: changed(
+        flat(v11.motionValues?.easings),
+        flat(v12.motionValues?.easings)
+      ),
+    };
+  }
   if (v11.elements || v12.elements) {
     diff.elements = diffList(
       Object.keys(v11.elements ?? {}),
@@ -303,7 +486,7 @@ function diffPackage(v11, v12) {
     for (const tag of Object.keys(v11.elements ?? {})) {
       const before = v11.elements[tag];
       const after = v12.elements?.[tag];
-      if (!after) continue;
+      if (!after || before.unlisted || after.unlisted) continue;
       const entry = {};
       for (const field of ['attributes', 'properties', 'events', 'slots']) {
         const d = diffList(before[field], after[field]);
@@ -324,7 +507,13 @@ function diffPackage(v11, v12) {
 
 function summarize(diff) {
   const parts = [];
-  for (const field of ['exports', 'scssModules', 'tokens', 'elements']) {
+  for (const field of [
+    'exports',
+    'scssModules',
+    'tokens',
+    'scssConfig',
+    'elements',
+  ]) {
     if (diff[field])
       parts.push(
         `${field} -${diff[field].removed.length} +${diff[field].added.length}`
@@ -333,6 +522,10 @@ function summarize(diff) {
   if (diff.components)
     parts.push(
       `${Object.keys(diff.components).length} components with prop changes/deprecations`
+    );
+  if (diff.motionValues)
+    parts.push(
+      `motion values changed: ${Object.keys(diff.motionValues.durations).length} durations, ${Object.keys(diff.motionValues.easings).length} easings`
     );
   if (diff.elementChanges)
     parts.push(`${Object.keys(diff.elementChanges).length} elements changed`);

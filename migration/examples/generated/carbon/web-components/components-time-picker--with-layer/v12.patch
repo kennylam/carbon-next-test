@@ -1,0 +1,16 @@
+diff --git a/src/story.ts b/src/story.ts
+index 7155815..a7f9645 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,9 +1,7 @@
+ import { html, render } from 'lit';
+ import '@carbon/web-components/es/components/time-picker/index.js';
+-import '@carbon/web-components/es/components/form/form-item.js';
+-import '@carbon/web-components/es/components/time-picker/time-picker-select.js';
+-import '@carbon/web-components/es/components/select/select-item.js';
+-import '@carbon/web-components/es/components/time-picker/time-picker.js';
++import '@carbon/web-components/es/components/form/index.js';
++import '@carbon/web-components/es/components/select/index.js';
+ 
+ const WithLayer = {
+   render: () => html`

@@ -6,1353 +6,1369 @@
   },
   "gitTag": "v11.122.1",
   "index": "https://web-components.carbondesignsystem.com/stackblitz/index.json",
+  "dependencies": {
+    "versions": {
+      "lit": "3.3.3",
+      "lit-element": "4.2.2",
+      "sass": "1.93.2",
+      "vite": "8.3.8",
+      "vite-plugin-lit-css": "3.1.0"
+    },
+    "from": {
+      "lit": "v11.122.1 yarn.lock (packages/web-components ^3.1.0)",
+      "lit-element": "v11.122.1 yarn.lock (only locked version)",
+      "sass": "v11.122.1 yarn.lock (packages/web-components ^1.93.2)",
+      "vite": "v11.122.1 yarn.lock (packages/web-components ^8.0.0)",
+      "vite-plugin-lit-css": "sources.mjs notResolvedByCarbon (Carbon's StackBlitz export adds it (at latest) to load story Sass into Lit; Carbon's own Storybook uses @mordech/vite-lit-loader instead, so its lockfile has no version. Build tooling only. 3.1.0 was the current release on 2026-12-09; its peers accept Carbon's Vite 8 and Lit 3.)"
+    }
+  },
   "examples": {
     "components-accordion--controlled": {
-      "hash": "9bb80273aadf386d"
+      "hash": "8a629ab27d572ad2"
     },
     "components-accordion--default": {
-      "hash": "9d357c3b3d370d0c"
+      "hash": "7d844785f72f0fe0"
     },
     "components-accordion--skeleton": {
-      "hash": "a9f8fa7b60f15f81"
+      "hash": "36120bca7b1f385d"
     },
     "components-accordion--with-layer": {
-      "hash": "4a07a7187240d73e"
+      "hash": "d3b3922f7e310815"
     },
     "components-ai-label--default": {
-      "hash": "5c7f4f77b796ad0f"
+      "hash": "58fd0cdffe9ee4a2"
     },
     "components-ai-label--inline": {
-      "hash": "04b05b0ddfad74ff"
+      "hash": "5748744d5ea6fd2f"
     },
     "components-ai-label--inline-with-content": {
-      "hash": "d43aea03dbbe85cd"
+      "hash": "b5412a7a1202a9f7"
     },
     "components-breadcrumb--breadcrumb-with-overflow-menu": {
-      "hash": "d62316f3bd11e6ff"
+      "hash": "0ac7bc939160293a"
     },
     "components-breadcrumb--default": {
-      "hash": "5b3be03904a77f79"
+      "hash": "3d9c3e9ad16d4090"
     },
     "components-breadcrumb--skeleton": {
-      "hash": "758858299921f863"
+      "hash": "324be9aa6acb0e6a"
     },
     "components-button--danger": {
-      "hash": "2fa8fa9d50fb583c"
+      "hash": "9020de2b5f2148be"
     },
     "components-button--danger-ghost": {
-      "hash": "31e56f50eef49c86"
+      "hash": "6b7123d512518142"
     },
     "components-button--danger-tertiary": {
-      "hash": "68906847b9126745"
+      "hash": "6a654c8c388aff8d"
     },
     "components-button--default": {
-      "hash": "c7378fad4b65e23a"
+      "hash": "28892815e20d0888"
     },
     "components-button--ghost": {
-      "hash": "7ad019a23eca137d"
+      "hash": "6235819c069da963"
     },
     "components-button--icon-button": {
-      "hash": "a58bced19a578e87"
+      "hash": "f957c1e224b59d3d"
     },
     "components-button--icon-button-with-badge": {
-      "hash": "e7cc335808fc8108"
+      "hash": "9c111e61fa8d8627"
     },
     "components-button--radius": {
-      "hash": "3f383e8b01d59a53"
+      "hash": "f179787ceb13e40f"
     },
     "components-button--secondary": {
-      "hash": "ea03d992f74b7d42"
+      "hash": "22998e5fc42f1bf8"
     },
     "components-button--set-of-buttons": {
-      "hash": "732e0322270ad6cd"
+      "hash": "476f60dce971e5ac"
     },
     "components-button--skeleton": {
-      "hash": "4196730eca09daf1"
+      "hash": "29512d028235717b"
     },
     "components-button--tertiary": {
-      "hash": "10efc32f76a6b0ef"
+      "hash": "255913c91ad15eef"
     },
     "components-checkbox--default": {
-      "hash": "7b5a16ff92954d04"
+      "hash": "61fc2d9ae1f01bf5"
     },
     "components-checkbox--horizontal": {
-      "hash": "98a2e5459f8c4d80"
+      "hash": "805f927b63dd9d07"
     },
     "components-checkbox--single": {
-      "hash": "2d2daeea1de77f0c"
+      "hash": "dbe9b4729adbbc79"
     },
     "components-checkbox--skeleton": {
-      "hash": "b7e3d6f2b2816bf2"
+      "hash": "32681d413c7258cc"
     },
     "components-checkbox--with-ai-label": {
-      "hash": "0e483ab8525bcb88"
+      "hash": "51199bf3c817eb02"
     },
     "components-code-snippet--inline": {
-      "hash": "458cac36efd3ff22"
+      "hash": "70bc5e17b4b20f19"
     },
     "components-code-snippet--inline-with-layer": {
-      "hash": "11ad7689cfd3bc42"
+      "hash": "f107c339cdc6d0df"
     },
     "components-code-snippet--multiline": {
-      "hash": "4a901e271b052e97"
+      "hash": "6503ea23de4c9ef9"
     },
     "components-code-snippet--multiline-with-layer": {
-      "hash": "5a56088a31406f41"
+      "hash": "53f06036be740472"
     },
     "components-code-snippet--singleline": {
-      "hash": "409f20bc6dad908b"
+      "hash": "fe51de1100376495"
     },
     "components-code-snippet--singleline-with-layer": {
-      "hash": "76ef4ef72b4b87b8"
+      "hash": "00d3ecd0a69590ae"
     },
     "components-code-snippet--skeleton": {
-      "hash": "9c1035ee7e3e71f3"
+      "hash": "af0d6fd09c91040e"
     },
     "components-combo-box--allow-custom-value": {
-      "hash": "e72086cf1d8cfa19"
+      "hash": "498ab3b4f97044a1"
     },
     "components-combo-box--autocomplete-with-typeahead": {
-      "hash": "06ed609bf4007efe"
+      "hash": "8f94cb55235e8e9f"
     },
     "components-combo-box--controlled": {
-      "hash": "ad308d961c62f719"
+      "hash": "16f1bf0f97485e22"
     },
     "components-combo-box--default": {
-      "hash": "975a4350d92c9157"
+      "hash": "c272067d295150d9"
     },
     "components-combo-box--experimental-auto-align": {
-      "hash": "fccbe2a47f9bd339"
+      "hash": "ab4ee19bca8cb3b7"
     },
     "components-combo-box--with-ai-label": {
-      "hash": "e732a378d34546b2"
+      "hash": "ab9b2ac4876b8f1f"
     },
     "components-combo-box--with-layer": {
-      "hash": "7a3f700138bfa16f"
+      "hash": "1e25ffc300d22367"
     },
     "components-combo-button--default": {
-      "hash": "3b22aba79bb511e6"
+      "hash": "2cd453f1d024a23e"
     },
     "components-combo-button--experimental-auto-align": {
-      "hash": "4faaa12b003abf2b"
+      "hash": "8079067f148bec7b"
     },
     "components-combo-button--with-danger": {
-      "hash": "8f155804e0542015"
+      "hash": "d8b98ceca44deaca"
     },
     "components-combo-button--with-icons": {
-      "hash": "cbc301700119c88f"
+      "hash": "d33a81c9b1e1a809"
     },
     "components-contained-list--default": {
-      "hash": "d38ec762164c2c87"
+      "hash": "949b683037a4b795"
     },
     "components-contained-list--disclosed": {
-      "hash": "d42c49ebd009f867"
+      "hash": "e0ed9e00fa0b071f"
     },
     "components-contained-list--usage-examples": {
-      "hash": "2c26d83c692d6e6b"
+      "hash": "eb45f9ff450644bd"
     },
     "components-contained-list--with-actions": {
-      "hash": "2771c8017a5d5609"
+      "hash": "318da4e331b7e9fc"
     },
     "components-contained-list--with-expandable-search": {
-      "hash": "67771ea92b97aaac"
+      "hash": "d06fba5dc8236fdc"
     },
     "components-contained-list--with-icons": {
-      "hash": "1f81ed9e3df1611d"
+      "hash": "e66c9846a78f8dc0"
     },
     "components-contained-list--with-interactive-items": {
-      "hash": "c87919f35c5568cd"
+      "hash": "8538a16c93416285"
     },
     "components-contained-list--with-interactive-items-and-actions": {
-      "hash": "cc39c8e82ba48382"
+      "hash": "4098332e55935bb6"
     },
     "components-contained-list--with-layer": {
-      "hash": "ae666f65ce884f4e"
+      "hash": "1d5d5ca8a3c63916"
     },
     "components-contained-list--with-list-title-decorators": {
-      "hash": "458094a6d37528c1"
+      "hash": "ab2d84dea763390e"
     },
     "components-contained-list--with-persistent-search": {
-      "hash": "e4c2ee83a98e2c47"
+      "hash": "83173e8c5ca06adc"
     },
     "components-content-switcher--default": {
-      "hash": "83eaa781fd64c60f"
+      "hash": "a644a610165fdfe9"
     },
     "components-content-switcher--icon-only": {
-      "hash": "b7761b6c0e1dcc3c"
+      "hash": "7dceb2c7e6178f4a"
     },
     "components-content-switcher--icon-only-with-layer": {
-      "hash": "5cbf5060c5391fcb"
+      "hash": "c5f9fcb1ea79ce53"
     },
     "components-content-switcher--low-contrast": {
-      "hash": "dba77d7b182a4aa2"
+      "hash": "dd3ac303805e75b8"
     },
     "components-content-switcher--low-contrast-icon-only": {
-      "hash": "663fa0ec196ca3d6"
+      "hash": "76b12a2a609c696c"
     },
     "components-content-switcher--with-layer": {
-      "hash": "c7276f5899d722a8"
+      "hash": "49d5edd5c75c4ff8"
     },
     "components-copy-button--default": {
-      "hash": "00bdfad8690d32c5"
+      "hash": "d5bc69121a39ce8f"
     },
     "components-datatable-basic--default": {
-      "hash": "8265ee0dbd188ef4"
+      "hash": "841b4dfc5d0efc58"
     },
     "components-datatable-basic--xl-with-two-lines": {
-      "hash": "f68ffde1ce2a01c3"
+      "hash": "3643bb58020ed15b"
     },
     "components-datatable-batch-actions--default": {
-      "hash": "45859a19f8d82d24"
+      "hash": "d157897bce1cf66b"
     },
     "components-datatable-dynamic--default": {
-      "hash": "7308166efe5c63f2"
+      "hash": "456d7070c432aa3c"
     },
     "components-datatable-expansion--batch-expansion": {
-      "hash": "93332f834fd38878"
+      "hash": "44a4a64dca9b5e1f"
     },
     "components-datatable-expansion--default": {
-      "hash": "ca1acedd986934c1"
+      "hash": "a7abfb8e461703db"
     },
     "components-datatable-filtering--default": {
-      "hash": "526d1837be37a721"
+      "hash": "ac35f910915b7c7a"
     },
     "components-datatable-pagination--default": {
-      "hash": "d83cd14069c4dabf"
+      "hash": "a4005de29a62d36b"
     },
     "components-datatable-selection--default": {
-      "hash": "359fa444095f00cd"
+      "hash": "a441fa0973ed6513"
     },
     "components-datatable-selection--with-radio-selection": {
-      "hash": "43f242c0ece1bf91"
+      "hash": "78bd7a17d409cf02"
     },
     "components-datatable-selection--with-selection-and-sorting": {
-      "hash": "31b0e1c59fb48919"
+      "hash": "cba096b2e6f6fbd0"
     },
     "components-datatable-skeleton--default": {
-      "hash": "7673b5e312ef068f"
+      "hash": "6e38e60f11becd15"
     },
     "components-datatable-sorting--default": {
-      "hash": "8fb9b2d681e9c859"
+      "hash": "c5d518bb15f7d250"
     },
     "components-datatable-toolbar--default": {
-      "hash": "e512b46e47383431"
+      "hash": "95c74fd518d9a762"
     },
     "components-datatable-toolbar--persistent-toolbar": {
-      "hash": "39ca4f2a8a62c92d"
+      "hash": "46ac58060596f6b4"
     },
     "components-datatable-toolbar--small-persistent-toolbar": {
-      "hash": "61c15ad1a693f4d0"
+      "hash": "ecf55410d2defc7d"
     },
     "components-datatable-toolbar--with-overflow-menu": {
-      "hash": "df906007c271def0"
+      "hash": "5819f8d77a3d6010"
     },
     "components-datatable-withailabel--ai-label-with-expansion": {
-      "hash": "73d5951803e9928f"
+      "hash": "c19bd6bc5e27f4b1"
     },
     "components-datatable-withailabel--ai-label-with-radio-selection": {
-      "hash": "87bd8a5c1bc49b0a"
+      "hash": "841c6345d8688aa6"
     },
     "components-datatable-withailabel--ai-label-with-selection": {
-      "hash": "a4a144f69def53b6"
+      "hash": "f4bd6363ff18e447"
     },
     "components-datatable-withailabel--ai-label-with-selection-and-expansion": {
-      "hash": "156859a66abb369f"
+      "hash": "f84554f89e95f16a"
     },
     "components-datatable-withailabel--column-ai-label-sort": {
-      "hash": "fe976304e494f3d6"
+      "hash": "eaa3bd712cc8c9e5"
     },
     "components-datatable-withailabel--column-ai-label-with-selection-and-expansion": {
-      "hash": "041b9a5499eb9280"
+      "hash": "b9ea90b83fd5baf2"
     },
     "components-date-picker--default": {
-      "hash": "dde95d4cb2752711"
+      "hash": "a689e5e52cface4f"
     },
     "components-date-picker--range-with-calendar": {
-      "hash": "97e09510d7b7aec0"
+      "hash": "885aadf392121014"
     },
     "components-date-picker--range-with-calendar-with-layer": {
-      "hash": "8cd167a955d60683"
+      "hash": "754ac2994e0f64b1"
     },
     "components-date-picker--simple": {
-      "hash": "f529b75c7c933a91"
+      "hash": "8a85726d4e9053f4"
     },
     "components-date-picker--simple-with-layer": {
-      "hash": "78dabd13e1e3b42d"
+      "hash": "6402c2320259b0f7"
     },
     "components-date-picker--single-with-calendar": {
-      "hash": "1b63774b93482371"
+      "hash": "0ca201585d1ed9d7"
     },
     "components-date-picker--single-with-calendar-with-layer": {
-      "hash": "f8c4b0532e282ad6"
+      "hash": "1ba722fea58298be"
     },
     "components-date-picker--skeleton": {
-      "hash": "295f06c6e197c57e"
+      "hash": "0915a984eb92b629"
     },
     "components-date-picker--with-ai-label": {
-      "hash": "229803609a27d69f"
+      "hash": "f7136a1153ffcf33"
     },
     "components-definition-tooltip--default": {
-      "hash": "2106aee59acf0085"
+      "hash": "70f3f2401220772b"
     },
     "components-dropdown--default": {
-      "hash": "6901fd056ad6eeb7"
+      "hash": "6bfb87fba0700d1f"
     },
     "components-dropdown--experimental-auto-align": {
-      "hash": "9a566657c96cbca9"
+      "hash": "17a39ae55e135b61"
     },
     "components-dropdown--inline": {
-      "hash": "2ddf6a49977a8cb8"
+      "hash": "3b192987c9f50d75"
     },
     "components-dropdown--inline-with-layer": {
-      "hash": "0aa75cafdb7897bb"
+      "hash": "2363131f19a28bf8"
     },
     "components-dropdown--skeleton": {
-      "hash": "01dab430ff10b5a0"
+      "hash": "78c3aa6067ee8b56"
     },
     "components-dropdown--with-ai-label": {
-      "hash": "e38e42581c193280"
+      "hash": "8acb2ead26ae9bb2"
     },
     "components-dropdown--with-layer": {
-      "hash": "0bd62c41481bdc6f"
+      "hash": "214b7827cdfca2f1"
     },
     "components-dropdown--with-toggletip-label": {
-      "hash": "03fa4acb6f477917"
+      "hash": "48ee9305a77cc2fb"
     },
     "components-file-uploader--default": {
-      "hash": "cf54ea6d3c06c99e"
+      "hash": "357d6d04465cd5a2"
     },
     "components-file-uploader--drag-and-drop-upload-container-example-application": {
-      "hash": "22ed96ec0e9dee70"
+      "hash": "6089d2c105292a67"
     },
     "components-file-uploader--drag-and-drop-upload-single-container-example-application": {
-      "hash": "cf4724e23f0ae810"
+      "hash": "1c86939da0c95812"
     },
     "components-file-uploader--file-uploader-drop-container": {
-      "hash": "75ee07e87ece152b"
+      "hash": "59129a6c03c6b10d"
     },
     "components-file-uploader--file-uploader-item": {
-      "hash": "01e235c803d787ca"
+      "hash": "cf1d74e6ab10189f"
     },
     "components-file-uploader--skeleton": {
-      "hash": "27420e331a29552f"
+      "hash": "e43e015a60921f8e"
     },
     "components-fluid-components-fluid-date-picker--range-with-calendar": {
-      "hash": "a65dde66f878b888"
+      "hash": "4e3498e5f913d6c6"
     },
     "components-fluid-components-fluid-date-picker--simple": {
-      "hash": "35aa0e4b1eab2ea0"
+      "hash": "33a36fe2b4060a9c"
     },
     "components-fluid-components-fluid-date-picker--single": {
-      "hash": "53563215a766ee35"
+      "hash": "34524810daf7d2be"
     },
     "components-fluid-components-fluid-date-picker--skeleton": {
-      "hash": "b5513ac786d1fa90"
+      "hash": "9a85a346d4808675"
     },
     "components-fluid-components-fluidcombobox--condensed": {
-      "hash": "db4a775462beacf5"
+      "hash": "a8d2223d17a688b0"
     },
     "components-fluid-components-fluidcombobox--default": {
-      "hash": "b2616bd1e1e7fd22"
+      "hash": "56c8c4a0c7a9838f"
     },
     "components-fluid-components-fluidcombobox--skeleton": {
-      "hash": "a3d98aba14c64892"
+      "hash": "b404526cdebd02bb"
     },
     "components-fluid-components-fluidcombobox--with-ai-label": {
-      "hash": "82909fff8953dda7"
+      "hash": "6e3ce7f3270ef4bc"
     },
     "components-fluid-components-fluiddropdown--condensed": {
-      "hash": "416ced4c32e9dd7f"
+      "hash": "e93640c58d8c691e"
     },
     "components-fluid-components-fluiddropdown--default": {
-      "hash": "50260a07a89a4c56"
+      "hash": "e0efa3193dde9100"
     },
     "components-fluid-components-fluiddropdown--skeleton": {
-      "hash": "a093cf04559084d3"
+      "hash": "a07f44999c182d80"
     },
     "components-fluid-components-fluiddropdown--with-ai-label": {
-      "hash": "1b8cce890fba5dde"
+      "hash": "9052caf0fdffeae1"
     },
     "components-fluid-components-fluidform--default": {
-      "hash": "f768345098c2543d"
+      "hash": "7e5644db5a48ddbd"
     },
     "components-fluid-components-fluidmultiselect--condensed": {
-      "hash": "90612fb087c4b425"
+      "hash": "a49e4d34843856a7"
     },
     "components-fluid-components-fluidmultiselect--default": {
-      "hash": "35d25ff00961f775"
+      "hash": "b9b8d9e4929a6aff"
     },
     "components-fluid-components-fluidmultiselect--filterable": {
-      "hash": "5409e6e2302d41fa"
+      "hash": "0c7bba4e142dd0d1"
     },
     "components-fluid-components-fluidmultiselect--filterable-with-layer": {
-      "hash": "fe74ded8e4630ec7"
+      "hash": "480fc30beff46209"
     },
     "components-fluid-components-fluidmultiselect--skeleton": {
-      "hash": "24f0de806bee196b"
+      "hash": "bd42370a6d9d7a60"
     },
     "components-fluid-components-fluidmultiselect--with-ai-label": {
-      "hash": "cd31ae89dc992f33"
+      "hash": "ac972a06b3457617"
     },
     "components-fluid-components-fluidnumberinput--default": {
-      "hash": "ecc19984310ad569"
+      "hash": "9075a62136ce152e"
     },
     "components-fluid-components-fluidnumberinput--default-with-toggletip": {
-      "hash": "3e82540f44f88bb3"
+      "hash": "88e4b7d1333acd83"
     },
     "components-fluid-components-fluidnumberinput--skeleton": {
-      "hash": "8472bb7be9547845"
+      "hash": "b60109e815d87bc5"
     },
     "components-fluid-components-fluidpasswordinput--default": {
-      "hash": "c6d761922408887f"
+      "hash": "ffaba6e9638a87d9"
     },
     "components-fluid-components-fluidsearch--default": {
-      "hash": "572b8d129f0aa055"
+      "hash": "f50d947f0bcb0c84"
     },
     "components-fluid-components-fluidsearch--skeleton": {
-      "hash": "c3684da5e8799c34"
+      "hash": "9b99040bc427871c"
     },
     "components-fluid-components-fluidselect--default": {
-      "hash": "c1a3cad86a61d969"
+      "hash": "aa722fcf3522fb1d"
     },
     "components-fluid-components-fluidselect--skeleton": {
-      "hash": "ac9824fb6ed6a583"
+      "hash": "c934a2e922e640bb"
     },
     "components-fluid-components-fluidselect--with-ai-label": {
-      "hash": "804a8eaa4bddba25"
+      "hash": "04b590aa51cd4018"
     },
     "components-fluid-components-fluidselect--with-toggletip": {
-      "hash": "f605ec05fb93f83e"
+      "hash": "16f236c84cea9049"
     },
     "components-fluid-components-fluidtextarea--default": {
-      "hash": "0eab8dba1c85192e"
+      "hash": "227763a54587ec11"
     },
     "components-fluid-components-fluidtextarea--default-with-toggletip": {
-      "hash": "f8f850f039d8cb29"
+      "hash": "113a699df2b4481c"
     },
     "components-fluid-components-fluidtextarea--skeleton": {
-      "hash": "587eb496c7522c56"
+      "hash": "cec62a430df67b97"
     },
     "components-fluid-components-fluidtextarea--with-layer": {
-      "hash": "72d841d31b0177f5"
+      "hash": "f71c5463b51169f8"
     },
     "components-fluid-components-fluidtextinput--default": {
-      "hash": "b12e7cc288734020"
+      "hash": "98c6ed5e1aa283db"
     },
     "components-fluid-components-fluidtextinput--default-with-toggletip": {
-      "hash": "e158c55dab183f0f"
+      "hash": "e9fce17bb59d79a6"
     },
     "components-fluid-components-fluidtextinput--skeleton": {
-      "hash": "f6ec330be01cac69"
+      "hash": "5575209f30789852"
     },
     "components-fluid-components-fluidtimepicker--default": {
-      "hash": "41d42b37d6802b98"
+      "hash": "ee4e26deb56c0853"
     },
     "components-fluid-components-fluidtimepicker--skeleton": {
-      "hash": "b3c8da8d3225c86b"
+      "hash": "a666525b8d066af5"
     },
     "components-form--default": {
-      "hash": "73cd7ac27ddfb074"
+      "hash": "e3e6bddf01648bdd"
     },
     "components-form--with-ai-label": {
-      "hash": "3c752afe41cb8883"
+      "hash": "7b5b08c82753fe99"
     },
     "components-form-group--default": {
-      "hash": "b4ea88e104135bbb"
+      "hash": "d6c4a8304a0f5af4"
     },
     "components-form-group--with-ai-label": {
-      "hash": "870ec062ca89feb6"
+      "hash": "e8c50403dce9ac28"
     },
     "components-heading--custom-level": {
-      "hash": "7b20768c9f8bfa0d"
+      "hash": "599f5c257f9b2e31"
     },
     "components-heading--default": {
-      "hash": "93e3a94c22942d3b"
+      "hash": "cd9c8184f07ea5cf"
     },
     "components-icon-button--default": {
-      "hash": "20bf94df26db014b"
+      "hash": "54f237f94998d771"
     },
     "components-icon-button--with-badge-indicator": {
-      "hash": "230ffc10322c892f"
+      "hash": "40fc3beb28c28d60"
     },
     "components-inline-loading--default": {
-      "hash": "b3449cb6c8a77b24"
+      "hash": "47dcaf8797684170"
     },
     "components-inline-loading--ux-example": {
-      "hash": "edec6e00e7b39fb8"
+      "hash": "7c86cd2ba8be0b36"
     },
     "components-layer--custom-level": {
-      "hash": "2d927d7dd03670d4"
+      "hash": "d8c1c2337ef91c23"
     },
     "components-layer--default": {
-      "hash": "f02cc92c65cb0d01"
+      "hash": "5a8537ce78e1af3d"
     },
     "components-layer--use-layer": {
-      "hash": "2b5af81dfcb2d7aa"
+      "hash": "88a5446dcb60e75f"
     },
     "components-layer--with-background": {
-      "hash": "0997478295137edc"
+      "hash": "328b003fe6a98e11"
     },
     "components-link--default": {
-      "hash": "97354cef14cbece2"
+      "hash": "58c3b36cb48d57ef"
     },
     "components-link--inline": {
-      "hash": "670dc59441203c25"
+      "hash": "bbbc6327989d29d6"
     },
     "components-link--paired-with-icon": {
-      "hash": "031b62be4b4cbdf8"
+      "hash": "02e81f5a4241d1cf"
     },
     "components-loading--default": {
-      "hash": "3bce360b3042af93"
+      "hash": "6773da8acbe506c6"
     },
     "components-menu--default": {
-      "hash": "48bd3ad8715f0e0d"
+      "hash": "57fc068f39db4f1e"
     },
     "components-menu-button--default": {
-      "hash": "65e08c30dbd76e40"
+      "hash": "1cae4d7a608c41b8"
     },
     "components-menu-button--experimental-auto-align": {
-      "hash": "1bf4e7cce162385b"
+      "hash": "482f998e8dc7c821"
     },
     "components-menu-button--with-danger": {
-      "hash": "a3b4505f32c24e04"
+      "hash": "53a1e6a9998708f5"
     },
     "components-menu-button--with-dividers": {
-      "hash": "0b62b307b1bbecef"
+      "hash": "defed292827f702d"
     },
     "components-menu-button--with-icons": {
-      "hash": "86809da90a44d1ec"
+      "hash": "e2a3e11c07e7317d"
     },
     "components-menu-button--with-menu-alignment": {
-      "hash": "3e74aacd8a6445e8"
+      "hash": "82103ad01ad46f8c"
     },
     "components-menu-button--with-nested-menu": {
-      "hash": "aa772fa3dd17d4a5"
+      "hash": "0f8b6ac4c2b057f6"
     },
     "components-modal--danger-modal": {
-      "hash": "d2ff73f0019cf2f1"
+      "hash": "cc12cf152cc84d02"
     },
     "components-modal--default": {
-      "hash": "619f34e4759a1b31"
+      "hash": "21178405dfd33928"
     },
     "components-modal--full-width": {
-      "hash": "4f22c5848affcded"
+      "hash": "80937da46345aab6"
     },
     "components-modal--passive-modal": {
-      "hash": "ac2b3e21cde4497f"
+      "hash": "43bbef94a902b805"
     },
     "components-modal--with-ai-label": {
-      "hash": "298d05615b9aa20d"
+      "hash": "02c6f5d658d9000c"
     },
     "components-modal--with-inline-loading": {
-      "hash": "561920e1b5f58035"
+      "hash": "e82b67008aa9f3aa"
     },
     "components-modal--with-scrolling-content": {
-      "hash": "3000efeb22e9fce8"
+      "hash": "6b89800ef72cceba"
     },
     "components-modal--with-state-manager": {
-      "hash": "5c056fad95123d3a"
+      "hash": "12ed6f1c5c06b675"
     },
     "components-modal-feature-flag--enable-dialog-element": {
-      "hash": "08b6fef26212cf4e"
+      "hash": "e21d00eb92230a3c"
     },
     "components-multi-select--controlled": {
-      "hash": "fe92822420af362d"
+      "hash": "7291a00e88f7d3b6"
     },
     "components-multi-select--default": {
-      "hash": "1ff5f218248b1477"
+      "hash": "a18120b6a8ba416b"
     },
     "components-multi-select--filterable": {
-      "hash": "32c36448d276734a"
+      "hash": "334b8f3ff9b1db17"
     },
     "components-multi-select--filterable-with-ai-label": {
-      "hash": "8b87d2a2a19754b0"
+      "hash": "1f587d9924c0222a"
     },
     "components-multi-select--filterable-with-layer": {
-      "hash": "a198c6138e240dcc"
+      "hash": "2ccf0f5e10a69d47"
     },
     "components-multi-select--filterable-with-select-all": {
-      "hash": "235a29708977c455"
+      "hash": "c7d696d2f42f56e5"
     },
     "components-multi-select--select-all": {
-      "hash": "575f7121fcbb538d"
+      "hash": "5216c5296fb1f9c7"
     },
     "components-multi-select--select-all-with-dynamic-items": {
-      "hash": "7e429c933277bbfa"
+      "hash": "008dd1424d53ea85"
     },
     "components-multi-select--with-ai-label": {
-      "hash": "d59926a1a205f905"
+      "hash": "1ca9f38558dcbfa4"
     },
     "components-multi-select--with-custom-sorting": {
-      "hash": "64ae0a88231e520e"
+      "hash": "8fa708ae60e7c1c9"
     },
     "components-multi-select--with-initial-selected-items": {
-      "hash": "cb6b528aa509d97d"
+      "hash": "0e22a772e3ba15f2"
     },
     "components-multi-select--with-layer": {
-      "hash": "10d90273d1bca6e6"
+      "hash": "12d7da3c53cdcc94"
     },
     "components-multi-select--with-toggletip-label": {
-      "hash": "74bb3501225af133"
+      "hash": "cb6d1f5cc78134be"
     },
     "components-notifications-actionable--default": {
-      "hash": "173c5e390d49af33"
+      "hash": "c0b98f4840fe9ffd"
     },
     "components-notifications-callout--default": {
-      "hash": "98f2ba92c5531e0d"
+      "hash": "5d5c1163bc27e6c8"
     },
     "components-notifications-callout--with-interactive-elements": {
-      "hash": "10c73280a16d9fe3"
+      "hash": "3967c25db500b574"
     },
     "components-notifications-inline--default": {
-      "hash": "9976cc5505fa56ce"
+      "hash": "ae0f8fa7eef34323"
     },
     "components-notifications-toast--default": {
-      "hash": "df86870a201d82c0"
+      "hash": "c30e336a86c56207"
     },
     "components-number-input--default": {
-      "hash": "f6b7481401ff5d67"
+      "hash": "6713af703fb41709"
     },
     "components-number-input--disabled-with-ai-label": {
-      "hash": "ab5d9e156162b130"
+      "hash": "abbf0e47f37a0ea1"
     },
     "components-number-input--invalid-with-ai-label": {
-      "hash": "11514c9c8a2a1b13"
+      "hash": "cc9d6cdbe1198199"
     },
     "components-number-input--skeleton": {
-      "hash": "ddc686faae2c75e5"
+      "hash": "278ec32dd8335c06"
     },
     "components-number-input--type-text-test-scenarios": {
-      "hash": "c2b2b3856f4b6a3c"
+      "hash": "747e435bd580553c"
     },
     "components-number-input--warn-with-ai-label": {
-      "hash": "1d67113f38edc2be"
+      "hash": "d900ed000dbcd7f9"
     },
     "components-number-input--with-ai-label": {
-      "hash": "52f2f1d7e10d4c47"
+      "hash": "73974d155e480a44"
     },
     "components-number-input--with-type-of-custom-validation": {
-      "hash": "80a9496ad98732c2"
+      "hash": "aa0ec3406f86ad34"
     },
     "components-number-input--with-type-of-text": {
-      "hash": "5444bf7a02e7ac53"
+      "hash": "6e872b3d7d2bd28c"
     },
     "components-number-input--with-type-of-text-controlled": {
-      "hash": "6fd7fdb8c0090713"
+      "hash": "78ee980fab8d9602"
     },
     "components-onboarding-coachmark--floating": {
-      "hash": "10505545c2e32b72"
+      "hash": "d7b4603478ba42c8"
     },
     "components-onboarding-coachmark--tooltip": {
-      "hash": "817edea2a32f4a62"
+      "hash": "1e1b0f73cfb8bb13"
     },
     "components-ordered-list--default": {
-      "hash": "571b7ccbaff6062b"
+      "hash": "ab2088d1babdba99"
     },
     "components-ordered-list--native-list-styles": {
-      "hash": "b05a5cdd42ae9ef6"
+      "hash": "8e419fd35d50a58d"
     },
     "components-ordered-list--nested": {
-      "hash": "dcfd7536dc544d9b"
+      "hash": "ea3c25ff37897f75"
     },
     "components-overflowmenu--default": {
-      "hash": "ed4f5941d5aea4a5"
+      "hash": "3bb83eb5b7eed701"
     },
     "components-overflowmenu--render-custom-icon": {
-      "hash": "6725e5ba15676d8c"
+      "hash": "48af41060dbfc0c1"
     },
     "components-overflowmenu-feature-flag--auto-align": {
-      "hash": "b3667b597a36f25a"
+      "hash": "3c146e39179ba266"
     },
     "components-overflowmenu-feature-flag--default": {
-      "hash": "8bad9444a79b64db"
+      "hash": "59e3e57fbb47b812"
     },
     "components-overflowmenu-feature-flag--floating-styles": {
-      "hash": "606965a33bbce50b"
+      "hash": "3675f985045ff797"
     },
     "components-overflowmenu-feature-flag--nested": {
-      "hash": "50de79bd8fdf8c86"
+      "hash": "2d5d2768acd21b99"
     },
     "components-overflowmenu-feature-flag--with-menu-alignment": {
-      "hash": "14e21328cecfdcc0"
+      "hash": "f05af1c435660f31"
     },
     "components-pageheader--compact": {
-      "hash": "91e8d5e80d8b8535"
+      "hash": "da05b4359a4cf3a7"
     },
     "components-pageheader--content-with-contextual-actions": {
-      "hash": "ec526182fd74d734"
+      "hash": "d657fe36cbf4009a"
     },
     "components-pageheader--content-with-contextual-actions-and-page-actions": {
-      "hash": "a23e35535f95d110"
+      "hash": "ab285a0c568b34f2"
     },
     "components-pageheader--content-with-hero-image": {
-      "hash": "140ad903febd0feb",
+      "hash": "d23722b7168f468e",
       "repairs": [
         "restored-binary-assets"
       ]
     },
     "components-pageheader--content-with-icon": {
-      "hash": "09f947a5baaff7fb"
+      "hash": "32349bdd9c0d3adb"
     },
     "components-pageheader--custom-render-with-callbacks": {
-      "hash": "39e61b2df874d3ee"
+      "hash": "9b873115ba9702fe"
     },
     "components-pageheader--default": {
-      "hash": "0b6a7de9a8f195e6"
+      "hash": "6209e5b2d31cb582"
     },
     "components-pageheader--tab-bar-with-tabs-and-tags": {
-      "hash": "23a7d93127e465ea"
+      "hash": "05b358fb65e45893"
     },
     "components-pageheader--with-disabled-sticky-tab-bar": {
-      "hash": "55d58ab3f8d72b69"
+      "hash": "9ca11ab50af58ab6"
     },
     "components-pagination--default": {
-      "hash": "8f94589f2ac7dbf8"
+      "hash": "022cc36f4fe6c25b"
     },
     "components-pagination--multiple-pagination-components": {
-      "hash": "a5d6a4be4c9bdb47"
+      "hash": "73dae4036e430ef8"
     },
     "components-pagination--pagination-unknown-pages": {
-      "hash": "25e072c993ab4c97"
+      "hash": "221b451add697471"
     },
     "components-pagination--pagination-with-custom-page-sizes-label": {
-      "hash": "8e8afd9c1287f75e"
+      "hash": "17e4b0a30ec89605"
     },
     "components-pagination-nav--default": {
-      "hash": "14aac4bf5c7c6752"
+      "hash": "676339abf7cd0d8d"
     },
     "components-password-input--default": {
-      "hash": "6ecb171a5f43ece1"
+      "hash": "2098d91d03bb2ba5"
     },
     "components-popover--default": {
-      "hash": "e6bfa96af1b1e8ab"
+      "hash": "57cd8da50eeb2384"
     },
     "components-popover--experimental-auto-align": {
-      "hash": "a68ae193792962a9"
+      "hash": "3a59d95d71e60583"
     },
     "components-popover--experimental-auto-align-with-boundary": {
-      "hash": "fa91eeb11d04adf7"
+      "hash": "6d539a0478ead1b0"
     },
     "components-popover--tab-tip": {
-      "hash": "1bd1c9f0fd8083d2"
+      "hash": "7597f917e1adf02f"
     },
     "components-popover--tab-tip-experimental-auto-align": {
-      "hash": "7c7d93f30fb1baee"
+      "hash": "6d90b3cfe4c70048"
     },
     "components-progress-bar--default": {
-      "hash": "c6cafebbdbbf9c38"
+      "hash": "2da1a9d14ac71a8b"
     },
     "components-progress-bar--determinate": {
-      "hash": "e7c798929d4a2f1f"
+      "hash": "3e68ff1b4e1e7009"
     },
     "components-progress-bar--indeterminate": {
-      "hash": "68fffa45b170a5a5"
+      "hash": "2bd04a712a78e969"
     },
     "components-progress-bar--with-layer": {
-      "hash": "0d2e1f4a8c57a0b1"
+      "hash": "3eeac7e60d35a2cc"
     },
     "components-progress-indicator--default": {
-      "hash": "c73b3db0efb26719"
+      "hash": "aa953fb3b6f5cade"
     },
     "components-progress-indicator--interactive": {
-      "hash": "9ddd9b0d477f7b57"
+      "hash": "d212ec48f0ccd243"
     },
     "components-progress-indicator--skeleton": {
-      "hash": "634483096bf7d2b1"
+      "hash": "678e7766ddf6137d"
     },
     "components-radio-button--default": {
-      "hash": "abb062e4b4d8609f"
+      "hash": "73953c08ab686c8f"
     },
     "components-radio-button--skeleton": {
-      "hash": "d24fbdd8c945ca1c"
+      "hash": "4166ecc81e268a55"
     },
     "components-radio-button--vertical": {
-      "hash": "597d11a538503a23"
+      "hash": "f8cf47677598582a"
     },
     "components-radio-button--with-ai-label": {
-      "hash": "0a25d40e66c5c41d"
+      "hash": "792e72802f8e4077"
     },
     "components-search--default": {
-      "hash": "38557b4b2af7a93a"
+      "hash": "3e61fb1b779c7c7c"
     },
     "components-search--expandable": {
-      "hash": "9967fda91caac484"
+      "hash": "b3ffcf3a3888f8b2"
     },
     "components-search--expandable-with-layer": {
-      "hash": "f3e72e38897b70f1"
+      "hash": "5273fe893a0c2588"
     },
     "components-search--skeleton": {
-      "hash": "7491ad5618baf651"
+      "hash": "3a50e59d7b306425"
     },
     "components-search--with-layer": {
-      "hash": "41395b69117180da"
+      "hash": "877c37bdc70d0274"
     },
     "components-select--default": {
-      "hash": "13217d5f45e4878f"
+      "hash": "bd281a00bce1420c"
     },
     "components-select--inline": {
-      "hash": "55b2755e2b93f806"
+      "hash": "9a4e9cda4b82c758"
     },
     "components-select--skeleton": {
-      "hash": "48c13e497f2d5ef6"
+      "hash": "77ad26c9368ab0df"
     },
     "components-select--with-ai-label": {
-      "hash": "96ca24be9eb9587b"
+      "hash": "d163cb5fb49da630"
     },
     "components-select--with-layer": {
-      "hash": "b39b096ca618870a"
+      "hash": "39929a9056b76abe"
     },
     "components-skeleton-ai-skeleton--ai-skeleton-icon": {
-      "hash": "e9d00c1f17f0f16f"
+      "hash": "47a378acfcbb54ea"
     },
     "components-skeleton-ai-skeleton--ai-skeleton-placeholder": {
-      "hash": "0c43294f1e73aaea"
+      "hash": "751bcceae8ce2efc"
     },
     "components-skeleton-ai-skeleton--ai-skeleton-text": {
-      "hash": "a61d3ce6fb1cabba"
+      "hash": "9915896d92764596"
     },
     "components-skeleton-skeleton-icon--default": {
-      "hash": "c95e4352c5e8f877"
+      "hash": "c558583da4bd5837"
     },
     "components-skeleton-skeleton-placeholder--default": {
-      "hash": "20a39acb153fce0c"
+      "hash": "c5f8b649186daa95"
     },
     "components-skeleton-skeleton-text--default": {
-      "hash": "ec55acc95074f4d6"
+      "hash": "30b393d038c2b86a"
     },
     "components-slider--controlled-slider": {
-      "hash": "0a2a14a896926d17"
+      "hash": "dd595c60aaebf51b"
     },
     "components-slider--controlled-slider-with-layer": {
-      "hash": "9cb98a0734087fb8"
+      "hash": "a4c1c7f4d589c5ca"
     },
     "components-slider--default": {
-      "hash": "759d23f4d51710b3"
+      "hash": "24b2e900f3a37c53"
     },
     "components-slider--skeleton": {
-      "hash": "40e2d77f3ff334d7"
+      "hash": "2b5c11955006ae8a"
     },
     "components-slider--slider-with-custom-value-label": {
-      "hash": "1a71f023908315c8"
+      "hash": "d8d5c4e9de5546bd"
     },
     "components-slider--slider-with-hidden-inputs": {
-      "hash": "cb39a4be6051df32"
+      "hash": "9ba6b32be4b3f6ba"
     },
     "components-slider--two-handle-skeleton": {
-      "hash": "d9a3f00c6850cffb"
+      "hash": "b4f7d4a96070e429"
     },
     "components-slider--two-handle-slider": {
-      "hash": "df0d26f70de7c6d0"
+      "hash": "8eba280e634dae50"
     },
     "components-slider--two-handle-slider-with-hidden-inputs": {
-      "hash": "a1baf6d50ecd3a24"
+      "hash": "cb15bee962fc64e9"
     },
     "components-slider--with-layer": {
-      "hash": "33a3c9a64f1af544"
+      "hash": "a438b792825f564e"
     },
     "components-structured-list--default": {
-      "hash": "fcaa2b8e5fad6897"
+      "hash": "228a953c2babe2bd"
     },
     "components-structured-list--selection": {
-      "hash": "d1737024f80e060d"
+      "hash": "53eb955aa38ba7d6"
     },
     "components-structured-list--skeleton": {
-      "hash": "04ad88aa7bbb32f2"
+      "hash": "ce04ab0e5b39d657"
     },
     "components-tabs--contained": {
-      "hash": "fff3524a03c011a7"
+      "hash": "043fd67214048847"
     },
     "components-tabs--contained-full-width": {
-      "hash": "d7018cc8df489db0"
+      "hash": "d327175edcef61f6"
     },
     "components-tabs--contained-with-icons": {
-      "hash": "444fab85b1b44182"
+      "hash": "4b39bb04efc4bd9a"
     },
     "components-tabs--contained-with-secondary-labels": {
-      "hash": "05f83353c18f8b0c"
+      "hash": "7943544e4f5e95a5"
     },
     "components-tabs--contained-with-secondary-labels-and-icons": {
-      "hash": "77e276884bc21251"
+      "hash": "5610964807617049"
     },
     "components-tabs--default": {
-      "hash": "0abafa2f82d5e521"
+      "hash": "046ec4cbf418cada"
     },
     "components-tabs--dismissable": {
-      "hash": "d04df2fc89db42af"
+      "hash": "555072a36b7866d1"
     },
     "components-tabs--dismissable-contained": {
-      "hash": "da2c3565d03bd5fa"
+      "hash": "44b58e411b5827b2"
     },
     "components-tabs--dismissable-with-icons": {
-      "hash": "53400862bfa9c227"
+      "hash": "d22651c826077936"
     },
     "components-tabs--icon-20-only": {
-      "hash": "e0e409dcecf61e3d"
+      "hash": "2f90bc88ca9fbbf2"
     },
     "components-tabs--icon-only": {
-      "hash": "4a65e0d8397b82a8"
+      "hash": "4479558722e0f901"
     },
     "components-tabs--manual": {
-      "hash": "a0f7563d50a2bbb7"
+      "hash": "7fed6326eef21149"
     },
     "components-tabs--skeleton": {
-      "hash": "ceddfe1524290e13"
+      "hash": "d1c4506d6c6f6ada"
     },
     "components-tabs--vertical": {
-      "hash": "7833a8a90daefbb6"
+      "hash": "a3ecd44693080fc8"
     },
     "components-tabs--with-icons": {
-      "hash": "f210c8c9f379761a"
+      "hash": "c1782f879ac8ab2f"
     },
     "components-tag--dismissible": {
-      "hash": "d99b83711abded56"
+      "hash": "4ce619b8977c4e55"
     },
     "components-tag--operational": {
-      "hash": "ad305ab5de8a84fe"
+      "hash": "a260d80037b64c55"
     },
     "components-tag--read-only": {
-      "hash": "9391b91a84cd9e97"
+      "hash": "246eb1f332dd536b"
     },
     "components-tag--selectable": {
-      "hash": "5835162c0bacf619"
+      "hash": "81d44f1942a13690"
     },
     "components-tag--skeleton": {
-      "hash": "95a454a265d21b42"
+      "hash": "ddaf6ed1bfb2a46f"
     },
     "components-tag--with-ai-label": {
-      "hash": "64b49a6072e8a47a"
+      "hash": "7635862569260d64"
     },
     "components-tearsheet--default": {
-      "hash": "71dabf59a8ebca2c"
+      "hash": "90c2cf36f4ea8ce5"
     },
     "components-tearsheet--narrow-tearsheet": {
-      "hash": "6d48e1a48c7f2f1b"
+      "hash": "7fb5a4b0132c04ec"
     },
     "components-tearsheet--stacking-narrow-tearsheets": {
-      "hash": "f2715785aae1f76a"
+      "hash": "ab699235d69c99a9"
     },
     "components-tearsheet--stacking-tearsheets": {
-      "hash": "1cbac6e8b5d25398"
+      "hash": "2f23112d9e8b16cf"
     },
     "components-tearsheet--stacking-with-different-sizes": {
-      "hash": "8bda5b59ea584de7"
+      "hash": "4563302a3c456ff3"
     },
     "components-tearsheet--with-custom-footer-actions": {
-      "hash": "5d8e4f3702d68cbf"
+      "hash": "842434758737b57a"
     },
     "components-tearsheet--with-influencer": {
-      "hash": "2ee2090d3f0cadd3"
+      "hash": "75ac7d23607c0b41"
     },
     "components-tearsheet--with-steps": {
-      "hash": "2f761cf8c5e70c16"
+      "hash": "047c78eb75125770"
     },
     "components-tearsheet--with-steps-and-horizontal-progress-indicator": {
-      "hash": "7c756b51dda8fcfa"
+      "hash": "851a26f2a25cd78f"
     },
     "components-tearsheet--with-tabs": {
-      "hash": "bdbbbabb9b8e025d"
+      "hash": "d14e5bbab2fe8e3d"
     },
     "components-text-area--default": {
-      "hash": "d14d80143a992ade"
+      "hash": "32b6b61752fbdf9a"
     },
     "components-text-area--skeleton": {
-      "hash": "af2f5f2a049ce56b"
+      "hash": "00ce4961013fd6ca"
     },
     "components-text-area--with-ai-label": {
-      "hash": "731d0645d51ffee5"
+      "hash": "82d20ea9617367b2"
     },
     "components-text-area--with-layer": {
-      "hash": "66b67f8c8f6925c2"
+      "hash": "5e95d25f7bd815f2"
     },
     "components-text-input--default": {
-      "hash": "3bc862ad0b8f3aeb"
+      "hash": "ec89f2a553d22d4e"
     },
     "components-text-input--inline": {
-      "hash": "23182fdd688da271"
+      "hash": "4ea2c89020c87702"
     },
     "components-text-input--read-only": {
-      "hash": "4d51b3b354960300"
+      "hash": "b04b8cd41fac5fef"
     },
     "components-text-input--skeleton": {
-      "hash": "5d065af9a7158ad2"
+      "hash": "58efed0b4c4840cb"
     },
     "components-text-input--with-ai-label": {
-      "hash": "9884ccb3012bebb3"
+      "hash": "6372312f6c09f5e1"
     },
     "components-text-input--with-layer": {
-      "hash": "fc961c7156a59b41"
+      "hash": "2885bfca91fcacae"
     },
     "components-tile--clickable": {
-      "hash": "72a77ec845f67723"
+      "hash": "6f9e84024bb36d11"
     },
     "components-tile--clickable-with-custom-icon": {
-      "hash": "3192c58ee88c2045"
+      "hash": "4b1709d9f1cc51db"
     },
     "components-tile--clickable-with-layer": {
-      "hash": "6c9b0f56243ac40c"
+      "hash": "5509b172754d7b99"
     },
     "components-tile--default": {
-      "hash": "6a2782c30fdb3c08"
+      "hash": "1f8db4b9812403bb"
     },
     "components-tile--default-with-layer": {
-      "hash": "3103543e0ec0fae9"
+      "hash": "ec4567330cdc404b"
     },
     "components-tile--expandable": {
-      "hash": "b7d7060f923288f4"
+      "hash": "5d2eab95d880f3b9"
     },
     "components-tile--expandable-with-interactive": {
-      "hash": "8fa3a1a45dda2d33"
+      "hash": "f89a261d04aab4b7"
     },
     "components-tile--expandable-with-layer": {
-      "hash": "9f1456f5a094906e"
+      "hash": "80e62b36c71fe337"
     },
     "components-tile--multi-select": {
-      "hash": "2eb8e47c44649c1e"
+      "hash": "9f84bf81b14f1bd1"
     },
     "components-tile--radio": {
-      "hash": "d4768235073b27bc"
+      "hash": "917194251488633c"
     },
     "components-tile--radio-with-layer": {
-      "hash": "7f56b5b195808afe"
+      "hash": "230b0d21561a02ac"
     },
     "components-tile--selectable": {
-      "hash": "dd6cb06840c98192"
+      "hash": "184ce35f3f86aab1"
     },
     "components-tile--with-ai-label": {
-      "hash": "3934b47f68b2ebb5"
+      "hash": "4d95b5918de3bd6d"
     },
     "components-tile-feature-flag--clickable": {
-      "hash": "a88393e82ef412cd"
+      "hash": "22be59e164d97d18"
     },
     "components-tile-feature-flag--clickable-with-layer": {
-      "hash": "64d4ba96688afad8"
+      "hash": "8a8edd87da0715ee"
     },
     "components-tile-feature-flag--expandable": {
-      "hash": "56386825492acdc0"
+      "hash": "2381aeefd554643b"
     },
     "components-tile-feature-flag--expandable-with-interactive": {
-      "hash": "21e67eb3fc6135e1"
+      "hash": "21c3feac425c1650"
     },
     "components-tile-feature-flag--expandable-with-layer": {
-      "hash": "4ba8e8b0714e2d3e"
+      "hash": "22bcb40309d75318"
     },
     "components-tile-feature-flag--multi-select": {
-      "hash": "34871c7f85c4ad27"
+      "hash": "66a7c20806cb6edd"
     },
     "components-tile-feature-flag--radio": {
-      "hash": "c429e4ab2db29d7c"
+      "hash": "59afc8e13daa76f6"
     },
     "components-tile-feature-flag--radio-with-layer": {
-      "hash": "3b61933b44e8179d"
+      "hash": "54e7c778860acbbf"
     },
     "components-tile-feature-flag--selectable": {
-      "hash": "1f1bbbd34b015562"
+      "hash": "38085515b1abc708"
     },
     "components-tile-feature-flag--with-ai-label": {
-      "hash": "1a89e9b3b57b244d"
+      "hash": "d751c318cd987912"
     },
     "components-time-picker--default": {
-      "hash": "e6efb389d4a6c291"
+      "hash": "c9784a823b0f1e87"
     },
     "components-time-picker--with-layer": {
-      "hash": "af208ad62b475616"
+      "hash": "b4373e36b69bdc4e"
     },
     "components-toggle--default": {
-      "hash": "c49efb650ab5c0be"
+      "hash": "d067dc2230e29aed"
     },
     "components-toggle--skeleton": {
-      "hash": "4879669bb14ea4d7"
+      "hash": "63389e3c1189bbd8"
     },
     "components-toggle--small-toggle": {
-      "hash": "4c991d872841e06d"
+      "hash": "56805bb1b9f37c52"
     },
     "components-toggle--with-accessible-labels": {
-      "hash": "59e37b147ee240b2"
+      "hash": "6d9c13316170893a"
     },
     "components-toggle-feature-flag--default": {
-      "hash": "03e35555da0e384b"
+      "hash": "335924f2fea2e64d"
     },
     "components-toggletip--default": {
-      "hash": "865360ba37f219e4"
+      "hash": "989e4dbe817b1872"
     },
     "components-toggletip--experimental-auto-align": {
-      "hash": "71f5bafa128d94f9"
+      "hash": "e364adce2b7a400c"
     },
     "components-tooltip--alignment": {
-      "hash": "afbf202235ea861a"
+      "hash": "01d38283e334aff6"
     },
     "components-tooltip--default": {
-      "hash": "52772c2e1b32fa4b"
+      "hash": "45f29f2a66f84959"
     },
     "components-tooltip--duration": {
-      "hash": "3e2e8ac398853e8e"
+      "hash": "176f453a9d004199"
     },
     "components-tooltip--experimental-auto-align": {
-      "hash": "4cde9bdbaa227516"
+      "hash": "37bab70a812bc4e1"
     },
     "components-treeview--default": {
-      "hash": "2bd0d91027c3e785"
+      "hash": "e4a8cd2e950ab52d"
     },
     "components-treeview--with-controlled-expansion": {
-      "hash": "4299adc77eb1e19f"
+      "hash": "05264780ebd29c63"
     },
     "components-treeview--with-icons": {
-      "hash": "44da2afbaa3948af"
+      "hash": "c1dd4e56e2d06773"
     },
     "components-treeview--with-links": {
-      "hash": "d0cc3132c92bb507"
+      "hash": "56edb9d39fc30096"
     },
     "components-ui-shell--fixed-side-nav": {
-      "hash": "0f3ea3073132d420"
+      "hash": "6274703d07200219"
     },
     "components-ui-shell--fixed-side-nav-divider": {
-      "hash": "3a5c22a12e3b8cba"
+      "hash": "7f95d346df28e1d6"
     },
     "components-ui-shell--fixed-side-nav-icons": {
-      "hash": "22caeede2d078f36"
+      "hash": "bccf907fe4d60f49"
     },
     "components-ui-shell--fixed-side-nav-w-mixed-links-and-buttons": {
-      "hash": "55afbdc520fea2c3"
+      "hash": "6a16d66cae9c8ea6"
     },
     "components-ui-shell--header-base": {
-      "hash": "00ec9f4ca9795fd6"
+      "hash": "9f6963bd9ae89dbf"
     },
     "components-ui-shell--header-base-w-actions": {
-      "hash": "ee5d04f09cd2ad6c"
+      "hash": "c04248e36d0f1a2a"
     },
     "components-ui-shell--header-base-w-actions-right-panel": {
-      "hash": "8a02f26b9fcaf34f"
+      "hash": "b5fbe5a48edd1619"
     },
     "components-ui-shell--header-base-w-actions-switcher": {
-      "hash": "9d68766a3eae989d"
+      "hash": "53881ee618d8c180"
     },
     "components-ui-shell--header-base-w-navigation": {
-      "hash": "867f4dbc1dde050c"
+      "hash": "131ce706e37bcb62"
     },
     "components-ui-shell--header-base-w-navigation-actions": {
-      "hash": "e44298233bd77641"
+      "hash": "feb537e6f4f04137"
     },
     "components-ui-shell--header-base-w-navigation-actions-and-side-nav": {
-      "hash": "37aa936e1002c7da"
+      "hash": "fad17c48c124e3ce"
     },
     "components-ui-shell--header-base-w-side-nav": {
-      "hash": "5f132d70969d229a"
+      "hash": "01715f60b997562c"
     },
     "components-ui-shell--header-base-w-skip-to-content": {
-      "hash": "19fcd7d82a7ebde0"
+      "hash": "b1d563e4e9de83e1"
     },
     "components-ui-shell--side-nav-rail": {
-      "hash": "9e3b34b2116adf66"
+      "hash": "040a5ba6b6fa662f"
     },
     "components-ui-shell--side-nav-rail-w-header": {
-      "hash": "fe4cd6948562a8bf"
+      "hash": "925fba7b04313b9f"
     },
     "components-ui-shell--side-nav-w-large-side-nav-items": {
-      "hash": "be75ac4fc3f12a09"
+      "hash": "22a28230cf124f57"
     },
     "components-unordered-list--default": {
-      "hash": "7e13ae2d76613bc8"
+      "hash": "eb7eaa8e60ee124e"
     },
     "components-unordered-list--nested": {
-      "hash": "45ad44c5bf174d9c"
+      "hash": "b407aaddf71ebcd5"
     },
     "deprecated-pageheader--default": {
-      "hash": "e3161cc6bd99c51f"
+      "hash": "284e271a48f06410"
     },
     "deprecated-tearsheet--default": {
-      "hash": "c4543c24bed25dc0"
+      "hash": "20001f9f6a0e1ce9"
     },
     "elements-grid--condensed": {
-      "hash": "fa31e75e263235d4"
+      "hash": "5fd17b9ee282b641"
     },
     "elements-grid--default": {
-      "hash": "105b9e025d5d3869"
+      "hash": "3dd0192f95a7b152"
     },
     "elements-grid--full-width": {
-      "hash": "97e3a80be173d9f1"
+      "hash": "929756063bc7e61a"
     },
     "elements-grid--grid-start-end": {
-      "hash": "240c7f7b6224166b"
+      "hash": "046400b5765327dd"
     },
     "elements-grid--mixed-gutter-modes": {
-      "hash": "fee4fa7329406f63"
+      "hash": "bf622cd188090347"
     },
     "elements-grid--narrow": {
-      "hash": "082f44640cb349e4"
+      "hash": "872e05c367827e9b"
     },
     "elements-grid--offset": {
-      "hash": "04c924748de06992"
+      "hash": "28efce0178a7b577"
     },
     "elements-grid--responsive": {
-      "hash": "16e1a03876d3b27d"
+      "hash": "3b310d7f56c31611"
     },
     "elements-grid--subgrid": {
-      "hash": "3fa33806eda07ff0"
+      "hash": "4a8b31ddc993696b"
     },
     "elements-grid--subgrid-with-row-gap": {
-      "hash": "8cdd3a2bb98f1f25"
+      "hash": "62b3605bb0005b62"
     },
     "elements-grid--with-row-gap": {
-      "hash": "c430c0bfb892e43f"
+      "hash": "be251842c9076230"
     },
     "elements-icon--default": {
-      "hash": "d3d7f393ef974123"
+      "hash": "d0935be843d76197"
     },
     "elements-icon--with-aria-label": {
-      "hash": "6e55bbe47d2e4aaf"
+      "hash": "93ea6a1cb8876841"
     },
     "elements-icon--with-custom-classes": {
-      "hash": "848657a097930e52"
+      "hash": "1d196703d8815df9"
     },
     "elements-icon--with-custom-svg": {
-      "hash": "d162a5e6ac3697ea"
+      "hash": "08a3f0612b5240b8"
     },
     "examples-emptystate--empty-state-in-ui": {
-      "hash": "a57873351a255d16"
+      "hash": "a9b904448efe67df"
     },
     "examples-emptystate--empty-state-isometric": {
-      "hash": "1ff664b2fdf19940"
+      "hash": "32ee991aa0c850a1"
     },
     "examples-emptystate--empty-state-pictogram": {
-      "hash": "2b32e54d8038a1b3"
+      "hash": "cf36ca7946260082"
     },
     "layout-stack--default": {
-      "hash": "610d3daba66362ef"
+      "hash": "098bd1c07148d8cc"
     },
     "layout-stack--horizontal": {
-      "hash": "9cb5f2d98df80e3a"
+      "hash": "76049ad2987c8db8"
     },
     "preview-auto-align--ai-label": {
-      "hash": "74c453c3dffa0198"
+      "hash": "0b2b6ea64243f537"
     },
     "preview-auto-align--popover": {
-      "hash": "57bb1acd9d328931"
+      "hash": "cd3ba38107e6383b"
     },
     "preview-auto-align--toggletip": {
-      "hash": "a171423452f73812"
+      "hash": "0b3e164068b426d2"
     },
     "preview-auto-align--tooltip": {
-      "hash": "3cbf0f901f594cde"
+      "hash": "73e519bb793e135c"
     },
     "preview-card--clickable": {
-      "hash": "1944a66e4cf8e63c"
+      "hash": "863df5dbe2f7f6c9"
     },
     "preview-card--default": {
-      "hash": "8c1596386d0211ea"
+      "hash": "486de93773fdfda5"
     },
     "preview-card--disabled": {
-      "hash": "74d9654c74b7b3da"
+      "hash": "6a469d910a2ae7da"
     },
     "preview-card--minimal": {
-      "hash": "6c87a2439ca19fbd"
+      "hash": "d2e03ae2949028a0"
     },
     "preview-card--productive-and-expressive": {
-      "hash": "403db350a81f0701"
+      "hash": "a0d14b9ad966fd9f"
     },
     "preview-card--with-ai-label": {
-      "hash": "d4c9a30416022000"
+      "hash": "aa4723d934f4789d"
     },
     "preview-card--with-flush-body": {
-      "hash": "678e1cc9b50be496"
+      "hash": "70b2cd450ea855cd"
     },
     "preview-card--with-header-actions": {
-      "hash": "bddb216d081899c6"
+      "hash": "ef20be7794ab44bc"
     },
     "preview-card--with-header-media": {
-      "hash": "25acdf8a3b0dffbb",
+      "hash": "3e6578606fd2e436",
       "repairs": [
         "restored-binary-assets"
       ]
     },
     "preview-card--with-horizontal-media": {
-      "hash": "c14e3fe70fdf754a"
+      "hash": "1acf0e982c5579ee"
     },
     "preview-card--with-icon": {
-      "hash": "412828b390ad00d8"
+      "hash": "1bc8d0501ee73240"
     },
     "preview-card--with-media": {
-      "hash": "1de5baf373d9078c"
+      "hash": "0c10f5e493b990aa"
     },
     "preview-card--with-title-leading-icon": {
-      "hash": "fbf26802adfaba58"
+      "hash": "4ce36acb9dd0d663"
     },
     "preview-card--with-title-media": {
-      "hash": "409ccb37adf682fe",
+      "hash": "a5f3c2228b02f0d9",
       "repairs": [
         "restored-binary-assets"
       ]
     },
     "preview-card--with-title-trailing-icon": {
-      "hash": "89efbc438322589c"
+      "hash": "d15ddaa62ea093b1"
     },
     "preview-card--with-truncated-title": {
-      "hash": "f3c36f0833152d11"
+      "hash": "b733ec1ff1b77eb3"
     },
     "preview-card--with-video": {
-      "hash": "dc0d5332da308c38"
+      "hash": "acd36537ac82016e"
     },
     "preview-chat-button--default": {
-      "hash": "55c71cfb5aa2895d"
+      "hash": "37a10f9404b85a90"
     },
     "preview-chat-button--skeleton": {
-      "hash": "4cb028f99d3c3639"
+      "hash": "0af1e9d2c62adbda"
     },
     "preview-date-picker--default": {
-      "hash": "fb6cdbad021d9680"
+      "hash": "6b5c7bb9f6f6093f"
     },
     "preview-date-picker--range-with-calendar": {
-      "hash": "192a5a3719c8395a"
+      "hash": "b3e5a988d4cbd007"
     },
     "preview-date-picker--range-with-calendar-with-layer": {
-      "hash": "6101a2e971e70139"
+      "hash": "2be040e62c7df281"
     },
     "preview-date-picker--simple": {
-      "hash": "242005e7bbf7a0a3"
+      "hash": "44fe3f79bd87debc"
     },
     "preview-date-picker--simple-with-layer": {
-      "hash": "92683f4cd76811fb"
+      "hash": "7904e53ba929a112"
     },
     "preview-date-picker--single-with-calendar": {
-      "hash": "bf5d160dfc4cec9f"
+      "hash": "ff505a235a8f63a3"
     },
     "preview-date-picker--single-with-calendar-with-layer": {
-      "hash": "a170d73e1bc13fe4"
+      "hash": "e05a1fc5ed75c018"
     },
     "preview-date-picker--skeleton": {
-      "hash": "45dfccdd6ee6d8d7"
+      "hash": "9bb470cfcd49c266"
     },
     "preview-date-picker--with-ai-label": {
-      "hash": "95f24d3289a2ca38"
+      "hash": "4826e9ddcbd7551e"
     },
     "preview-dialog--danger-dialog": {
-      "hash": "518c42eb4bb93b21"
+      "hash": "72b4d480416265e9"
     },
     "preview-dialog--modal": {
-      "hash": "ce7f11c3481ca8d7"
+      "hash": "2c6147ce9a8afcad"
     },
     "preview-dialog--non-modal": {
-      "hash": "3d8b8ae5aaf817d1"
+      "hash": "06edc84928f0459b"
     },
     "preview-dialog--passive-dialog": {
-      "hash": "0f7c4ad1dde4fbf1"
+      "hash": "7f9ad3b1fbf39396"
     },
     "preview-dialog--with-scrolling-content": {
-      "hash": "6d9f3c28a8c58859"
+      "hash": "1cabb94ea8cacb62"
     },
     "preview-form-participation--default": {
-      "hash": "3e732c55917c2c21"
+      "hash": "0c945ef1062ebb1e"
     },
     "preview-preview-layout--default": {
-      "hash": "efad2bd6a92d988a"
+      "hash": "43377c8f548e3ba2"
     },
     "preview-status-indicators-icon-indicator--default": {
-      "hash": "cfac5c81ef3dded9"
+      "hash": "edbbb76cc966afb4"
     },
     "preview-status-indicators-shape-indicator--default": {
-      "hash": "dd9a0685a9084ab8"
+      "hash": "93a8594ce2a2cce1"
     },
     "utilities-overflowhandler--default": {
-      "hash": "1618c3f9626e848b"
+      "hash": "6fd0fcb5ea285fdf"
     }
   }
 }

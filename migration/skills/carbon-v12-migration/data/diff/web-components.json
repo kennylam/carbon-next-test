@@ -1,7 +1,61 @@
 {
   "package": "@carbon/web-components",
   "from": "2.69.0",
-  "to": "3.0.0-alpha.26",
+  "to": "3.0.0-beta.0",
+  "esModules": {
+    "removed": [
+      "components/checkbox/next/checkbox.js",
+      "components/checkbox/next/index.js",
+      "components/combo-box/next/combo-box.js",
+      "components/combo-box/next/index.js",
+      "components/dropdown/next/dropdown.js",
+      "components/dropdown/next/index.js",
+      "components/fluid-combo-box/next/fluid-combo-box.js",
+      "components/fluid-combo-box/next/index.js",
+      "components/fluid-dropdown/next/fluid-dropdown.js",
+      "components/fluid-dropdown/next/index.js",
+      "components/fluid-multi-select/next/fluid-multi-select.js",
+      "components/fluid-multi-select/next/index.js",
+      "components/fluid-search/next/fluid-search.js",
+      "components/fluid-search/next/index.js",
+      "components/fluid-select/next/fluid-select.js",
+      "components/fluid-select/next/index.js",
+      "components/fluid-text-input/next/fluid-text-input.js",
+      "components/fluid-text-input/next/index.js",
+      "components/fluid-time-picker/next/fluid-time-picker.js",
+      "components/fluid-time-picker/next/index.js",
+      "components/multi-select/next/index.js",
+      "components/multi-select/next/multi-select.js",
+      "components/number-input/next/index.js",
+      "components/number-input/next/number-input.js",
+      "components/page-header-deprecated/index.js",
+      "components/page-header-deprecated/page-header-breadcrumb.js",
+      "components/page-header-deprecated/page-header-content-text.js",
+      "components/page-header-deprecated/page-header-content.js",
+      "components/page-header-deprecated/page-header-hero-image.js",
+      "components/page-header-deprecated/page-header-tabs.js",
+      "components/page-header-deprecated/page-header.js",
+      "components/page-header-deprecated/page-header.scss.js",
+      "components/password-input/next/index.js",
+      "components/password-input/next/password-input.js",
+      "components/radio-button/next/index.js",
+      "components/radio-button/next/radio-button-group.js",
+      "components/search/next/index.js",
+      "components/search/next/search.js",
+      "components/select/next/index.js",
+      "components/select/next/select.js",
+      "components/slider/next/index.js",
+      "components/slider/next/slider.js",
+      "components/text-input/next/index.js",
+      "components/text-input/next/text-input.js",
+      "components/textarea/next/index.js",
+      "components/textarea/next/textarea.js",
+      "components/time-picker/next/index.js",
+      "components/time-picker/next/time-picker-select.js",
+      "components/time-picker/next/time-picker.js"
+    ],
+    "added": []
+  },
   "elements": {
     "removed": [
       "cds-preview-checkbox",
@@ -26,27 +80,7 @@
       "cds-preview-time-picker",
       "cds-preview-time-picker-select"
     ],
-    "added": [
-      "cds-accordion-item-skeleton",
-      "cds-accordion-skeleton",
-      "cds-breadcrumb-skeleton",
-      "cds-button-skeleton",
-      "cds-checkbox-skeleton",
-      "cds-code-snippet-skeleton",
-      "cds-date-picker-input-skeleton",
-      "cds-dropdown-skeleton",
-      "cds-menu",
-      "cds-number-input-skeleton",
-      "cds-preview-date-picker-input-skeleton",
-      "cds-progress-indicator-skeleton",
-      "cds-progress-step-skeleton",
-      "cds-radio-button-skeleton",
-      "cds-search-skeleton",
-      "cds-section",
-      "cds-select-skeleton",
-      "cds-slider-skeleton",
-      "cds-structured-list-header-cell-skeleton"
-    ]
+    "added": []
   },
   "elementChanges": {
     "cds-actionable-notification-button": {
@@ -695,14 +729,6 @@
       "addedEvents": [
         "cds-tree-node-selected",
         "cds-tree-node-toggled"
-      ]
-    },
-    "feature-flags": {
-      "deprecatedAttributesInV11": [
-        "enable-experimental-focus-wrap-without-sentinels"
-      ],
-      "deprecatedAttributesInV12": [
-        "enable-experimental-focus-wrap-without-sentinels"
       ]
     }
   }

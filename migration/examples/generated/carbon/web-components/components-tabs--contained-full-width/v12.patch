@@ -1,0 +1,17 @@
+diff --git a/src/story-files/src/components/tabs/stories/tabs-wrapper.ts b/src/story-files/src/components/tabs/stories/tabs-wrapper.ts
+index 10fb474..adff589 100644
+--- a/src/story-files/src/components/tabs/stories/tabs-wrapper.ts
++++ b/src/story-files/src/components/tabs/stories/tabs-wrapper.ts
+@@ -6,10 +6,10 @@
+  */
+ 
+ import { LitElement, html } from 'lit';
+-import { property, state } from 'lit/decorators.js';
+-import { carbonElement as customElement } from '@carbon/web-components/es/globals/decorators/carbon-element.js';
++import { customElement, property, state } from 'lit/decorators.js';
+ import { prefix } from '@carbon/web-components/es/globals/settings.js';
+ import { TABS_TYPE } from '@carbon/web-components/es/components/tabs/tabs.js';
++import '@carbon/web-components/es/components/tabs/index.js';
+ import { TABS_SIZE } from '@carbon/web-components/es/components/tabs/defs.js';
+ import { iconLoader } from '@carbon/web-components/es/globals/internal/icon-loader.js';
+ import Dashboard16 from '@carbon/icons/es/dashboard/16.js';

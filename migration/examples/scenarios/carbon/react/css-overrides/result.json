@@ -11,7 +11,7 @@
     "snapshotsUnchanged": null
   },
   "patch": {
-    "sha256": "e1bb876cfa537a568d1774f55e793a5d2705689d4930e25f6af487edf6f068c6",
+    "sha256": "ef40883f18ec0099ac97bbab7ca3605cd700ed89aab4e2e774170015adaf18c9",
     "files": [
       "package.json",
       "src/overrides.scss"
@@ -24,9 +24,9 @@
       "installed": "12.0.0-alpha.8"
     },
     "@carbon/react": {
-      "tag": "v12-alpha",
-      "planned": "2.0.0-alpha.25",
-      "installed": "2.0.0-alpha.25"
+      "tag": "v12-beta",
+      "planned": "2.0.0-beta.0",
+      "installed": "2.0.0-beta.0"
     }
   },
   "remedies": {

@@ -1,0 +1,13 @@
+diff --git a/src/story.ts b/src/story.ts
+index 7793eaf..6911319 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -5,7 +5,7 @@ import {
+   PROGRESS_BAR_STATUS,
+   PROGRESS_BAR_TYPE,
+ } from '@carbon/web-components/es/components/progress-bar/progress-bar.js';
+-import '@carbon/web-components/es/components/progress-bar/progress-bar.js';
++import '@carbon/web-components/es/components/progress-bar/index.js';
+ 
+ const status = {
+   [`Active (${PROGRESS_BAR_STATUS.ACTIVE})`]: PROGRESS_BAR_STATUS.ACTIVE,

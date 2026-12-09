@@ -1,0 +1,17 @@
+diff --git a/src/story.ts b/src/story.ts
+index da64615..28646eb 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,10 +1,10 @@
+ import { html, render } from 'lit';
+ import { ifDefined } from 'lit/directives/if-defined.js';
+ import '@carbon/web-components/es/components/fluid-combo-box/index.js';
+-import '@carbon/web-components/es/components/combo-box/combo-box-item.js';
++import '@carbon/web-components/es/components/combo-box/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ import '@carbon/web-components/es/components/icon-button/index.js';
+-import '@carbon/web-components/es/components/toggle-tip/toggletip.js';
++import '@carbon/web-components/es/components/toggle-tip/index.js';
+ 
+ const items = [
+   {

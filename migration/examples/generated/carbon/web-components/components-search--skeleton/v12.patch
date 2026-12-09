@@ -1,0 +1,11 @@
+diff --git a/src/story.ts b/src/story.ts
+index 325bbd7..b27eeb9 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,6 +1,5 @@
+ import { html, render } from 'lit';
+ import { SEARCH_SIZE } from '@carbon/web-components/es/components/search/defs.js';
+-import '@carbon/web-components/es/components/search/search-skeleton.js';
+ import '@carbon/web-components/es/components/layer/index.js';
+ import '@carbon/web-components/es/components/search/index.js';
+ 

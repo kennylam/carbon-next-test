@@ -1,0 +1,41 @@
+diff --git a/src/story.ts b/src/story.ts
+index 0348767..18fff9a 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,9 +1,6 @@
+ import { html, render } from 'lit';
+ import { INPUT_SIZE } from '@carbon/web-components/es/components/date-picker/defs.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker-input.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker-input-skeleton.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/calendar-renderer.js';
++import '@carbon/web-components/es/components/date-picker/index.js';
+ import '@carbon/web-components/es/components/layer/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ 
+@@ -41,12 +38,12 @@ const Simple = {
+     warnText,
+   }) => {
+     return html`
+-      <cds-preview-date-picker
++      <cds-date-picker
+         date-format="${dateFormat}"
+         locale="${locale}"
+         max-date="${maxDate}"
+         min-date="${minDate}">
+-        <cds-preview-date-picker-input
++        <cds-date-picker-input
+           ?disabled="${disabled}"
+           label-text="Date Picker label"
+           placeholder="${placeholder}"
+@@ -56,8 +53,8 @@ const Simple = {
+           invalid-text="${invalidText}"
+           ?warn="${warn}"
+           warn-text="${warnText}">
+-        </cds-preview-date-picker-input>
+-      </cds-preview-date-picker>
++        </cds-date-picker-input>
++      </cds-date-picker>
+     `;
+   },
+ };

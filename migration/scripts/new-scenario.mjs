@@ -6,10 +6,12 @@
  *   node migration/scripts/new-scenario.mjs carbon/react overflow-menu --title "OverflowMenu usage"
  *   node migration/scripts/new-scenario.mjs ibm-products/react tearsheet --deps @carbon/ibm-products
  *   node migration/scripts/new-scenario.mjs carbon/styles theme-tokens
+ *   node migration/scripts/new-scenario.mjs carbon/web-components class-imports
  *
  * Writes scenario.json, a stub expected.json and a v11/ project: Vite +
  * strict TypeScript (`build` = `tsc --noEmit && vite build`, so APIs removed
- * in v12 fail the build) and, for React, Vitest + Testing Library (`test`).
+ * in v12 fail the build) and, for React, Vitest + Testing Library (`test`); for
+ * Web Components, Lit and Vitest in jsdom (`test`), with decorators enabled.
  * Carbon packages are `latest`; every other dependency is pinned like the
  * other scenarios (pin-scenarios.mjs: Carbon's own resolution, else
  * examples/scenarios/dependencies.json). Refuses to overwrite an existing
@@ -47,6 +49,7 @@ try {
 }
 
 const react = framework === 'react';
+const wc = framework === 'web-components';
 // Placeholder versions; pinDependencies below sets the real ones.
 const latest = (names) =>
   Object.fromEntries(names.sort().map((name) => [name, 'latest']));
@@ -57,12 +60,14 @@ const pkg = {
   type: 'module',
   scripts: {
     build: 'tsc --noEmit && vite build',
-    ...(react ? { test: 'vitest run' } : {}),
+    ...(react || wc ? { test: 'vitest run' } : {}),
   },
   dependencies: latest(
     react
       ? ['@carbon/react', 'react', 'react-dom', ...values.deps]
-      : ['@carbon/styles', ...values.deps]
+      : wc
+        ? ['@carbon/styles', '@carbon/web-components', 'lit', ...values.deps]
+        : ['@carbon/styles', ...values.deps]
   ),
   devDependencies: latest(
     react
@@ -79,7 +84,9 @@ const pkg = {
           'vite',
           'vitest',
         ]
-      : ['sass', 'typescript', 'vite']
+      : wc
+        ? ['jsdom', 'sass', 'typescript', 'vite', 'vitest']
+        : ['sass', 'typescript', 'vite']
   ),
 };
 const names = ['dependencies', 'devDependencies'].flatMap((f) =>
@@ -117,11 +124,14 @@ const files = {
       module: 'ESNext',
       moduleResolution: 'bundler',
       ...(react ? { jsx: 'react-jsx' } : {}),
+      ...(wc
+        ? { experimentalDecorators: true, useDefineForClassFields: false }
+        : {}),
       strict: true,
       noEmit: true,
       isolatedModules: true,
       skipLibCheck: true,
-      types: react ? ['vite/client', 'vitest/globals'] : ['vite/client'],
+      types: react || wc ? ['vite/client', 'vitest/globals'] : ['vite/client'],
     },
     include: ['src'],
   }),
@@ -186,16 +196,42 @@ window.matchMedia ??= (query: string) =>
   }) as MediaQueryList;
 `,
       }
-    : {
-        'vite.config.ts': `import { defineConfig } from 'vite';
+    : wc
+      ? {
+          'vite.config.ts': `import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./src/setup-tests.ts'],
+    css: false,
+  },
+});
+`,
+          'src/setup-tests.ts': `// Test setup for vitest (jsdom).
+`,
+          'src/main.ts': `import './index.scss';
+`,
+          'src/index.scss': `@use '@carbon/styles';
+`,
+          'src/main.test.ts': `import './main';
+
+it('registers the Carbon elements the app renders', () => {
+  expect(customElements.get('cds-button')).toBeDefined();
+});
+`,
+        }
+      : {
+          'vite.config.ts': `import { defineConfig } from 'vite';
 
 export default defineConfig({});
 `,
-        'src/main.ts': `import './index.scss';
+          'src/main.ts': `import './index.scss';
 `,
-        'src/index.scss': `@use '@carbon/styles';
+          'src/index.scss': `@use '@carbon/styles';
 `,
-      }),
+        }),
 };
 
 for (const [file, content] of Object.entries(files)) {

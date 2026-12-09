@@ -1,0 +1,54 @@
+diff --git a/src/story.ts b/src/story.ts
+index 6feea31..ea61305 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,9 +1,6 @@
+ import { html, render } from 'lit';
+ import { INPUT_SIZE } from '@carbon/web-components/es/components/date-picker/defs.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker-input.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/date-picker-input-skeleton.js';
+-import '@carbon/web-components/es/components/date-picker/next/components/calendar-renderer.js';
++import '@carbon/web-components/es/components/date-picker/index.js';
+ import '@carbon/web-components/es/components/layer/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ 
+@@ -41,14 +38,14 @@ const RangeWithCalendarWithLayer = {
+     warnText,
+   }) => {
+     return html`
+-      <cds-preview-date-picker
++      <cds-date-picker
+         date-format="${dateFormat}"
+         ?disabled="${disabled}"
+         locale="${locale}"
+         max-date="${maxDate}"
+         min-date="${minDate}"
+         ?readonly="${readonly}">
+-        <cds-preview-date-picker-input
++        <cds-date-picker-input
+           kind="from"
+           label-text="Start date"
+           placeholder="${placeholder}"
+@@ -57,8 +54,8 @@ const RangeWithCalendarWithLayer = {
+           invalid-text="${invalidText}"
+           ?warn="${warn}"
+           warn-text="${warnText}">
+-        </cds-preview-date-picker-input>
+-        <cds-preview-date-picker-input
++        </cds-date-picker-input>
++        <cds-date-picker-input
+           kind="to"
+           label-text="End date"
+           placeholder="${placeholder}"
+@@ -67,8 +64,8 @@ const RangeWithCalendarWithLayer = {
+           invalid-text="${invalidText}"
+           ?warn="${warn}"
+           warn-text="${warnText}">
+-        </cds-preview-date-picker-input>
+-      </cds-preview-date-picker>
++        </cds-date-picker-input>
++      </cds-date-picker>
+     `;
+   },
+ };

@@ -1,6 +1,6 @@
 {
   "package": "@carbon/layout",
-  "version": "12.0.0-alpha.10",
+  "version": "12.0.0-beta.0",
   "exports": [
     "baseFontSize",
     "borderRadius",

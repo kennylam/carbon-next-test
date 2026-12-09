@@ -1,0 +1,74 @@
+{
+  "findings": [
+    {
+      "id": "button-class-import",
+      "file": "src/main.ts",
+      "symbol": "import:@carbon/web-components/es/components/button/button.js",
+      "outcome": "codemod",
+      "codemod": "wc-add-barrel-imports"
+    },
+    {
+      "id": "text-input-value-import",
+      "file": "src/main.ts",
+      "symbol": "import:@carbon/web-components/es/components/text-input/text-input.js",
+      "outcome": "codemod",
+      "codemod": "wc-add-barrel-imports",
+      "note": "Value import: kept, with the barrel imported beside it."
+    },
+    {
+      "id": "carbon-element",
+      "file": "src/status-badge.ts",
+      "symbol": "import:@carbon/web-components/es/globals/decorators/carbon-element.js",
+      "outcome": "codemod",
+      "codemod": "wc-carbon-element-to-lit"
+    },
+    {
+      "id": "button-visual",
+      "file": "src/main.ts",
+      "symbol": "<cds-button>",
+      "outcome": "no-change"
+    }
+  ],
+  "testGaps": [
+    {
+      "id": "button-visual",
+      "file": "src/main.test.ts",
+      "breaks": false,
+      "reason": "cds-button padding and radius change; the tests only check registration.",
+      "suggestion": "Visual regression coverage for the button."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "import '@carbon/web-components/es/components/button/button.js'",
+      "files": "src/**/*.ts",
+      "reason": "a side-effect class-file import registers nothing in v3"
+    },
+    {
+      "pattern": "carbonElement",
+      "files": "src/**/*.ts",
+      "reason": "removed in v3"
+    }
+  ],
+  "mustContain": [
+    {
+      "pattern": "components/button/index.js",
+      "files": "src/main.ts",
+      "reason": "the button barrel registers cds-button"
+    },
+    {
+      "pattern": "components/text-input/index.js",
+      "files": "src/main.ts",
+      "reason": "the text-input barrel registers cds-text-input"
+    },
+    {
+      "pattern": "customElement",
+      "files": "src/status-badge.ts",
+      "reason": "Lit's customElement replaces carbonElement"
+    }
+  ],
+  "verify": {
+    "build": true,
+    "test": true
+  }
+}

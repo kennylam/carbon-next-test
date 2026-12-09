@@ -17,6 +17,15 @@ export function loadData() {
     diff: {
       react: read('diff', 'react.json'),
       styles: read('diff', 'styles.json'),
+      motion: read('diff', 'motion.json'),
+      webComponents: read('diff', 'web-components.json'),
+    },
+    api: {
+      v11: { styles: read('api', 'v11', 'styles.json') },
+      v12: {
+        styles: read('api', 'v12', 'styles.json'),
+        webComponents: read('api', 'v12', 'web-components.json'),
+      },
     },
   };
   return cache;

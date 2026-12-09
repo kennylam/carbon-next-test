@@ -1,0 +1,13 @@
+diff --git a/src/story.ts b/src/story.ts
+index cb5b705..37cead4 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,7 +1,6 @@
+ import { html, render } from 'lit';
+ import { INPUT_SIZE } from '@carbon/web-components/es/components/date-picker/defs.js';
+-import '@carbon/web-components/es/components/date-picker/date-picker.js';
+-import '@carbon/web-components/es/components/date-picker/date-picker-input-skeleton.js';
++import '@carbon/web-components/es/components/date-picker/index.js';
+ import '@carbon/web-components/es/components/layer/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ 

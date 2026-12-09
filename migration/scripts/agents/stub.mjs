@@ -69,6 +69,7 @@ export async function turn({ cwd, env, message, session }) {
       path.join(s.runDir, 'plan.json'),
       '--class-map',
       '--snapshots',
+      '--element-internals',
     ]);
     const tasks = JSON.parse(
       fs.readFileSync(path.join(s.runDir, 'tasks', 'tasks.json'), 'utf8')

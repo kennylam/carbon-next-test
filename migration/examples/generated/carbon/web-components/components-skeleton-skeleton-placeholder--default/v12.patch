@@ -1,0 +1,11 @@
+diff --git a/src/story.ts b/src/story.ts
+index dfec1d0..d2a872f 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,5 +1,5 @@
+ import { html, render } from 'lit';
+-import '@carbon/web-components/es/components/skeleton-placeholder/skeleton-placeholder.js';
++import '@carbon/web-components/es/components/skeleton-placeholder/index.js';
+ 
+ const Default = {
+   args: {

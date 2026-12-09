@@ -68,10 +68,12 @@ function scriptKind(file) {
 
 /**
  * @returns {{
- *   imports: {source, imported, local, line}[],
+ *   imports: {source, imported, local, line, endLine, typeOnly?}[],
  *   elements: {tag, local, member, line, attrs, childrenText, selfClosing}[],
  *   calls: {callee, arg, line}[],   // f('string', …) with an identifier callee
  *   tests: {name, line, text, jsx: string[]}[],
+ *   templates: {text, line}[],   // template literals (and strings with a custom
+ *                                // element tag): ${…} becomes ${} with its newlines kept
  * }}
  */
 export function scanJs(file, code) {
@@ -88,6 +90,9 @@ export function scanJs(file, code) {
   const elements = [];
   const tests = [];
   const calls = [];
+  const templates = [];
+  const endLineOf = (node) =>
+    sf.getLineAndCharacterOfPosition(node.getEnd()).line + 1;
 
   function staticOf(expr) {
     if (ts.isStringLiteral(expr) || ts.isNoSubstitutionTemplateLiteral(expr))
@@ -199,7 +204,10 @@ export function scanJs(file, code) {
       const source = node.moduleSpecifier.text;
       const clause = node.importClause;
       const line = lineOf(node);
-      if (!clause) imports.push({ source, imported: null, local: null, line });
+      const endLine = endLineOf(node);
+      const typeOnly = clause?.isTypeOnly ? { typeOnly: true } : {};
+      if (!clause)
+        imports.push({ source, imported: null, local: null, line, endLine });
       else {
         if (clause.name)
           imports.push({
@@ -207,10 +215,19 @@ export function scanJs(file, code) {
             imported: 'default',
             local: clause.name.text,
             line,
+            endLine,
+            ...typeOnly,
           });
         const b = clause.namedBindings;
         if (b && ts.isNamespaceImport(b))
-          imports.push({ source, imported: '*', local: b.name.text, line });
+          imports.push({
+            source,
+            imported: '*',
+            local: b.name.text,
+            line,
+            endLine,
+            ...typeOnly,
+          });
         if (b && ts.isNamedImports(b))
           for (const s of b.elements)
             imports.push({
@@ -218,6 +235,8 @@ export function scanJs(file, code) {
               imported: (s.propertyName ?? s.name).text,
               local: s.name.text,
               line: lineOf(s),
+              endLine,
+              ...(clause.isTypeOnly || s.isTypeOnly ? { typeOnly: true } : {}),
             });
       }
     } else if (
@@ -233,6 +252,20 @@ export function scanJs(file, code) {
         local: null,
         line: lineOf(node),
       });
+    } else if (ts.isTemplateExpression(node)) {
+      let text = node.head.text;
+      for (const span of node.templateSpans) {
+        const expr = span.expression.getText(sf);
+        text += `\${}${'\n'.repeat((expr.match(/\n/g) ?? []).length)}${span.literal.text}`;
+      }
+      templates.push({ text, line: lineOf(node) });
+    } else if (ts.isNoSubstitutionTemplateLiteral(node)) {
+      templates.push({ text: node.text, line: lineOf(node) });
+    } else if (
+      ts.isStringLiteral(node) &&
+      /<[a-z][a-z0-9]*-[a-z0-9-]*[\s>/]/.test(node.text)
+    ) {
+      templates.push({ text: node.text, line: lineOf(node) });
     } else if (ts.isJsxElement(node)) {
       const children = node.children
         .map((c) => c.getText(sf))
@@ -273,5 +306,5 @@ export function scanJs(file, code) {
     ts.forEachChild(node, visit);
   }
   visit(sf);
-  return { imports, elements, calls, tests };
+  return { imports, elements, calls, tests, templates };
 }

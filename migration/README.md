@@ -224,6 +224,6 @@ migration scoring until fixed upstream. The current list is `build.failed` in
 the latest `history/<version>.json`. This table adds the human-readable
 diagnosis.
 
-| Example                                        | Cause                                                                                                                                            |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `carbon/web-components/elements-grid--default` | `grid-story.scss` emits `::part(grid) .sb-column`, which is invalid CSS (nothing may follow `::part()`); Vite's lightningcss minifier rejects it |
+| Example                                                        | Cause                                                                                                                                            |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `carbon/web-components/elements-grid--*` (all 11 grid stories) | `grid-story.scss` emits `::part(grid) .sb-column`, which is invalid CSS (nothing may follow `::part()`); Vite's lightningcss minifier rejects it |

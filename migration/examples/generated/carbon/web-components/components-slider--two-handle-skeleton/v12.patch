@@ -1,0 +1,12 @@
+diff --git a/src/story.ts b/src/story.ts
+index e5eb98e..8a9f747 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -1,6 +1,6 @@
+ import { html, render } from 'lit';
+ import '@carbon/web-components/es/components/slider/index.js';
+-import '@carbon/web-components/es/components/form/form-item.js';
++import '@carbon/web-components/es/components/form/index.js';
+ import '@carbon/web-components/es/components/layer/index.js';
+ 
+ const TwoHandleSkeleton = {

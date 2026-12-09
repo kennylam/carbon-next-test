@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { runScssStep } from './scss-transforms.mjs';
+import { runMarkupStep } from './markup-transforms.mjs';
 
 const npm = (args, options = {}) =>
   execFileSync('npm', args, {
@@ -86,6 +87,7 @@ export const SKILL_TRANSFORMS = path.join(
  */
 export function runCodemod(tools, dir, step, parser = 'tsx') {
   if (step.source === 'skill-scss') return runScssStep(dir, step);
+  if (step.source === 'skill-markup') return runMarkupStep(dir, step);
   const transforms =
     step.source === 'skill' ? SKILL_TRANSFORMS : tools.transforms;
   const args = [

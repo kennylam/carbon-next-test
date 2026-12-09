@@ -1,0 +1,13 @@
+diff --git a/src/story.ts b/src/story.ts
+index ea3fab3..2870695 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -6,6 +6,8 @@ import {
+   BUTTON_SIZE,
+ } from '@carbon/web-components/es/components/button/button.js';
+ 
++import '@carbon/web-components/es/components/button/index.js';
++
+ const defaultArgs = {
+   accept: 'image/jpeg',
+   buttonKind: BUTTON_KIND.PRIMARY,

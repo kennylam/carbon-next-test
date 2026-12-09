@@ -1,0 +1,17 @@
+diff --git a/src/story.ts b/src/story.ts
+index fb7a51c..dd97296 100644
+--- a/src/story.ts
++++ b/src/story.ts
+@@ -4,9 +4,9 @@ import View16 from '@carbon/icons/es/view/16.js';
+ import FolderOpen16 from '@carbon/icons/es/folder--open/16.js';
+ import Folders16 from '@carbon/icons/es/folders/16.js';
+ import { INPUT_SIZE } from '@carbon/web-components/es/components/text-input/text-input.js';
+-import '@carbon/web-components/es/components/number-input/number-input.js';
+-import '@carbon/web-components/es/components/number-input/number-input-skeleton.js';
+-import '@carbon/web-components/es/components/form/form-item.js';
++import '@carbon/web-components/es/components/text-input/index.js';
++import '@carbon/web-components/es/components/number-input/index.js';
++import '@carbon/web-components/es/components/form/index.js';
+ import '@carbon/web-components/es/components/ai-label/index.js';
+ import '@carbon/web-components/es/components/icon-button/index.js';
+ 
