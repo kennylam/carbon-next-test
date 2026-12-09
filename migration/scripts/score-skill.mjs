@@ -25,7 +25,12 @@ import { dryRun } from '../skills/carbon-v12-migration/scripts/plan.mjs';
 import { listExamples, migrationRoot, scenariosRoot, toJson } from './lib.mjs';
 
 // What the skill covers so far. Widen as phases land.
-const IN_SCOPE = ['carbon/react/', 'carbon/styles/', 'carbon/web-components/'];
+const IN_SCOPE = [
+  'carbon/react/',
+  'carbon/styles/',
+  'carbon/web-components/',
+  'ibm-products/react/',
+];
 
 const { values } = parseArgs({
   options: {

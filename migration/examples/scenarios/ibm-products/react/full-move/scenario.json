@@ -1,0 +1,14 @@
+{
+  "slug": "full-move",
+  "ecosystem": "ibm-products",
+  "framework": "react",
+  "title": "Every ibm-products use has a scripted path",
+  "description": "SidePanel (moved to core), UserProfileImage with initials (renamed UserAvatar), HTTPError404 (becomes FullPageError) and the ibm-products Sass load: nothing is left on ibm-products, so the dependency and its styles go.",
+  "exercises": [
+    "import-move",
+    "codemod:ibm-products-update-userprofileimage",
+    "codemod:ibm-products-update-http-errors",
+    "codemod:v12-scss-ibm-products",
+    "package-removed"
+  ]
+}

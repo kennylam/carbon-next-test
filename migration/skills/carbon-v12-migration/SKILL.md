@@ -26,9 +26,11 @@ tools and a TypeScript parser) into the OS temp directory on first use; the
 app's own TypeScript version doesn't matter.
 
 **Scope (v0):** `@carbon/react`, Carbon Sass (`@carbon/react/scss/*`,
-`@carbon/styles`) and `@carbon/web-components`. `@carbon/ibm-products`, dotcom,
-ai-chat and Angular aren't covered yet. If the app uses them, say so in the
-summary; don't migrate them.
+`@carbon/styles`), `@carbon/web-components` and `@carbon/ibm-products`
+(React): its components that moved to `@carbon/react` are migrated there, and
+the rest are reported as blocked. `@carbon/ibm-products-web-components`,
+dotcom, ai-chat and Angular aren't covered yet. If the app uses them, say so in
+the summary; don't migrate them.
 
 ## Who you're talking to
 
@@ -60,7 +62,10 @@ they say. So:
 - **Never add `<FeatureFlags enableV12…>` wrappers.** They opt v11 apps into v12
   behaviour; in v12 that behaviour is the default. Never run a codemod that
   `data/codemods.json` marks `"run": false` (`apply.mjs` doesn't).
-- `@carbon/ibm-products` has no v12 release; it stays on v11.
+- `@carbon/ibm-products` is deprecated and has no v12 release. Never offer
+  staying on it as a remedy. It stays in `package.json` only while something
+  blocked still imports it, and the report then warns that the app mixes
+  Carbon majors.
 - Don't change the user's checkout. Don't commit or push. Leave the worktree's
   changes uncommitted for the user to review.
 
@@ -111,8 +116,9 @@ worktree: ../app-carbon-v12 carbon-v12-migration
 Stop and report; don't work around any of these:
 
 - Node 20.11+ or npm is missing.
-- The app has no in-scope Carbon package (only `@carbon/ibm-products`, dotcom,
-  ai-chat or Angular): there is nothing to migrate yet.
+- The app has no in-scope Carbon package (only
+  `@carbon/ibm-products-web-components`, dotcom, ai-chat or Angular): there is
+  nothing to migrate yet.
 - The user asked for a dry run only: stop after step 1.
 - No explicit yes to apply (or, unattended, a missing decision).
 - Applying needs git, and the app isn't in a git repository.
@@ -137,8 +143,8 @@ looking. Look first (read-only), then offer the paths.
    - **Apps:** `package.json` files (outside `node_modules`) that depend on
      `@carbon/*`. A monorepo may have several.
    - **Carbon packages** in each: in scope (`@carbon/react`, Carbon Sass,
-     `@carbon/web-components`) or not yet (`@carbon/ibm-products`, dotcom,
-     ai-chat, Angular).
+     `@carbon/web-components`, `@carbon/ibm-products`) or not yet
+     (`@carbon/ibm-products-web-components`, dotcom, ai-chat, Angular).
    - **Git:** is it a repository; current branch; uncommitted changes
      (`git status --short`).
    - **Tests:** is there a `test` script.

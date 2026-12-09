@@ -1,0 +1,87 @@
+{
+  "scenario": "ibm-products/react/mixed",
+  "ok": true,
+  "checks": {
+    "done": true,
+    "build": true,
+    "test": true,
+    "content": true,
+    "patchApplies": true,
+    "reproduces": true,
+    "onlyDependencyChanges": null,
+    "snapshotsUnchanged": null
+  },
+  "patch": {
+    "sha256": "31c7da4fd525b901ab91841a7d582fe6ae7f09f855a6b2edb28f38db85227be3",
+    "files": [
+      "package.json",
+      "src/ProjectCard.tsx",
+      "src/ProjectPanel.tsx"
+    ]
+  },
+  "versions": {
+    "@carbon/react": {
+      "tag": "v12-beta",
+      "planned": "2.0.0-beta.0",
+      "installed": "2.0.0-beta.0"
+    }
+  },
+  "remedies": {},
+  "notCovered": [],
+  "scriptedTestFixes": {
+    "classMap": [],
+    "snapshots": [],
+    "testEnv": []
+  },
+  "tasks": [],
+  "done": {
+    "retained": [
+      "src/ProjectCard.tsx:import:@carbon/ibm-products#TagSet"
+    ],
+    "open": [],
+    "unaccounted": []
+  },
+  "build": "pass",
+  "tests": {
+    "total": 2,
+    "failed": []
+  },
+  "content": [
+    {
+      "kind": "mustContain",
+      "pattern": "UserAvatar",
+      "files": "src/ProjectCard.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustContain",
+      "pattern": "\"@carbon/ibm-products\"",
+      "files": "package.json",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "<(UserProfileImage|ExpressiveCard)\\b|import[^;]*\\b(UserProfileImage|ExpressiveCard)\\b",
+      "files": "src/**/*.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "SidePanel[^\\n]*from '@carbon/ibm-products'|from '@carbon/ibm-products'[^;]*SidePanel",
+      "files": "src/ProjectPanel.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "<UserAvatar[^>]*renderIcon",
+      "files": "src/ProjectCard.tsx",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+diff --git a/package.json b/package.json
+index fb9618b..148c367 100644
+--- a/package.json
++++ b/package.json
+@@ -7,8 +7,7 @@
+     "test": "vitest run"
+   },
+   "dependencies": {
+-    "@carbon/ibm-products": "latest",
+-    "@carbon/react": "latest",
++    "@carbon/react": "v12-beta",
+     "react": "19.3.1",
+     "react-dom": "19.3.1"
+   },
+diff --git a/src/NotFound.tsx b/src/NotFound.tsx
+index 147ffcf..21ff95a 100644
+--- a/src/NotFound.tsx
++++ b/src/NotFound.tsx
+@@ -1,12 +1,12 @@
+-import { HTTPError404 } from '@carbon/ibm-products';
++import { Link, FullPageError } from "@carbon/react";
+ 
+ export function NotFound() {
+   return (
+-    <HTTPError404
+-      errorCodeLabel="Error 404"
++    <FullPageError
++      label="Error 404"
+       title="Page not found"
+       description="The project you asked for doesn't exist."
+-      links={[{ href: '/projects', text: 'All projects' }]}
+-    />
++      children={<><Link href={"/projects"}>All projects</Link></>}
++      kind="404" />
+   );
+ }
+diff --git a/src/ProjectPanel.tsx b/src/ProjectPanel.tsx
+index c84948c..12561a8 100644
+--- a/src/ProjectPanel.tsx
++++ b/src/ProjectPanel.tsx
+@@ -1,5 +1,4 @@
+-import { TextInput } from '@carbon/react';
+-import { SidePanel, UserProfileImage } from '@carbon/ibm-products';
++import { TextInput, SidePanel, UserAvatar } from '@carbon/react';
+ 
+ /** SidePanel moved to @carbon/react unchanged; UserProfileImage is UserAvatar. */
+ export function ProjectPanel({
+@@ -18,13 +17,7 @@ export function ProjectPanel({
+       size="md"
+       includeOverlay
+       actions={[{ kind: 'primary', label: 'Done', onClick: onClose }]}>
+-      <UserProfileImage
+-        initials="Ada Lovelace"
+-        kind="user"
+-        size="lg"
+-        theme="light"
+-        tooltipText="Owner"
+-      />
++      <UserAvatar name="Ada Lovelace" size="lg" tooltipText="Owner" />
+       <TextInput id="panel-owner" labelText="Owner" defaultValue="Ada" />
+     </SidePanel>
+   );
+diff --git a/src/index.scss b/src/index.scss
+index 20a18f1..1862f66 100644
+--- a/src/index.scss
++++ b/src/index.scss
+@@ -1,2 +1 @@
+ @use '@carbon/react';
+-@use '@carbon/ibm-products/scss/index-without-carbon';

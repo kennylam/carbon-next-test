@@ -1,0 +1,103 @@
+{
+  "findings": [
+    {
+      "id": "side-panel",
+      "file": "src/ProjectPanel.tsx",
+      "symbol": "import:@carbon/ibm-products#SidePanel",
+      "outcome": "codemod",
+      "codemod": "v12-ibm-products-to-core",
+      "v12Doc": "Components migrated from `@carbon/ibm-products`",
+      "note": "Import from @carbon/react; the API is unchanged."
+    },
+    {
+      "id": "user-avatar",
+      "file": "src/ProjectPanel.tsx",
+      "symbol": "import:@carbon/ibm-products#UserProfileImage",
+      "outcome": "codemod",
+      "codemod": "ibm-products-update-userprofileimage",
+      "codemodAlso": [
+        "v12-ibm-products-userprofileimage-prep",
+        "v12-ibm-products-to-core"
+      ],
+      "v12Doc": "Components migrated from `@carbon/ibm-products`",
+      "note": "The prep step drops kind (the initials win), then it becomes UserAvatar with name, imported from @carbon/react."
+    },
+    {
+      "id": "not-found",
+      "file": "src/NotFound.tsx",
+      "symbol": "import:@carbon/ibm-products#HTTPError404",
+      "outcome": "codemod",
+      "codemod": "ibm-products-update-http-errors",
+      "codemodAlso": ["v12-ibm-products-to-core"],
+      "v12Doc": "Components migrated from `@carbon/ibm-products`",
+      "note": "Becomes FullPageError kind=\"404\" with label and Link children, imported from @carbon/react."
+    },
+    {
+      "id": "products-sass",
+      "file": "src/index.scss",
+      "symbol": "entry:@carbon/ibm-products/scss/index-without-carbon",
+      "outcome": "codemod",
+      "codemod": "v12-scss-ibm-products",
+      "v12Doc": "Components migrated from `@carbon/ibm-products`",
+      "note": "Nothing imports from @carbon/ibm-products afterwards and the app loads all of @carbon/react, so the load is removed."
+    }
+  ],
+  "testGaps": [
+    {
+      "id": "panel-visual",
+      "file": "src/ProjectPanel.tsx",
+      "breaks": false,
+      "component": "UserAvatar",
+      "reason": "No test imports ProjectPanel directly, and UserAvatar looks different from UserProfileImage (no theme).",
+      "suggestion": "Add a render or visual test for the panel."
+    },
+    {
+      "id": "not-found-visual",
+      "file": "src/NotFound.tsx",
+      "breaks": false,
+      "component": "FullPageError",
+      "reason": "No test imports NotFound directly; FullPageError's layout differs from HTTPError404.",
+      "suggestion": "Add a render or visual test for the error page."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "@carbon/ibm-products",
+      "files": "package.json",
+      "reason": "nothing stays on ibm-products, so the dependency goes"
+    },
+    {
+      "pattern": "@carbon/ibm-products",
+      "files": "src/**/*.{ts,tsx,scss}",
+      "reason": "no imports or Sass loads of ibm-products remain"
+    },
+    {
+      "pattern": "<UserAvatar[^>]*renderIcon",
+      "files": "src/ProjectPanel.tsx",
+      "reason": "the avatar had initials; renderIcon would show an icon instead"
+    },
+    {
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "reason": "v12 behaviour is the default; the enable-v12-* codemods' FeatureFlags wrappers are for v11 opt-in only"
+    }
+  ],
+  "mustContain": [
+    {
+      "pattern": "UserAvatar",
+      "files": "src/ProjectPanel.tsx"
+    },
+    {
+      "pattern": "FullPageError",
+      "files": "src/NotFound.tsx"
+    },
+    {
+      "pattern": "@use '@carbon/react'",
+      "files": "src/index.scss"
+    }
+  ],
+  "verify": {
+    "build": true,
+    "test": true
+  }
+}

@@ -29,16 +29,16 @@ migration/
         └── v12.patch  result.json                # committed, written only by run-scenario.mjs
 ```
 
-| Path                          | v11 source                            | `<id>`                  | Status    |
-| ----------------------------- | ------------------------------------- | ----------------------- | --------- |
-| `carbon/react`                | `@carbon/react`                       | Storybook story id      | generated |
-| `carbon/web-components`       | `@carbon/web-components`              | Storybook story id      | generated |
-| `carbon/angular`              | `carbon-components-angular`           | Storybook story id      | planned   |
-| `ibm-products/react`          | `@carbon/ibm-products`                | Storybook story id      | planned   |
-| `ibm-products/web-components` | `@carbon/ibm-products-web-components` | Storybook story id      | planned   |
-| `ibmdotcom/web-components`    | `@carbon/ibmdotcom-web-components`    | Storybook story id      | planned   |
-| `ai-chat/react`               | `@carbon/ai-chat`                     | upstream example folder | planned   |
-| `ai-chat/web-components`      | `@carbon/ai-chat`                     | upstream example folder | planned   |
+| Path                          | v11 source                            | `<id>`                  | Status                            |
+| ----------------------------- | ------------------------------------- | ----------------------- | --------------------------------- |
+| `carbon/react`                | `@carbon/react`                       | Storybook story id      | generated                         |
+| `carbon/web-components`       | `@carbon/web-components`              | Storybook story id      | generated                         |
+| `carbon/angular`              | `carbon-components-angular`           | Storybook story id      | planned                           |
+| `ibm-products/react`          | `@carbon/ibm-products`                | Storybook story id      | scenarios (3); generated: planned |
+| `ibm-products/web-components` | `@carbon/ibm-products-web-components` | Storybook story id      | planned                           |
+| `ibmdotcom/web-components`    | `@carbon/ibmdotcom-web-components`    | Storybook story id      | planned                           |
+| `ai-chat/react`               | `@carbon/ai-chat`                     | upstream example folder | planned                           |
+| `ai-chat/web-components`      | `@carbon/ai-chat`                     | upstream example folder | planned                           |
 
 ## Inputs and history
 

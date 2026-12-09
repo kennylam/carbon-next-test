@@ -52,6 +52,31 @@ export function checkData(data = loadData()) {
   }
   for (const c of data.testClassMap.classes)
     if (!c.evidence) problems.push(`test-class-map ${c.from}: no evidence`);
+  const c4ip = data.ibmProducts;
+  const runs = (name) =>
+    data.codemods.transforms.some((t) => t.name === name && t.run);
+  for (const [name, c] of Object.entries(c4ip.codemods)) {
+    if (!runs(c.codemod))
+      problems.push(
+        `ibm-products ${name}: codemod ${c.codemod} isn't a transform that runs`
+      );
+    for (const a of c.also ?? [])
+      if (!runs(a))
+        problems.push(
+          `ibm-products ${name}: also ${a} isn't a transform that runs`
+        );
+    if (!c.becomes || !c.note)
+      problems.push(`ibm-products ${name}: codemod without becomes/note`);
+  }
+  for (const [id, g] of Object.entries(c4ip.blocked)) {
+    if (!g.reason) problems.push(`ibm-products blocked.${id}: no reason`);
+    for (const r of g.remedies ?? [])
+      if (!r.id || !r.text)
+        problems.push(`ibm-products blocked.${id}: remedy without id/text`);
+  }
+  for (const t of ['v12-ibm-products-to-core', 'v12-scss-ibm-products'])
+    if (!runs(t))
+      problems.push(`ibm-products: ${t} isn't a transform that runs`);
   const stamp = readBuiltFor();
   if (stamp !== builtFor(data.versions))
     problems.push(

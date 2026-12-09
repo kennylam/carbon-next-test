@@ -228,7 +228,7 @@ export function renderReport(plan, { outDir }) {
     );
     for (const d of plan.dependencies)
       push(
-        `| \`${d.name}\` | ${d.from} | ${d.keep ? `${d.from} (${d.note})` : `${d.to} (\`${d.tag}\`)`} |`
+        `| \`${d.name}\` | ${d.from} | ${d.remove ? `removed (${d.note})` : d.keep ? `${d.from} (${d.note})` : `${d.to} (\`${d.tag}\`)`} |`
       );
     push('');
   }

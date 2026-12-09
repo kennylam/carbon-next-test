@@ -9,7 +9,8 @@
  * not-covered; see references/outcomes.md), and works out which tests break
  * or can't see a change (test gaps). Prints JSON to stdout unless --out is given.
  *
- * Scope (v0): @carbon/react and its Sass (@carbon/react/scss, @carbon/styles).
+ * Scope: @carbon/react and its Sass (@carbon/react/scss, @carbon/styles),
+ * @carbon/web-components, and @carbon/ibm-products (lib/ibm-products-audit.mjs).
  */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -25,6 +26,7 @@ import { JS_EXT, listSourceFiles, resolveRelative } from './lib/files.mjs';
 import { isTestFile, loadTypeScript, scanJs } from './lib/js.mjs';
 import { scanScss } from './lib/scss.mjs';
 import { auditWebComponents } from './lib/wc-audit.mjs';
+import { auditIbmProducts } from './lib/ibm-products-audit.mjs';
 
 const require = createRequire(import.meta.url);
 /** The transform's own table decides what it covers. */
@@ -76,6 +78,7 @@ function fromRule(rule) {
   for (const key of [
     'outcome',
     'codemod',
+    'codemodAlso',
     'codemodOptions',
     'v12Doc',
     'note',
@@ -498,6 +501,9 @@ export async function audit(targetDir, { components, paths } = {}) {
     add,
   });
 
+  // ibm-products: test files too, so nothing is left importing the package.
+  const ibmProducts = auditIbmProducts({ files, scans, read, data, add });
+
   let list = [...findings.values()];
   if (components?.length) {
     const wanted = new Set(components.map((c) => c.toLowerCase()));
@@ -538,6 +544,7 @@ export async function audit(targetDir, { components, paths } = {}) {
     scope: components?.length ? components : 'all',
     paths: under,
     prefix,
+    ibmProducts,
     files: files.length,
     tests: testInfo,
     testEnvFixes,
@@ -819,7 +826,7 @@ function findTestGaps(
       : [f.file];
     for (const owner of owners) {
       const covering = coverage.get(owner);
-      if (covering && f.testImpact !== 'visual') continue;
+      if (covering && f.testImpact !== 'visual' && !f.alsoVisual) continue;
       const file = covering ? [...covering.keys()][0] : owner;
       const key = `${file}\0visual`;
       const gap = gaps.get(key) ?? {

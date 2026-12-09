@@ -1,0 +1,239 @@
+{
+  "$comment": "What each @carbon/ibm-products (c4ip) export becomes in v12. Curated from ADR 0009 and a TypeScript comparison of c4ip 2.105.0 with @carbon/react 2.0.0-beta.0 (props per component). ibm-products is deprecated at v12 and stays on v11 Carbon: the skill never offers staying on it. Import moves (same props) are the MOVES table in codemods/transforms/v12-ibm-products-to-core.js; removedProps lists c4ip props the core component lacks. codemods: an upstream or skill transform rewrites the use (after the also transforms, in codemods.json order), then v12-ibm-products-to-core moves the import. blocked: no scripted path; remedies are alternatives. Anything else is blocked with defaultBlocked (ADR 0009 doesn't cover it and core has no equivalent). scss: core component module per core export, loaded when the app's Sass doesn't load the whole @carbon/react.",
+  "package": "@carbon/ibm-products",
+  "v12Doc": "Components migrated from `@carbon/ibm-products`",
+  "removedProps": {
+    "previewCandidate__ConditionBuilder": {
+      "initialState": "Core ConditionBuilder has no initialState prop.",
+      "getConditionState": "Core ConditionBuilder has no getConditionState prop."
+    }
+  },
+  "codemods": {
+    "Tearsheet": {
+      "codemod": "ibm-products-update-tearsheet",
+      "also": ["v12-ibm-products-tearsheet-close"],
+      "becomes": "preview__Tearsheet",
+      "note": "Monolithic props become the composable Tearsheet (Header, HeaderContent, Influencer, NavigationBar, Body, MainContent, Footer actions); then the import moves to @carbon/react."
+    },
+    "PageHeader": {
+      "codemod": "ibm-products-update-page-header-composable",
+      "becomes": "PageHeader",
+      "note": "Monolithic props become the composable PageHeader (BreadcrumbBar, Content, ContentText, TabBar, TagOverflow), imported from @carbon/react."
+    },
+    "UserProfileImage": {
+      "codemod": "ibm-products-update-userprofileimage",
+      "also": ["v12-ibm-products-userprofileimage-prep"],
+      "becomes": "UserAvatar",
+      "note": "Renamed to UserAvatar (icons from @carbon/react/icons); then the import moves to @carbon/react."
+    },
+    "HTTPError403": {
+      "codemod": "ibm-products-update-http-errors",
+      "becomes": "FullPageError",
+      "note": "Becomes FullPageError; then the import moves to @carbon/react."
+    },
+    "HTTPError404": {
+      "codemod": "ibm-products-update-http-errors",
+      "becomes": "FullPageError",
+      "note": "Becomes FullPageError; then the import moves to @carbon/react."
+    },
+    "HTTPErrorOther": {
+      "codemod": "ibm-products-update-http-errors",
+      "becomes": "FullPageError",
+      "note": "Becomes FullPageError; then the import moves to @carbon/react."
+    },
+    "ExpressiveCard": {
+      "codemod": "v12-ibm-products-card",
+      "becomes": "preview__Card",
+      "note": "Deprecated (ADR 0009). Recomposed as the composable preview__Card from @carbon/react; Card is still a preview in v12-beta, so its API may change before v12."
+    },
+    "ProductiveCard": {
+      "codemod": "v12-ibm-products-card",
+      "becomes": "preview__Card",
+      "note": "Deprecated (ADR 0009). Recomposed as the composable preview__Card from @carbon/react; Card is still a preview in v12-beta, so its API may change before v12."
+    }
+  },
+  "blocked": {
+    "patterns": {
+      "names": [
+        "CreateTearsheet",
+        "CreateTearsheetStep",
+        "CreateTearsheetDivider",
+        "CreateTearsheetNarrow",
+        "CreateFullPage",
+        "CreateFullPageStep",
+        "CreateModal",
+        "CreateSidePanel"
+      ],
+      "reason": "Create flows are a documented pattern in v12 (ADR 0009, Patterns and examples), not an exported component.",
+      "remedies": [
+        {
+          "id": "rebuild",
+          "text": "Rebuild the flow from @carbon/react Tearsheet (or SidePanel or Modal) and ProgressIndicator, following the create-flow example in Carbon's Storybook."
+        }
+      ]
+    },
+    "modals": {
+      "names": [
+        "AboutModal",
+        "RemoveModal",
+        "ExportModal",
+        "ImportModal",
+        "APIKeyModal"
+      ],
+      "reason": "Deprecated in favour of a pattern example built on @carbon/react Modal (ADR 0009, Patterns and examples).",
+      "remedies": [
+        {
+          "id": "rebuild",
+          "text": "Rebuild it from @carbon/react Modal (or ComposedModal), following the pattern example."
+        }
+      ]
+    },
+    "addSelect": {
+      "names": [
+        "MultiAddSelect",
+        "SingleAddSelect"
+      ],
+      "reason": "The monolithic add-select is deprecated; v12 has the composable AddSelect system in @carbon/react (ADR 0009).",
+      "remedies": [
+        {
+          "id": "rebuild",
+          "text": "Rebuild with the composable AddSelect and AddSelectData from @carbon/react, following the add-select examples."
+        }
+      ]
+    },
+    "tagSet": {
+      "names": [
+        "TagSet",
+        "TagOverflow"
+      ],
+      "reason": "TagSet is deprecated in favour of TagOverflow, and TagOverflow is not in @carbon/react v12 yet (ADR 0009).",
+      "remedies": [
+        {
+          "id": "overflow-utility",
+          "text": "Render @carbon/react Tag components and handle overflow with createOverflowHandler from @carbon/utilities."
+        }
+      ]
+    },
+    "getStartedCard": {
+      "names": [
+        "GetStartedCard"
+      ],
+      "reason": "Deprecated; delivered as a pattern on the composable Card (ADR 0009).",
+      "remedies": [
+        {
+          "id": "rebuild",
+          "text": "Rebuild it with preview__Card from @carbon/react."
+        }
+      ]
+    },
+    "labs": {
+      "names": [
+        "Cascade",
+        "Checklist",
+        "InlineTip",
+        "NonLinearReading",
+        "TruncatedList"
+      ],
+      "reason": "Moves to Carbon Labs, not to @carbon/react (ADR 0009, Moving to Carbon Labs).",
+      "remedies": [
+        {
+          "id": "labs",
+          "text": "Use the Carbon Labs version once it is published, or replace it with core components."
+        }
+      ]
+    },
+    "deprecated": {
+      "names": [
+        "ActionBar",
+        "Decorator",
+        "DecoratorLink",
+        "DecoratorDualButton",
+        "DecoratorSingleButton",
+        "SearchBar",
+        "Toolbar",
+        "ToolbarButton",
+        "ToolbarGroup"
+      ],
+      "reason": "Deprecated with no replacement (ADR 0009, Deprecating in carbon-for-ibm-products).",
+      "remedies": [
+        {
+          "id": "replace",
+          "text": "Replace it with @carbon/react components (for example Search for SearchBar, Button and IconButton for Toolbar)."
+        }
+      ]
+    },
+    "featureFlags": {
+      "names": [
+        "preview__FeatureFlags",
+        "preview__useFeatureFlag",
+        "preview__useFeatureFlags"
+      ],
+      "reason": "These set ibm-products feature flags (enableSidepanelResizer, enableDatagridUse\u2026), which core components don't read. Core SidePanel takes a resizable prop instead of enableSidepanelResizer.",
+      "remedies": [
+        {
+          "id": "core-flags",
+          "text": "Remove the ibm-products flags; use @carbon/react FeatureFlags only for core flags, and resizable on SidePanel."
+        }
+      ]
+    },
+    "comboButton": {
+      "names": [
+        "ComboButton",
+        "ComboButtonItem"
+      ],
+      "reason": "@carbon/react has a ComboButton with a different API (label, onClick and MenuItem children instead of overflowMenu and ComboButtonItem); ADR 0009 doesn't map one to the other.",
+      "remedies": [
+        {
+          "id": "core-combo-button",
+          "text": "Rebuild it with the @carbon/react ComboButton: the first action becomes label and onClick, the rest become MenuItem children."
+        }
+      ]
+    },
+    "legacyCoachmark": {
+      "names": [
+        "previewCandidate__Coachmark",
+        "Coachmark",
+        "CoachmarkBeacon",
+        "CoachmarkButton",
+        "CoachmarkFixed",
+        "CoachmarkOverlayElement",
+        "CoachmarkOverlayElements",
+        "CoachmarkStack"
+      ],
+      "reason": "The legacy Coachmark family is deprecated; v12 has the composable Coachmark in @carbon/react with a different API. Fixed, stacked and overlay-elements variants become pattern examples (ADR 0009).",
+      "remedies": [
+        {
+          "id": "rebuild",
+          "text": "Rebuild with the composable Coachmark, CoachmarkBeacon and Coachmark.Content from @carbon/react, following the coachmark pattern examples."
+        }
+      ]
+    }
+  },
+  "defaultBlocked": {
+    "reason": "@carbon/react v12 has no equivalent, and ADR 0009 doesn't cover this ibm-products export. ibm-products stays on v11 Carbon, so keeping it mixes Carbon majors.",
+    "remedies": []
+  },
+  "entries": {
+    "reason": "ibm-products styles and CSS. Removed once nothing imports from @carbon/ibm-products; @carbon/react v12 styles include the migrated components (or their component modules are loaded instead)."
+  },
+  "scss": {
+    "SidePanel": "side-panel",
+    "UserAvatar": "user-avatar",
+    "EditInPlace": "edit-in-place",
+    "FullPageError": "full-page-error",
+    "InterstitialScreen": "interstitial-screen",
+    "NotificationsPanel": "notifications-panel",
+    "OptionsTile": "options-tile",
+    "ScrollGradient": "scroll-gradient",
+    "TruncatedText": "truncated-text",
+    "AddSelect": "add-select",
+    "Coachmark": "coachmark",
+    "PageHeader": "page-header",
+    "Tearsheet": "tearsheet",
+    "ConditionBuilder": "condition-builder",
+    "preview__BigNumber": "big-number",
+    "preview__Guidebanner": "guidebanner",
+    "preview__Tearsheet": "tearsheet",
+    "preview__Card": "card"
+  }
+}

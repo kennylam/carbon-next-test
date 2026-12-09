@@ -1,0 +1,75 @@
+diff --git a/package.json b/package.json
+index 8a39f32..724ecb4 100644
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+   },
+   "dependencies": {
+     "@carbon/ibm-products": "latest",
+-    "@carbon/react": "latest",
++    "@carbon/react": "v12-beta",
+     "react": "19.3.1",
+     "react-dom": "19.3.1"
+   },
+diff --git a/src/EditDetails.tsx b/src/EditDetails.tsx
+index 3c7a164..f660199 100644
+--- a/src/EditDetails.tsx
++++ b/src/EditDetails.tsx
+@@ -1,5 +1,4 @@
+-import { TextInput } from '@carbon/react';
+-import { Tearsheet } from '@carbon/ibm-products';
++import { TextInput, Tearsheet } from '@carbon/react';
+ 
+ interface EditDetailsProps {
+   open: boolean;
+@@ -12,25 +11,34 @@ export function EditDetails({ open, onClose, onSave }: EditDetailsProps) {
+   return (
+     <Tearsheet
+       open={open}
+-      label="Project settings"
+-      title="Edit details"
+-      description="Changes apply to every environment."
+-      hasCloseIcon
+       onClose={() => {
+         onClose();
+         return true;
+-      }}
+-      actions={[
+-        { kind: 'secondary', label: 'Cancel', onClick: onClose },
+-        { kind: 'primary', label: 'Save', onClick: onSave },
+-      ]}>
+-      <div className="edit-details__body">
+-        <TextInput
+-          id="project-name"
+-          labelText="Project name"
+-          defaultValue="Alpha"
+-        />
+-      </div>
++      }}>
++      <Tearsheet.Header>
++        <Tearsheet.HeaderContent
++          label="Project settings"
++          title="Edit details"
++          description="Changes apply to every environment."></Tearsheet.HeaderContent>
++      </Tearsheet.Header>
++      <Tearsheet.Body>
++        <Tearsheet.MainContent>
++
++          <div className="edit-details__body">
++            <TextInput
++              id="project-name"
++              labelText="Project name"
++              defaultValue="Alpha"
++            />
++          </div>
++
++        </Tearsheet.MainContent>
++      </Tearsheet.Body>
++      <Tearsheet.Footer
++        actions={[
++          { kind: 'secondary', label: 'Cancel', onClick: onClose },
++          { kind: 'primary', label: 'Save', onClick: onSave },
++        ]} />
+     </Tearsheet>
+   );
+ }

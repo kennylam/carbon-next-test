@@ -72,6 +72,7 @@ const pkg = {
   devDependencies: latest(
     react
       ? [
+          '@testing-library/dom', // peer of @testing-library/react 16
           '@testing-library/jest-dom',
           '@testing-library/react',
           '@testing-library/user-event',

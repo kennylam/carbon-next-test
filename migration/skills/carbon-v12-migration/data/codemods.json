@@ -68,7 +68,77 @@
       "source": "skill",
       "run": true,
       "verified": "2026-12-08",
-      "behaviour": "Table-driven: exact renames (ariaLabel to aria-label, …), props the component ignores, and deprecated values with a fixed map (align, Callout kind). Dynamic values are left alone."
+      "behaviour": "Table-driven: exact renames (ariaLabel to aria-label, \u2026), props the component ignores, and deprecated values with a fixed map (align, Callout kind). Dynamic values are left alone."
+    },
+    {
+      "name": "v12-ibm-products-tearsheet-close",
+      "source": "skill",
+      "run": true,
+      "verified": "2026-12-09",
+      "behaviour": "Runs before ibm-products-update-tearsheet. ibm-products shows the close icon when hasCloseIcon ?? !actions?.length; @carbon/react Tearsheet.Header shows it unless hideCloseButton. Replaces hasCloseIcon (which core lacks) with the equivalent hideCloseButton, and adds hideCloseButton to transactional tearsheets that had no close icon; the upstream transform then moves it to Tearsheet.Header."
+    },
+    {
+      "name": "ibm-products-update-tearsheet",
+      "source": "upgrade",
+      "run": true,
+      "verified": null,
+      "behaviour": "Monolithic @carbon/ibm-products Tearsheet props become the composable structure (Tearsheet.Header/HeaderContent/Influencer/NavigationBar/Body/MainContent/Footer actions), which matches @carbon/react's TearsheetComponentType. It imports preview__Tearsheet from @carbon/ibm-products; v12-ibm-products-to-core then moves that to @carbon/react Tearsheet."
+    },
+    {
+      "name": "ibm-products-update-page-header-composable",
+      "source": "upgrade",
+      "run": true,
+      "verified": null,
+      "behaviour": "Monolithic @carbon/ibm-products PageHeader becomes the composable PageHeader imported from @carbon/react (BreadcrumbBar, Content, ContentText, TabBar, TagOverflow)."
+    },
+    {
+      "name": "v12-ibm-products-userprofileimage-prep",
+      "source": "skill",
+      "run": true,
+      "verified": "2026-12-09",
+      "behaviour": "Runs before ibm-products-update-userprofileimage. UserProfileImage shows initials over kind/icon; UserAvatar shows renderIcon over name, and the upstream transform maps initials to name and kind/icon to renderIcon. Where initials is set, drops kind and icon (no visible effect in ibm-products) and the icon import nothing else uses, so the avatar keeps showing the initials."
+    },
+    {
+      "name": "ibm-products-update-userprofileimage",
+      "source": "upgrade",
+      "run": true,
+      "verified": null,
+      "behaviour": "UserProfileImage becomes UserAvatar (icons from @carbon/react/icons) but keeps the @carbon/ibm-products import; v12-ibm-products-to-core moves it."
+    },
+    {
+      "name": "ibm-products-update-http-errors",
+      "source": "upgrade",
+      "run": true,
+      "verified": null,
+      "behaviour": "HTTPError403/404/Other become FullPageError, imported from @carbon/ibm-products; v12-ibm-products-to-core moves it."
+    },
+    {
+      "name": "v12-ibm-products-card",
+      "source": "skill",
+      "run": true,
+      "verified": "2026-12-09",
+      "behaviour": "ExpressiveCard/ProductiveCard become preview__Card from @carbon/react: title/label/description to Card.Header > Card.Title, children to Card.Body, buttons to Card.Footer > Button with ibm-products' kinds, order and size md; expressive density for ExpressiveCard. Cards with props that have no exact equivalent (media, pictogram, actionIcons, overflowActions, onClick, top placement, spreads) are left as they are and reported as not covered."
+    },
+    {
+      "name": "v12-ibm-products-to-core",
+      "source": "skill",
+      "run": true,
+      "verified": "2026-12-09",
+      "behaviour": "Moves imports of components that migrated to @carbon/react (MOVES table in the transform: same props, preview/previewCandidate names renamed to core names); other specifiers stay. With dropEntries (only when nothing imports ibm-products afterwards) also removes @carbon/ibm-products/* CSS imports. Runs after the ibm-products-update-* transforms."
+    },
+    {
+      "name": "v12-scss-ibm-products",
+      "source": "skill-scss",
+      "run": true,
+      "verified": "2026-12-09",
+      "behaviour": "Only when nothing imports ibm-products afterwards: removes @carbon/ibm-products Sass loads; with modules, loads those @carbon/react component modules in place of the first (for apps that don't load all of @carbon/react)."
+    },
+    {
+      "name": "ibm-products-update-pdlc-status",
+      "source": "upgrade",
+      "run": false,
+      "verified": "2026-12-09",
+      "reason": "Renames ibm-products imports to previewCandidate__ names inside @carbon/ibm-products; meaningless for v12, where the package is deprecated and migrated components come from @carbon/react."
     },
     {
       "name": "v12-wc-imports",

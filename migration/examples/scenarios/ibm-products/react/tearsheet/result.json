@@ -1,0 +1,75 @@
+{
+  "scenario": "ibm-products/react/tearsheet",
+  "ok": true,
+  "checks": {
+    "done": true,
+    "build": true,
+    "test": true,
+    "content": true,
+    "patchApplies": true,
+    "reproduces": true,
+    "onlyDependencyChanges": null,
+    "snapshotsUnchanged": null
+  },
+  "patch": {
+    "sha256": "a84efe426b8f8c28bbcbab2ef51a516069e20121c60459adfe155a47e06549c5",
+    "files": [
+      "package.json",
+      "src/EditDetails.tsx"
+    ]
+  },
+  "versions": {
+    "@carbon/react": {
+      "tag": "v12-beta",
+      "planned": "2.0.0-beta.0",
+      "installed": "2.0.0-beta.0"
+    }
+  },
+  "remedies": {},
+  "notCovered": [],
+  "scriptedTestFixes": {
+    "classMap": [],
+    "snapshots": [],
+    "testEnv": []
+  },
+  "tasks": [],
+  "done": {
+    "retained": [
+      "src/CreateProject.tsx:import:@carbon/ibm-products#CreateTearsheet",
+      "src/CreateProject.tsx:import:@carbon/ibm-products#CreateTearsheetStep"
+    ],
+    "open": [],
+    "unaccounted": []
+  },
+  "build": "pass",
+  "tests": {
+    "total": 1,
+    "failed": []
+  },
+  "content": [
+    {
+      "kind": "mustContain",
+      "pattern": "from '@carbon/react'",
+      "files": "src/EditDetails.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustContain",
+      "pattern": "\"@carbon/ibm-products\"",
+      "files": "package.json",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "from '@carbon/ibm-products'[^\\n]*\\n?[^\\n]*Tearsheet(?!Step|\\w)",
+      "files": "src/EditDetails.tsx",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "<FeatureFlags[^>]*enableV12",
+      "files": "src/**/*.{ts,tsx}",
+      "ok": true
+    }
+  ]
+}

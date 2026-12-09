@@ -14,6 +14,7 @@ export function loadData() {
     codemods: read('codemods.json'),
     versions: read('versions.json'),
     testClassMap: read('test-class-map.json'),
+    ibmProducts: read('ibm-products.json'),
     diff: {
       react: read('diff', 'react.json'),
       styles: read('diff', 'styles.json'),

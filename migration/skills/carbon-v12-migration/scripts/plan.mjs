@@ -104,12 +104,17 @@ export function planCodemods(findings, codemods) {
   const steps = [];
   for (const t of codemods.transforms) {
     if (t.remedyOnly) continue;
+    // codemodAlso: a use that another transform rewrites first and this one
+    // finishes (an ibm-products component, then its import move).
     const hits = findings.filter(
-      (f) => f.outcome === 'codemod' && f.codemod === t.name
+      (f) =>
+        f.outcome === 'codemod' &&
+        (f.codemod === t.name || f.codemodAlso?.includes(t.name))
     );
     if (!hits.length) continue;
     let options =
-      hits.find((f) => f.codemodOptions)?.codemodOptions ?? t.options;
+      hits.find((f) => f.codemod === t.name && f.codemodOptions)
+        ?.codemodOptions ?? t.options;
     let files = [
       ...new Set(hits.flatMap((f) => [f.file, ...(f.codemodAlsoIn ?? [])])),
     ].sort();
@@ -186,8 +191,68 @@ export function planRemedies(blocked, choices, codemods) {
   return { steps: [...grouped.values()], manual, unknown };
 }
 
+const IBM_PRODUCTS = '@carbon/ibm-products';
+
+/**
+ * @carbon/ibm-products has no v12 release. It is removed when nothing imports
+ * it after the migration (every use moves to @carbon/react), for a whole-app
+ * run; otherwise it stays on v11, with a note that the app mixes majors.
+ */
+function ibmProductsDependency(dependencies, result) {
+  const d = dependencies.find((x) => x.name === IBM_PRODUCTS);
+  if (!d || !result.ibmProducts?.used) return dependencies;
+  const whole = result.scope === 'all' && !result.paths;
+  Object.assign(
+    d,
+    result.ibmProducts.removable && whole
+      ? {
+          keep: false,
+          remove: true,
+          to: null,
+          note: 'Removed: every use moves to @carbon/react.',
+        }
+      : {
+          keep: true,
+          note: whole
+            ? 'Stays on v11 while blocked items still import it; the app mixes Carbon majors until they are resolved.'
+            : 'Stays until the whole app is migrated (removed by a whole-app run once nothing imports it).',
+        }
+  );
+  return dependencies;
+}
+
+/**
+ * The preview found an ibm-products import a transform didn't move: keep the
+ * package, its Sass and its CSS after all.
+ */
+function keepIbmProducts(plan) {
+  const left = plan.notCovered.some((f) =>
+    f.symbol.startsWith(`import:${IBM_PRODUCTS}#`)
+  );
+  const d = plan.dependencies.find((x) => x.name === IBM_PRODUCTS);
+  if (!left || !d?.remove) return;
+  Object.assign(d, {
+    keep: true,
+    remove: false,
+    to: d.from,
+    note: 'Stays on v11: a transform left an ibm-products import (see Not covered); the app mixes Carbon majors until it is resolved.',
+  });
+  plan.codemods = plan.codemods
+    .filter((s) => s.codemod !== 'v12-scss-ibm-products')
+    .map((s) =>
+      s.codemod === 'v12-ibm-products-to-core' && s.options?.dropEntries
+        ? {
+            ...s,
+            options: undefined,
+            findings: s.findings.filter((x) => !x.startsWith('entry:')),
+          }
+        : s
+    );
+}
+
 export function buildPlan(result, data, dependencies) {
   const by = (o) => result.findings.filter((f) => f.outcome === o);
+  ibmProductsDependency(dependencies, result);
   return {
     target: result.target,
     scope: result.scope,
@@ -224,7 +289,9 @@ export function applyCodemods(
   }
   const pkgFile = path.join(dir, 'package.json');
   const pkg = JSON.parse(fs.readFileSync(pkgFile, 'utf8'));
-  for (const d of plan.dependencies) if (!d.keep) pkg[d.field][d.name] = d.to;
+  for (const d of plan.dependencies)
+    if (d.remove) delete pkg[d.field][d.name];
+    else if (!d.keep) pkg[d.field][d.name] = d.to;
   fs.writeFileSync(pkgFile, `${JSON.stringify(pkg, null, 2)}\n`);
 
   // The worktree has no node_modules yet: fall back to the checkout's
@@ -360,6 +427,7 @@ export async function dryRun(
   if (doPreview && (plan.codemods.length || plan.dependencies.length))
     plan.preview = await preview(plan, dir);
   applyResidual(plan, result);
+  keepIbmProducts(plan);
   if (outDir) {
     const write = (name, value) =>
       fs.writeFileSync(

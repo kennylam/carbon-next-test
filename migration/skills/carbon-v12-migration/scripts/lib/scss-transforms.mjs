@@ -6,6 +6,10 @@
  *   v12-scss-modules          removed Carbon Sass modules (MODULES below)
  *   v12-scss-remove-override  remedy: delete the declarations at given lines,
  *                             and the rule if it ends up empty
+ *   v12-scss-ibm-products     remove @carbon/ibm-products loads; with
+ *                             `modules`, load those @carbon/react component
+ *                             modules in their place (when the app doesn't
+ *                             load all of @carbon/react)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -98,6 +102,41 @@ export function transformModules(code) {
   return out.replace(/\n{3,}/g, '\n\n');
 }
 
+/**
+ * Removes @use/@forward/@import of @carbon/ibm-products. The first one is
+ * replaced by a load of each `modules` entry (@carbon/react/scss/components/
+ * <module>) the file doesn't load yet, with the same at-rule (@import files
+ * keep @import). Returns null when nothing changed.
+ */
+export function removeIbmProducts(code, modules = []) {
+  const { loads } = scanScss(code);
+  const hits = loads.filter((l) =>
+    /^@carbon\/ibm-products(\/|$)/.test(l.url.replace(/^~/, ''))
+  );
+  if (!hits.length) return null;
+  const loaded = new Set(loads.map((l) => l.url.replace(/^~/, '')));
+  const edits = [];
+  hits.forEach((load, i) => {
+    const start = offsetOfLine(code, load.line);
+    const stmtEnd = code.indexOf(';', start);
+    const indent = code.slice(start, stmtEnd).match(/^[ \t]*/)[0];
+    const rule = load.kind === 'import' ? '@import' : '@use';
+    const add =
+      i === 0
+        ? modules
+            .map((m) => `@carbon/react/scss/components/${m}`)
+            .filter((url) => !loaded.has(url))
+            .map((url) => `${indent}${rule} '${url}';\n`)
+            .join('')
+        : '';
+    edits.push([start, lineEnd(code, stmtEnd), add]);
+  });
+  edits.sort((a, b) => b[0] - a[0]);
+  let out = code;
+  for (const [st, e, t] of edits) out = out.slice(0, st) + t + out.slice(e);
+  return out;
+}
+
 /** Deletes declarations starting on `lines`; drops rules left empty. */
 export function removeOverrides(code, lines) {
   const wanted = new Set(lines.map(Number));
@@ -160,7 +199,9 @@ export function runScssStep(dir, step) {
       const out =
         step.codemod === 'v12-scss-modules'
           ? transformModules(code)
-          : removeOverrides(code, step.options?.lines?.[file] ?? []);
+          : step.codemod === 'v12-scss-ibm-products'
+            ? removeIbmProducts(code, step.options?.modules ?? [])
+            : removeOverrides(code, step.options?.lines?.[file] ?? []);
       if (out == null || out === code) stats.unmodified += 1;
       else {
         fs.writeFileSync(full, out);

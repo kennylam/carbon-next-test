@@ -5,8 +5,9 @@
       "file": "src/ProjectPanel.tsx",
       "symbol": "import:@carbon/ibm-products#SidePanel",
       "outcome": "codemod",
-      "note": "Import from @carbon/react; the API is unchanged. Covers every ADR 0009 \"migrating to core\" import. (Planned skill transform, phase 5.)",
-      "codemod": "v12-ibm-products-to-core"
+      "note": "Import from @carbon/react; the API is unchanged (core adds resizable).",
+      "codemod": "v12-ibm-products-to-core",
+      "v12Doc": "Components migrated from `@carbon/ibm-products`"
     },
     {
       "id": "user-avatar",
@@ -14,44 +15,56 @@
       "symbol": "import:@carbon/ibm-products#UserProfileImage",
       "outcome": "codemod",
       "codemod": "ibm-products-update-userprofileimage",
-      "note": "The upstream codemod renames to UserAvatar but keeps the @carbon/ibm-products import (handoff, missing transforms); v12-ibm-products-to-core then moves the import to @carbon/react. (Planned skill transform, phase 5.)"
+      "note": "v12-ibm-products-userprofileimage-prep drops kind (initials win in ibm-products), ibm-products-update-userprofileimage renames it to UserAvatar, and v12-ibm-products-to-core moves the import to @carbon/react.",
+      "v12Doc": "Components migrated from `@carbon/ibm-products`",
+      "codemodAlso": [
+        "v12-ibm-products-userprofileimage-prep",
+        "v12-ibm-products-to-core"
+      ]
     },
     {
       "id": "tag-set",
       "file": "src/ProjectCard.tsx",
       "symbol": "import:@carbon/ibm-products#TagSet",
       "outcome": "blocked",
-      "reason": "TagSet is deprecated. Its replacement, TagOverflow, is not in @carbon/react yet.",
-      "remedies": [
-        "Render Tag components and handle overflow with createOverflowHandler from @carbon/utilities/overflowHandler.",
-        "Keep TagSet until TagOverflow ships in core (stays on v11 Carbon versions)."
-      ]
+      "reason": "TagSet is deprecated in favour of TagOverflow, which is not in @carbon/react v12 yet (ADR 0009).",
+      "remedies": ["overflow-utility"],
+      "v12Doc": "Components migrated from `@carbon/ibm-products`"
     },
     {
       "id": "expressive-card",
       "file": "src/ProjectCard.tsx",
       "symbol": "import:@carbon/ibm-products#ExpressiveCard",
       "outcome": "codemod",
-      "note": "Deprecated in favour of the composable Card: preview__Card in @carbon/react today, planned stable as Card at v12. Recompose the title, label and primary action. (Planned skill transform, phase 5.)",
-      "codemod": "v12-ibm-products-expressive-card"
+      "note": "Deprecated (ADR 0009). v12-ibm-products-card recomposes it as preview__Card from @carbon/react (Card.Header > Card.Title, Card.Body, Card.Footer with the Open button), then v12-ibm-products-to-core moves the remaining imports.",
+      "codemod": "v12-ibm-products-card",
+      "v12Doc": "Components migrated from `@carbon/ibm-products`",
+      "codemodAlso": ["v12-ibm-products-to-core"]
+    },
+    {
+      "id": "products-sass",
+      "file": "src/index.scss",
+      "symbol": "entry:@carbon/ibm-products/scss/index-without-carbon",
+      "outcome": "no-change",
+      "v12Doc": "Components migrated from `@carbon/ibm-products`",
+      "note": "Stays while TagSet still imports from @carbon/ibm-products (left as is here)."
     }
   ],
   "testGaps": [
     {
       "id": "card-open",
       "file": "src/ProjectCard.test.tsx",
-      "test": "the card opens the project",
       "component": "Card",
-      "breaks": true,
-      "reason": "The composable Card has no primaryButtonText; the Open action becomes app-composed markup.",
-      "suggestion": "Update the test to the recomposed action. Add coverage for the avatar and tag overflow."
+      "breaks": false,
+      "reason": "The recomposed Card keeps the Open button (same name and handler), so the role/name test still passes, but nothing in the suite catches how the Card, avatar or tags look.",
+      "suggestion": "Add visual regression coverage for the card, then check the avatar and tag overflow."
     }
   ],
   "mustNotContain": [
     {
-      "pattern": "UserProfileImage|ExpressiveCard",
+      "pattern": "<(UserProfileImage|ExpressiveCard)\\b|import[^;]*\\b(UserProfileImage|ExpressiveCard)\\b",
       "files": "src/**/*.tsx",
-      "reason": "renamed or deprecated"
+      "reason": "renamed or deprecated (JSX or imports; comments may still mention them)"
     },
     {
       "pattern": "SidePanel[^\\n]*from '@carbon/ibm-products'|from '@carbon/ibm-products'[^;]*SidePanel",
@@ -62,20 +75,26 @@
       "pattern": "<FeatureFlags[^>]*enableV12",
       "files": "src/**/*.{ts,tsx}",
       "reason": "v12 behaviour is the default; the enable-v12-* codemods' FeatureFlags wrappers are for v11 opt-in only"
+    },
+    {
+      "pattern": "<UserAvatar[^>]*renderIcon",
+      "files": "src/ProjectCard.tsx",
+      "reason": "the avatar had initials; renderIcon would show an icon instead"
     }
   ],
   "mustContain": [
     {
       "pattern": "UserAvatar",
       "files": "src/ProjectCard.tsx"
+    },
+    {
+      "pattern": "\"@carbon/ibm-products\"",
+      "files": "package.json",
+      "reason": "Only because the blocked TagSet is left as is (no remedy chosen); the skill offers no 'stay on ibm-products' remedy (Decision 2)."
     }
   ],
-  "dependencies": {
-    "keep": ["@carbon/ibm-products"],
-    "note": "Stays while TagSet is blocked."
-  },
   "verify": {
     "build": true,
-    "test": "after-test-updates"
+    "test": true
   }
 }

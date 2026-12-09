@@ -6,7 +6,12 @@
       "symbol": "import:@carbon/ibm-products#Tearsheet",
       "outcome": "codemod",
       "codemod": "ibm-products-update-tearsheet",
-      "note": "The upstream codemod converts to the composable API but imports preview__Tearsheet from @carbon/ibm-products (handoff, missing transforms); v12-ibm-products-to-core then imports Tearsheet from @carbon/react. (Planned skill transform, phase 5.)"
+      "note": "v12-ibm-products-tearsheet-close keeps the close icon (hasCloseIcon becomes the default close button), ibm-products-update-tearsheet rewrites the monolithic props to the composable Tearsheet, and v12-ibm-products-to-core imports Tearsheet from @carbon/react.",
+      "v12Doc": "Components migrated from `@carbon/ibm-products`",
+      "codemodAlso": [
+        "v12-ibm-products-tearsheet-close",
+        "v12-ibm-products-to-core"
+      ]
     },
     {
       "id": "create-tearsheet",
@@ -14,29 +19,35 @@
       "symbol": "import:@carbon/ibm-products#CreateTearsheet",
       "outcome": "blocked",
       "reason": "Create flows are a documented pattern in v12 (ADR 0009, Patterns and examples), not an exported component.",
-      "remedies": [
-        "Rebuild the flow from @carbon/react Tearsheet and ProgressIndicator, following the Storybook 'Examples' create-flow pattern.",
-        "Keep @carbon/ibm-products for this flow temporarily. It stays on v11 Carbon versions, so this mixes majors."
-      ]
+      "remedies": ["rebuild"],
+      "v12Doc": "Components migrated from `@carbon/ibm-products`"
+    },
+    {
+      "id": "create-tearsheet-step",
+      "file": "src/CreateProject.tsx",
+      "symbol": "import:@carbon/ibm-products#CreateTearsheetStep",
+      "outcome": "blocked",
+      "v12Doc": "Components migrated from `@carbon/ibm-products`",
+      "reason": "Part of the CreateTearsheet create-flow pattern, which v12 delivers as an example, not a component.",
+      "remedies": ["rebuild"]
     },
     {
       "id": "products-sass",
       "file": "src/index.scss",
-      "symbol": "scss:@carbon/ibm-products/scss/index-without-carbon",
-      "outcome": "codemod",
-      "note": "Removed once nothing imports from @carbon/ibm-products; migrated components ship their styles in @carbon/react. (Planned skill transform, phase 5.)",
-      "codemod": "v12-scss-modules"
+      "symbol": "entry:@carbon/ibm-products/scss/index-without-carbon",
+      "outcome": "no-change",
+      "v12Doc": "Components migrated from `@carbon/ibm-products`",
+      "note": "Stays while CreateTearsheet still imports from @carbon/ibm-products (left as is here); the app mixes Carbon majors until it is rebuilt."
     }
   ],
   "testGaps": [
     {
       "id": "tearsheet-actions",
       "file": "src/EditDetails.test.tsx",
-      "test": "saves from the action bar",
       "component": "Tearsheet",
       "breaks": false,
-      "reason": "The composable Tearsheet renders actions as children rather than from the actions array. The test queries by role and name, so it should still pass, but it does not cover close behaviour or focus.",
-      "suggestion": "Add tests for closing from the close icon and for initial focus."
+      "reason": "The composable Tearsheet keeps the action buttons (same roles and names), so the test still passes, but nothing catches the header, close button or layout changing.",
+      "suggestion": "Add visual regression coverage, plus tests for closing from the close icon and for initial focus."
     }
   ],
   "mustNotContain": [
@@ -55,12 +66,13 @@
     {
       "pattern": "from '@carbon/react'",
       "files": "src/EditDetails.tsx"
+    },
+    {
+      "pattern": "\"@carbon/ibm-products\"",
+      "files": "package.json",
+      "reason": "Only because the blocked CreateTearsheet is left as is (no remedy chosen); the skill offers no 'stay on ibm-products' remedy (Decision 2)."
     }
   ],
-  "dependencies": {
-    "keep": ["@carbon/ibm-products"],
-    "note": "Stays while CreateTearsheet is blocked."
-  },
   "verify": {
     "build": true,
     "test": true

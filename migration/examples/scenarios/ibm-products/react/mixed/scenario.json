@@ -3,11 +3,12 @@
   "ecosystem": "ibm-products",
   "framework": "react",
   "title": "ibm-products components with different fates",
-  "description": "SidePanel (moved to core), UserProfileImage (renamed UserAvatar), TagSet and ExpressiveCard (deprecated, not moving).",
+  "description": "SidePanel (moved to core), UserProfileImage (renamed UserAvatar), ExpressiveCard (recomposed as preview__Card) and TagSet (deprecated, no v12 equivalent: blocked, so ibm-products stays and the app mixes Carbon majors).",
   "exercises": [
     "import-move",
-    "codemod-partial",
-    "deprecated-no-replacement",
-    "package-deprecated"
+    "codemod:ibm-products-update-userprofileimage",
+    "codemod:v12-ibm-products-card",
+    "blocked",
+    "package-kept"
   ]
 }

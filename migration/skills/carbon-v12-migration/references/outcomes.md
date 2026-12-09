@@ -23,6 +23,7 @@ agent to write: every change comes from a transform.
   "outcome": "blocked",
   "codemod": "…",
   "codemodOptions": {},
+  "codemodAlso": ["v12-ibm-products-to-core"], // further transforms this use needs, run in data/codemods.json order
   "v12Doc": "React OverflowMenu composition", // heading(s) in docs/migration/v12.md
   "note": "…",
   "reason": "…",
@@ -39,6 +40,7 @@ agent to write: every change comes from a transform.
   ],
   "declLines": [9, 10], // Sass findings: the declarations a "remove" remedy deletes
   "testImpact": "markup", // none | visual (CSS only) | markup (DOM changes)
+  "alsoVisual": true, // markup that also looks different (a recomposed component): reported as a visual gap too
 }
 ```
 
@@ -53,8 +55,25 @@ A blocked item's key, for `apply.mjs --remedy '<key>=<id>'`, is
 | `Component[prop]`         | `ComboBox[light]`, `OverflowMenu[label]` (a rule's own name) |
 | `Component[prop="value"]` | `Toggletip[align="top-left"]`                                |
 | `import:<package>#<Name>` | `import:@carbon/react#preview__PageHeader`                   |
+| `entry:<path>`            | `entry:@carbon/ibm-products/scss/index-without-carbon`       |
 | `scss:<module>`           | `scss:@carbon/react/scss/components/page-header/page-header` |
 | `selector:<class>[prop]`  | `selector:.cds--btn__icon[position]`                         |
+
+## `@carbon/ibm-products`
+
+`data/ibm-products.json` decides each import's outcome:
+
+- **Moves** (same API in `@carbon/react`): `codemod`
+  `v12-ibm-products-to-core`.
+- **Rewrites** (`codemods`): an upstream or skill transform recomposes the use,
+  then `v12-ibm-products-to-core` moves the import (`codemodAlso`).
+- **Everything else**: `blocked`. Remedies are only real alternatives in
+  `@carbon/react` or a pattern; staying on ibm-products is never offered. An
+  export with no v12 equivalent is blocked with no remedies.
+- **Entries** (`entry:` symbols: Sass loads and CSS imports of the package):
+  `codemod` when nothing imports ibm-products after the migration, then the
+  dependency is removed too. Otherwise `no-change`; the dependency stays, and
+  the report warns that the app mixes Carbon majors.
 
 ## Residual check
 

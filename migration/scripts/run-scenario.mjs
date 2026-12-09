@@ -31,7 +31,12 @@ import { parseArgs } from 'node:util';
 import { dryRun } from '../skills/carbon-v12-migration/scripts/plan.mjs';
 import { listExamples, migrationRoot, scenariosRoot, toJson } from './lib.mjs';
 
-const IN_SCOPE = ['carbon/react/', 'carbon/styles/', 'carbon/web-components/'];
+const IN_SCOPE = [
+  'carbon/react/',
+  'carbon/styles/',
+  'carbon/web-components/',
+  'ibm-products/react/',
+];
 const SKILL = path.join(
   migrationRoot,
   'skills',

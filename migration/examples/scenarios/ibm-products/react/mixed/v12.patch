@@ -1,0 +1,76 @@
+diff --git a/package.json b/package.json
+index aad73b6..7eaa008 100644
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+   },
+   "dependencies": {
+     "@carbon/ibm-products": "latest",
+-    "@carbon/react": "latest",
++    "@carbon/react": "v12-beta",
+     "react": "19.3.1",
+     "react-dom": "19.3.1"
+   },
+diff --git a/src/ProjectCard.tsx b/src/ProjectCard.tsx
+index 7bc5878..41697af 100644
+--- a/src/ProjectCard.tsx
++++ b/src/ProjectCard.tsx
+@@ -1,27 +1,28 @@
+-import { ExpressiveCard, TagSet, UserProfileImage } from '@carbon/ibm-products';
++import { TagSet } from '@carbon/ibm-products';
++
++import { preview__Card, Button, UserAvatar } from '@carbon/react';
++const { Card } = preview__Card;
+ 
+ const tags = ['frontend', 'design-system', 'react', 'accessibility', 'v12'];
+ 
+ /** ExpressiveCard and TagSet are deprecated in v12; UserProfileImage is renamed. */
+ export function ProjectCard({ onOpen }: { onOpen: () => void }) {
+   return (
+-    <ExpressiveCard
+-      title="Project Alpha"
+-      label="Platform"
+-      primaryButtonText="Open"
+-      onPrimaryButtonClick={onOpen}>
+-      <UserProfileImage
+-        initials="AL"
+-        size="md"
+-        kind="user"
+-        theme="light"
+-        tooltipText="Ada Lovelace"
+-      />
+-      <TagSet
+-        maxVisible={3}
+-        overflowAlign="bottom"
+-        tags={tags.map((label) => ({ label, type: 'blue' as const }))}
+-      />
+-    </ExpressiveCard>
++    <Card density="expressive">
++      <Card.Header>
++        <Card.Title label="Platform">Project Alpha</Card.Title>
++      </Card.Header>
++      <Card.Body>
++        <UserAvatar name="AL" size="md" tooltipText="Ada Lovelace" />
++        <TagSet
++          maxVisible={3}
++          overflowAlign="bottom"
++          tags={tags.map((label) => ({ label, type: 'blue' as const }))}
++        />
++      </Card.Body>
++      <Card.Footer>
++        <Button kind="primary" size="md" onClick={onOpen}>Open</Button>
++      </Card.Footer>
++    </Card>
+   );
+ }
+diff --git a/src/ProjectPanel.tsx b/src/ProjectPanel.tsx
+index 0108b04..ba134dd 100644
+--- a/src/ProjectPanel.tsx
++++ b/src/ProjectPanel.tsx
+@@ -1,5 +1,4 @@
+-import { TextInput } from '@carbon/react';
+-import { SidePanel } from '@carbon/ibm-products';
++import { TextInput, SidePanel } from '@carbon/react';
+ 
+ /** SidePanel moved to @carbon/react unchanged in v12. */
+ export function ProjectPanel({

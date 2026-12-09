@@ -6,8 +6,9 @@
   "description": "A props-driven Tearsheet with an actions array, and a multi-step CreateTearsheet, plus ibm-products Sass.",
   "exercises": [
     "codemod:ibm-products-update-tearsheet",
-    "codemod-partial",
+    "codemod:v12-ibm-products-tearsheet-close",
     "pattern-not-component",
-    "package-deprecated"
+    "blocked",
+    "package-kept"
   ]
 }
