@@ -4,6 +4,7 @@
  * @carbon/upgrade CLI isn't used: it prompts for a workspace even with --force.
  */
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -43,22 +44,29 @@ export function ensureTools(codemods) {
     'upgrade',
     'transforms'
   );
-  const bin = path.join(dir, 'node_modules', '.bin', 'jscodeshift');
-  if (!fs.existsSync(bin) || !fs.existsSync(transforms)) {
+  // jscodeshift is @carbon/upgrade's own dependency, at the version it
+  // declares: nothing else is installed next to it.
+  const jscodeshift = () => {
+    const pkg = createRequire(
+      path.join(dir, 'node_modules', '@carbon', 'upgrade', 'package.json')
+    ).resolve('jscodeshift/package.json');
+    return path.join(path.dirname(pkg), 'bin', 'jscodeshift.js');
+  };
+  let bin = null;
+  try {
+    bin = fs.existsSync(transforms) ? jscodeshift() : null;
+  } catch {
+    // install below
+  }
+  if (!bin || !fs.existsSync(bin)) {
+    fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'package.json'), '{"private":true}\n');
     npm(
-      [
-        'install',
-        '--no-audit',
-        '--no-fund',
-        `${codemods.package}@${version}`,
-        'jscodeshift@17',
-      ],
-      {
-        cwd: dir,
-      }
+      ['install', '--no-audit', '--no-fund', `${codemods.package}@${version}`],
+      { cwd: dir }
     );
+    bin = jscodeshift();
   }
   return { version, transforms, bin };
 }
@@ -90,7 +98,7 @@ export function runCodemod(tools, dir, step, parser = 'tsx') {
       .map(([k, v]) => `--${k}=${v}`),
     ...step.files,
   ];
-  const out = execFileSync(tools.bin, args, {
+  const out = execFileSync(process.execPath, [tools.bin, ...args], {
     cwd: dir,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],

@@ -16,8 +16,9 @@ One entry point, two phases: a **dry run** that changes nothing, then, after the
 user confirms, an **apply** in a new git worktree.
 
 `<skill>` below is this skill's directory. The scripts need Node 20.11+, npm,
-network access to the npm registry, and `typescript` (taken from the app, or
-`npm install --prefix <skill>/scripts`).
+and network access to the npm registry. They install what they need (the codemod
+tools and a TypeScript parser) into the OS temp directory on first use; the
+app's own TypeScript version doesn't matter.
 
 **Scope (v0):** `@carbon/react` and Carbon Sass (`@carbon/react/scss/*`,
 `@carbon/styles`). Web Components, `@carbon/ibm-products`, dotcom, ai-chat and

@@ -2,11 +2,11 @@
   "name": "carbon-v12-migration-scripts",
   "private": true,
   "type": "module",
-  "description": "Scripts for the carbon-v12-migration skill. Install with `npm install --prefix <skill>/scripts` when the app doesn't provide typescript.",
+  "description": "The TypeScript the audit parses with: Carbon's own resolution (yarn.lock at the release tag), exact. lib/js.mjs installs it into the OS temp dir; the app's TypeScript is never used.",
   "engines": {
     "node": ">=20.11"
   },
   "dependencies": {
-    "typescript": "^5.9.0"
+    "typescript": "6.0.3"
   }
 }

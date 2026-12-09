@@ -1,31 +1,55 @@
 /**
  * JS/TS/JSX scanning with the TypeScript compiler API (parser only).
  *
- * TypeScript is resolved from the skill's own scripts/node_modules first, then
- * from the target app, then from wherever Node finds it.
+ * The TypeScript version is the skill's own, pinned in scripts/package.json to
+ * the version Carbon itself resolves (its yarn.lock), and installed once into
+ * the OS temp dir. The app's TypeScript is never used: its version would
+ * change the results (and TypeScript 7 has no JS compiler API at all).
  */
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import os from 'node:os';
 import path from 'node:path';
 
 let ts;
-export function loadTypeScript(targetDir) {
+
+export function loadTypeScript() {
   if (ts) return ts;
-  const candidates = [
-    path.join(import.meta.dirname, '..', 'package.json'),
-    path.join(targetDir, 'package.json'),
-    import.meta.filename,
-  ];
-  for (const from of candidates) {
-    try {
-      ts = createRequire(from)('typescript');
-      return ts;
-    } catch {
-      // next
-    }
-  }
-  throw new Error(
-    `typescript not found. Run: npm install --prefix ${path.join(import.meta.dirname, '..')}`
+  const version = JSON.parse(
+    fs.readFileSync(
+      path.join(import.meta.dirname, '..', 'package.json'),
+      'utf8'
+    )
+  ).dependencies.typescript;
+  const dir = path.join(
+    os.tmpdir(),
+    'carbon-v12-migration',
+    'tools',
+    `typescript-${version}`
   );
+  const manifest = path.join(dir, 'package.json');
+  const load = () => {
+    const mod = createRequire(manifest)('typescript');
+    return mod.version === version ? mod : null;
+  };
+  try {
+    ts = load();
+  } catch {
+    // install below
+  }
+  if (!ts) {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(manifest, '{"private":true}\n');
+    execFileSync(
+      'npm',
+      ['install', '--no-audit', '--no-fund', `typescript@${version}`],
+      { cwd: dir, stdio: 'ignore' }
+    );
+    ts = load();
+  }
+  if (!ts) throw new Error(`typescript@${version} failed to install in ${dir}`);
+  return ts;
 }
 
 const TEST_FILE = /(\.(test|spec)\.[cm]?[jt]sx?$)|(^|\/)__tests__\//;

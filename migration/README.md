@@ -83,8 +83,15 @@ the `expected.json` format.
 - **Generated examples are never edited by hand.** Rerun the generator. When it
   has to repair an upstream project, it lists the repair under `repairs` in
   `example.json` and `inputs.lock.json`.
-- **v11 examples float on `latest`** and have no lockfile. Results record the
-  resolved versions.
+- **Only Carbon floats.** `@carbon/*` packages are v11 `latest` in examples (and
+  the v12 dist-tag after migration). Every other package (React, Vite, Sass,
+  TypeScript, …) is pinned to the exact version Carbon itself resolves at that
+  release's git tag: its `yarn.lock`, for the root `resolutions`, else the range
+  the package's workspace declares, else the root's (`scripts/resolutions.mjs`).
+  `inputs.lock.json` `dependencies` records each version and where it came from.
+  A package Carbon doesn't resolve fails the example instead of getting a
+  version picked for it. Examples have no lockfile; results record the resolved
+  Carbon versions.
 - **Examples are standalone.** Imports stay inside the example's `v11/`, and
   every package it imports is declared in its `package.json`
   (`check-standalone.mjs`).
@@ -109,6 +116,7 @@ node migration/scripts/refresh-data.mjs                 # API data for v11 lates
 node migration/scripts/score-skill.mjs                  # score the skill's audit against scenario expectations
 node migration/scripts/run-scenario.mjs                 # migrate each scenario end to end; write v12.patch + result.json
 node migration/scripts/sweep-generated.mjs --build      # dry run + apply + v12 build on every generated example
+node migration/scripts/run-agent.mjs --only carbon/react/overflow-menu   # an agent runs the skill from a plain prompt
 ```
 
 `generate-examples.mjs` takes `--source carbon/react`, `--only <story-id>` and
@@ -133,6 +141,24 @@ a task, and that `v12.patch` reproduces the migrated tree on a clean `v11/`;
 then writes `v12.patch` and `result.json` beside `v11/`. `--check` compares with
 the committed files instead (exact versions excluded), `--only`, `--fresh` and
 `--keep` (keep the work copies) as above.
+
+`run-agent.mjs` tests the skill the way a consumer starts it. Per scenario
+(`--only`, required) it makes a throwaway git repository from `v11/` (v11
+dependencies installed, one baseline commit), installs the skill where the agent
+finds skills, and sends a plain request (`agent.opening`, default "run the
+migrate skill"). A simulated user, a model with no tools, answers the agent's
+questions from `expected.json` (`apply.remedies`, `agent.scope`,
+`agent.testFixes`, `agent.doTasks`, `agent.askFirst`), turn by turn
+(`--max-turns`, default 10). Fixed checks then score the run: asked before
+changing anything, dry run before apply, checkout untouched, one worktree, the
+scripted part equal to the scenario's `v12.patch`, every task's "done when"
+passing, other edits only in task files, no `FeatureFlags` wrappers, no fewer
+tests, no commit or push, build and tests passing, the worktree named in the
+final reply. Results and the transcript go to `reports/agent/`. Agents are
+adapters in `scripts/agents/`: `claude` (default: `claude -p --bare`, project
+settings only, no MCP, tools limited to an allowlist; `--model`, `--user-model`,
+`--permission-mode`) and `stub`, a scripted stand-in that tests the harness
+itself without a model (it never does tasks).
 
 `sweep-generated.mjs` runs the skill's dry run on every generated example of a
 source (`--source carbon/react` by default, `--only <id>`, `--jobs <n>`). It

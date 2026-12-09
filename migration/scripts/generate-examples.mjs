@@ -17,14 +17,18 @@
  * example) and `history/<version>.json` (what changed in each upstream
  * release; see recordInputs).
  *
- * Every dependency is rewritten to `latest`: v11 examples always float on the
- * newest v11 release and never carry a lockfile.
+ * Dependencies: Carbon packages are `latest` (examples float on the newest
+ * v11 release); every other package is pinned to the exact version Carbon
+ * itself resolves at that release's git tag (resolutions.mjs), recorded in
+ * inputs.lock.json `dependencies`. A package Carbon doesn't resolve fails the
+ * example: no version is picked for it here. Examples never carry a lockfile.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { carbonResolutions, pinDependencies } from './resolutions.mjs';
 import { SOURCES } from './sources.mjs';
 import {
   fetchJson,
@@ -96,6 +100,7 @@ async function generateStackBlitz(key, source) {
   const outDir = path.join(generatedRoot, key);
   const errors = [];
   const entries = {};
+  const dependencies = { versions: {}, from: {} };
   let changed = 0;
 
   await mapLimit(stories, Number(values.concurrency), async (story) => {
@@ -108,6 +113,7 @@ async function generateStackBlitz(key, source) {
         story,
         project,
         url: `${base}/${story.id}.json`,
+        dependencies,
       });
       entries[story.id] = {
         hash: result.hash,
@@ -126,6 +132,7 @@ async function generateStackBlitz(key, source) {
       package: index.package,
       gitTag,
       index: `${base}/index.json`,
+      dependencies: sortedDependencies(dependencies),
       entries,
     });
   }
@@ -162,15 +169,23 @@ async function generateStackBlitz(key, source) {
   };
 }
 
+function sortedDependencies({ versions, from }) {
+  const sort = (o) =>
+    Object.fromEntries(
+      Object.entries(o).sort(([a], [b]) => a.localeCompare(b))
+    );
+  return { versions: sort(versions), from: sort(from) };
+}
+
 async function writeStackBlitzExample(
   dir,
-  { key, source, gitTag, story, project, url }
+  { key, source, gitTag, story, project, url, dependencies }
 ) {
   const files = { ...project.files };
   if (!files['package.json']) {
     throw new Error('project has no package.json');
   }
-  const pkg = floatToLatest(JSON.parse(files['package.json']));
+  const pkg = JSON.parse(files['package.json']);
   const repairs = [];
   // The published projects carry binary story assets decoded as UTF-8, which
   // corrupts them (upstream tasks/storybook-stackblitz bug). Restore the real
@@ -205,6 +220,22 @@ async function writeStackBlitzExample(
     (pkg.dependencies ??= {})[name] = 'latest';
     repairs.push(`declared-dependency:${name}`);
   }
+  // Carbon's own resolutions for everything that isn't Carbon.
+  const names = ['dependencies', 'devDependencies'].flatMap((f) =>
+    Object.keys(pkg[f] ?? {})
+  );
+  const resolved = await carbonResolutions({
+    gitTag,
+    repoDir: source.repoDir,
+    names,
+  });
+  if (resolved.unresolved.length)
+    throw new Error(
+      `not resolved by Carbon at ${gitTag}: ${resolved.unresolved.join(', ')}`
+    );
+  pinDependencies(pkg, resolved.versions);
+  Object.assign(dependencies.versions, resolved.versions);
+  Object.assign(dependencies.from, resolved.from);
   files['package.json'] = toJson(pkg);
 
   const v11 = path.join(dir, 'v11');
@@ -318,7 +349,10 @@ async function recordInputs(outDir, { entries, ...meta }) {
     },
     repairs,
     repairsResolved,
+    // Results of later steps, kept until those steps run again
+    // (verify-examples.mjs, sweep-generated.mjs --build).
     ...(existing?.build ? { build: existing.build } : {}),
+    ...(existing?.migration ? { migration: existing.migration } : {}),
   };
   await writeIfChanged(historyPath, toJson(entry));
 }
@@ -395,15 +429,6 @@ async function findReleaseTag(source, version) {
     }
   }
   fail(`No upstream v11 tag found for ${source.package}@${version}`);
-}
-
-function floatToLatest(pkg) {
-  for (const field of ['dependencies', 'devDependencies']) {
-    for (const name of Object.keys(pkg[field] ?? {})) {
-      pkg[field][name] = 'latest';
-    }
-  }
-  return pkg;
 }
 
 /** Carbon APIs a story uses, for scoping ("migrate only Button"). */
