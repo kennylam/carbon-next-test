@@ -92,6 +92,61 @@ Removals are expected in a major release, so acknowledge intended ones in
 Each run writes the full diff, including additions, to `reports/api-diff.md` and
 the workflow summary.
 
+## v12 migration skill
+
+`migration/` holds an agent skill that moves a consumer app from Carbon v11 to
+v12, plus the harness that tests it. The skill is developed here and will move
+to the Carbon monorepo later.
+
+**How the skill works.** A consumer asks their agent to "run the migrate skill".
+The skill asks whether to check the whole app or only part of it. It then runs a
+dry run that changes nothing and reports what would change. After the user
+confirms, it applies the changes in a separate copy of the project (a git
+worktree). It never edits the user's checkout and never commits. Scripts make
+every change that can be made reliably. Anything else becomes a written task
+with a check that shows when the task is done, so the agent follows steps
+instead of improvising.
+
+**How it's tested**, from widest to most realistic:
+
+| Tier                                                         | What it is                                                                                              | What it shows                                                                                                                      |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [Generated examples](migration/README.md#inputs-and-history) | Every Carbon v11 story turned into a standalone app (527 for `@carbon/react`)                           | The dry run finds every change, and every example still builds after migration                                                     |
+| [Scenarios](migration/README.md#scenarios)                   | Small hand-written apps, each covering one hard case (removed components, wrapped tests, CSS overrides) | The full migration end to end; the result is committed as `v12.patch`, so changes show up in review                                |
+| [Agent runs](migration/README.md#scripts)                    | A real agent with the skill installed gets a plain request; a simulated user answers its questions      | The skill works from a vague prompt; fixed checks score the run (asked first, nothing committed, tasks done, build and tests pass) |
+
+Only Carbon packages float (v11 `latest` before migration, the v12 prerelease
+tag after). Every other dependency is pinned to the version Carbon itself uses,
+so a new TypeScript or Vite release can't change a result.
+
+```sh
+node migration/scripts/run-scenario.mjs --check     # scenarios still migrate as committed
+node migration/scripts/score-skill.mjs              # score the skill on every scenario
+node migration/scripts/run-agent.mjs --agent <name> --only carbon/react/overflow-menu   # one agent run (uses a model)
+```
+
+Agent runs are for testing the skill; consumers don't use them, they just ask
+their agent to run the skill. Agent runs work with any agent that has an
+adapter; each adapter lists the one-time setup it needs (see
+[the setup notes](migration/README.md#scripts)). The
+[migration README](migration/README.md) covers the layout, every script, and how
+to add a scenario.
+
+### What moves to the monorepo
+
+Only the skill ships. Everything else in `migration/` is the test bed and stays
+here.
+
+| Path (under `migration/`)                                                 | Moves? | Notes                                                                                                     |
+| ------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------- |
+| `skills/carbon-v12-migration/SKILL.md`, `references/`                     | Yes    | What the agent reads                                                                                      |
+| `skills/carbon-v12-migration/scripts/` (except `check-data.mjs`)          | Yes    | Dry run, apply and test fixes that the agent runs                                                         |
+| `skills/carbon-v12-migration/data/`                                       | Yes    | v11/v12 API data and rules the scripts read                                                               |
+| `skills/carbon-v12-migration/codemods/transforms/`                        | Yes    | The v12 codemods, with their tests and fixtures; could instead go into `@carbon/upgrade`                  |
+| `skills/carbon-v12-migration/codemods/test.mjs`, `scripts/check-data.mjs` | Adapt  | Maintainer checks; move into the monorepo's own test setup                                                |
+| `scripts/refresh-data.mjs`                                                | Adapt  | Regenerates `data/`; needed whenever v12 changes. Depends on this repo's API reader, so port it with that |
+| `examples/`, every other `scripts/` file                                  | No     | Generated examples, scenarios, sweep, scenario runs, scoring and the agent harness                        |
+
 ## CI
 
 On PRs and pushes to `main`, `.github/workflows/test.yml` tests the versions

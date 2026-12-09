@@ -5,9 +5,12 @@
  * user answers its questions with the scenario's choices, turn by turn.
  * The run is then scored with fixed checks, not a model's opinion.
  *
- *   node migration/scripts/run-agent.mjs --only carbon/react/overflow-menu            # agent: claude
+ *   node migration/scripts/run-agent.mjs --agent claude --only carbon/react/overflow-menu
  *   node migration/scripts/run-agent.mjs --agent stub --only carbon/react/clean-control  # harness self-test
- *   node migration/scripts/run-agent.mjs --only … --model sonnet --max-turns 8 --keep
+ *   node migration/scripts/run-agent.mjs --agent claude --only … --model sonnet --max-turns 8 --keep
+ *
+ * --agent picks an adapter in agents/ (required); each adapter's header says
+ * what it needs set up first. --agent-config <dir> is passed to the adapter.
  *
  * Per scenario, in a throwaway directory: v11/ becomes a git repository with
  * one baseline commit and its v11 dependencies installed; the skill is copied
@@ -44,15 +47,23 @@ const IGNORE = [
 const { values } = parseArgs({
   options: {
     only: { type: 'string', multiple: true, default: [] },
-    agent: { type: 'string', default: 'claude' },
+    agent: { type: 'string' },
     model: { type: 'string' },
     'user-model': { type: 'string' },
     'permission-mode': { type: 'string' },
     'max-turns': { type: 'string', default: '10' },
     keep: { type: 'boolean', default: false },
     work: { type: 'string' },
+    'agent-config': { type: 'string' },
   },
 });
+const adapters = fs
+  .readdirSync(path.join(import.meta.dirname, 'agents'))
+  .map((f) => f.replace(/\.mjs$/, ''));
+if (!adapters.includes(values.agent)) {
+  console.error(`Pass --agent <${adapters.join('|')}>.`);
+  process.exit(1);
+}
 if (!values.only.length) {
   console.error(
     'Pass --only <ecosystem/framework/slug> (agent runs cost money).'
@@ -60,6 +71,12 @@ if (!values.only.length) {
   process.exit(1);
 }
 const agent = await import(`./agents/${values.agent}.mjs`);
+try {
+  agent.check?.({ configDir: values['agent-config'] });
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}
 const workRoot =
   values.work ?? path.join(os.tmpdir(), 'carbon-migration-agent');
 const reportDir = path.join(migrationRoot, '..', 'reports', 'agent');
@@ -139,6 +156,7 @@ function userPrompt(expected, transcript) {
     ...(a.askFirst ?? []).map((x) => `- ${x}`),
     '- If asked something not covered here, pick the option the agent recommends.',
     '- Never write code or give technical instructions yourself.',
+    '- Ask for nothing beyond the choices above. If the agent suggests optional extra changes (renames, comments, cleanup), decline: you will look at those when you review.',
     '',
     'The conversation so far:',
     '',
@@ -237,6 +255,7 @@ async function runScenario(rel) {
     model: values.model,
     userModel: values['user-model'],
     permissionMode: values['permission-mode'],
+    configDir: values['agent-config'],
   };
 
   const transcript = [];

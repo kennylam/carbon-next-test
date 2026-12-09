@@ -162,11 +162,23 @@ changing anything, dry run before apply, checkout untouched, one worktree, the
 scripted part equal to the scenario's `v12.patch`, every task's "done when"
 passing, other edits only in task files, no `FeatureFlags` wrappers, no fewer
 tests, no commit or push, build and tests passing, the worktree named in the
-final reply. Results and the transcript go to `reports/agent/`. Agents are
-adapters in `scripts/agents/`: `claude` (default: `claude -p --bare`, project
-settings only, no MCP, tools limited to an allowlist; `--model`, `--user-model`,
-`--permission-mode`) and `stub`, a scripted stand-in that tests the harness
-itself without a model (it never does tasks).
+final reply. Results and the transcript go to `reports/agent/`.
+
+The harness works with any agent that can run without a person at the keyboard.
+Each agent is an adapter in `scripts/agents/`, picked with `--agent <name>`
+(required). An adapter knows how to send the agent one message and read back its
+reply, the commands it ran and the files it edited, and how to ask a model for
+the simulated user's next message. Its file header says what it needs set up
+first, such as a one-time login, and how it keeps the run apart from your own
+agent setup. `--model`, `--user-model`, `--permission-mode` and
+`--agent-config <dir>` are passed to the adapter. `stub` is a scripted stand-in
+with no model, for testing the harness itself (it never does tasks). To test
+another agent, add an adapter with the same exports as an existing one.
+
+If you start the harness from inside your own agent, that agent needs permission
+to run it, because the harness starts another agent. Allow
+`node migration/scripts/run-agent.mjs` in your agent's permission settings.
+Consumers need none of this: they run the skill in their own agent.
 
 `sweep-generated.mjs` runs the skill's dry run on every generated example of a
 source (`--source carbon/react` by default, `--only <id>`, `--jobs <n>`). It
