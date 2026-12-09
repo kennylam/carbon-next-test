@@ -2,12 +2,13 @@
 name: carbon-v12-migration
 description:
   Migrates an app from Carbon v11 to v12. Use for any request to migrate,
-  upgrade or update Carbon (Carbon Design System, @carbon/react, Carbon Sass) to
-  v12, including vague ones such as "run the migrate skill", "migrate my app" or
-  "upgrade Carbon", and to check what a v12 upgrade would break. Starts by
-  looking at the project and offering the ways to proceed (whole app, some
-  folders, some components), then a read-only dry run; changes code only after
-  the user confirms, in a separate copy (a git worktree).
+  upgrade or update Carbon (Carbon Design System, @carbon/react,
+  @carbon/web-components, Carbon Sass) to v12, including vague ones such as "run
+  the migrate skill", "migrate my app" or "upgrade Carbon", and to check what a
+  v12 upgrade would break. Starts by looking at the project and offering the
+  ways to proceed (whole app, some folders, some components), then a read-only
+  dry run; changes code only after the user confirms, in a separate copy (a git
+  worktree).
 ---
 
 # Carbon v11 → v12 migration
@@ -20,10 +21,10 @@ and network access to the npm registry. They install what they need (the codemod
 tools and a TypeScript parser) into the OS temp directory on first use; the
 app's own TypeScript version doesn't matter.
 
-**Scope (v0):** `@carbon/react` and Carbon Sass (`@carbon/react/scss/*`,
-`@carbon/styles`). Web Components, `@carbon/ibm-products`, dotcom, ai-chat and
-Angular aren't covered yet. If the app uses them, say so in the summary; don't
-migrate them.
+**Scope (v0):** `@carbon/react`, Carbon Sass (`@carbon/react/scss/*`,
+`@carbon/styles`) and `@carbon/web-components`. `@carbon/ibm-products`, dotcom,
+ai-chat and Angular aren't covered yet. If the app uses them, say so in the
+summary; don't migrate them.
 
 ## Who you're talking to
 
@@ -64,8 +65,9 @@ looking. Look first (read-only), then offer the paths.
 1. **Look.**
    - **Apps:** `package.json` files (outside `node_modules`) that depend on
      `@carbon/*`. A monorepo may have several.
-   - **Carbon packages** in each: in scope (`@carbon/react`, Carbon Sass) or not
-     yet (Web Components, `@carbon/ibm-products`, dotcom, ai-chat, Angular).
+   - **Carbon packages** in each: in scope (`@carbon/react`, Carbon Sass,
+     `@carbon/web-components`) or not yet (`@carbon/ibm-products`, dotcom,
+     ai-chat, Angular).
    - **Git:** is it a repository; current branch; uncommitted changes
      (`git status --short`).
    - **Tests:** is there a `test` script.
@@ -142,6 +144,17 @@ later part of the app (step 0.4), the dry run runs in the worktree's app and
    it, e.g. `git worktree add ../<repo>-carbon-v12 -b carbon-v12-migration`. All
    further steps happen there. `<app>` below is the app directory inside the
    worktree.
+
+   If the command fails with a permission or read-only error, your environment
+   is probably sandboxed: some agent sandboxes allow writes only inside the
+   project, and some make `.git` read-only, so `git worktree add` fails wherever
+   the worktree goes. Don't work around it on your own. Tell the user what
+   failed and let them choose:
+   - approve running the same command outside the sandbox;
+   - run it themselves and tell you the worktree path.
+
+   Continue only once the worktree exists.
+
 2. **Migrate.** Pass one `--remedy` per blocked item the user chose a remedy
    for, using the item's key from `report.md` (`<file>:<symbol>`) and the remedy
    id:
