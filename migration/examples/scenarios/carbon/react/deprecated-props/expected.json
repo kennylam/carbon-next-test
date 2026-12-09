@@ -49,7 +49,11 @@
       "file": "src/Filters.tsx",
       "symbol": "ComboBox",
       "outcome": "no-change",
-      "v12Doc": "React autoAlign default",
+      "v12Doc": [
+        "React autoAlign default",
+        "React dynamic floating styles",
+        "Menu item spacing"
+      ],
       "note": "autoAlign defaults to true; fixed-position floating styles; 12px list item side spacing."
     },
     {
@@ -57,7 +61,11 @@
       "file": "src/Filters.tsx",
       "symbol": "Dropdown",
       "outcome": "no-change",
-      "v12Doc": "React autoAlign default",
+      "v12Doc": [
+        "React autoAlign default",
+        "React dynamic floating styles",
+        "Menu item spacing"
+      ],
       "note": "autoAlign defaults to true; fixed-position floating styles; 12px list item side spacing."
     },
     {

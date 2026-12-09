@@ -14,6 +14,7 @@
       "symbol": "StructuredListRow",
       "outcome": "codemod",
       "codemod": "v12-structured-list-selection",
+      "v12Doc": "React StructuredList selection",
       "note": "Adds selection to rows and removes the CheckmarkFilled cell. Ignore its \"enable the Sass flag\" next step; v12 enables it by default."
     },
     {
@@ -21,6 +22,7 @@
       "file": "src/RegionList.tsx",
       "symbol": "StructuredListCell[head]",
       "outcome": "codemod",
+      "v12Doc": "React StructuredList selection",
       "note": "Remove the empty trailing header cell that matched the old checkmark column.",
       "codemod": "v12-structured-list-selection"
     }

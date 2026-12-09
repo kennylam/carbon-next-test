@@ -48,7 +48,7 @@
       "file": "src/Toolbar.tsx",
       "symbol": "Button",
       "outcome": "no-change",
-      "v12Doc": "Sass Button structure"
+      "v12Doc": ["React Button structure", "React Button radius"]
     },
     {
       "id": "tag-radius",

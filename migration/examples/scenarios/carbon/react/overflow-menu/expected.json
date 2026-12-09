@@ -5,7 +5,12 @@
       "file": "src/RowActions.tsx",
       "symbol": "OverflowMenu",
       "outcome": "no-change",
-      "v12Doc": "React OverflowMenu composition",
+      "v12Doc": [
+        "React OverflowMenu composition",
+        "React autoAlign default",
+        "React dynamic floating styles",
+        "Sass Menu border radius"
+      ],
       "note": "Menu-based markup; autoAlign defaults to true; rounded menu."
     },
     {
@@ -14,6 +19,7 @@
       "symbol": "OverflowMenuItem",
       "outcome": "codemod",
       "codemod": "v12-overflowmenu",
+      "v12Doc": "React OverflowMenu composition",
       "note": "itemText to label, hasDivider to MenuItemDivider, isDelete to kind=\"danger\". Run without the FeatureFlags wrapper."
     },
     {
@@ -21,6 +27,7 @@
       "file": "src/RowActions.tsx",
       "symbol": "OverflowMenu[label]",
       "outcome": "codemod",
+      "v12Doc": "React OverflowMenu composition",
       "note": "Becomes label. The codemod handles item props only.",
       "codemod": "v12-overflowmenu"
     },
@@ -29,6 +36,7 @@
       "file": "src/RowActions.tsx",
       "symbol": "OverflowMenu[menuAlignment]",
       "outcome": "codemod",
+      "v12Doc": "React OverflowMenu composition",
       "note": "Becomes menuAlignment=\"bottom-end\".",
       "codemod": "v12-overflowmenu"
     },
@@ -37,6 +45,7 @@
       "file": "src/RowActions.tsx",
       "symbol": "OverflowMenu[menuOptionsClass]",
       "outcome": "blocked",
+      "v12Doc": "React OverflowMenu composition",
       "reason": "menuOptionsClass has no v12 equivalent; v12 drops it, so the class on the menu list stops applying.",
       "remedies": ["remove", "keep"]
     },
@@ -45,6 +54,7 @@
       "file": "src/RowActions.tsx",
       "symbol": "OverflowMenu[onOpen]",
       "outcome": "blocked",
+      "v12Doc": "React OverflowMenu composition",
       "reason": "onOpen no longer applies: the Menu implementation manages its own open state. The analytics hook cannot be carried over as written.",
       "remedies": [
         "Fire the analytics call from the trigger's onClick.",

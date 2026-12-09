@@ -5,7 +5,7 @@
       "file": "src/components/MyButton.tsx",
       "symbol": "Button",
       "outcome": "no-change",
-      "v12Doc": "Sass Button structure",
+      "v12Doc": ["React Button structure", "React Button radius"],
       "note": "No API change; padding and label/icon gap change. Ghost keeps an 8px gap."
     }
   ],

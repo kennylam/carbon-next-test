@@ -139,7 +139,9 @@ build (marked "planned" in `note`).
 `file`, `symbol` and `outcome` match, and `codemod`/`codemodOptions` too when
 given. A test gap matches on `file` and `breaks`, and `test` when given; for a
 file without tests, `file` is the source file. A missing expected entry fails
-the scenario. An extra one is a warning, except in `clean-control`, where any
+the scenario, and so does a blocked finding without `reason` or a finding
+without `v12Doc` where the skill gives one (a different `v12Doc` is a warning).
+An extra finding or test gap is a warning, except in `clean-control`, where any
 finding fails. When an extra finding is a real v12 change, add it here rather
 than tuning the skill to drop it. `mustNotContain`, `mustContain` and `verify`
 are checked against the migrated app by `run-scenario.mjs`.

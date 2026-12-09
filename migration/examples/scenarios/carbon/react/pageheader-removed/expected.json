@@ -14,6 +14,7 @@
       "file": "src/project-header.scss",
       "symbol": "scss:@carbon/react/scss/components/page-header/page-header",
       "outcome": "codemod",
+      "v12Doc": "Sass deprecated PageHeader styles removed",
       "note": "Replace the module and the page-header mixin call with @use '@carbon/react/scss/components/page-header'.",
       "codemod": "v12-scss-modules"
     },
@@ -22,6 +23,7 @@
       "file": "src/project-header.scss",
       "symbol": "selector:.cds--page-header__breadcrumb-bar",
       "outcome": "blocked",
+      "v12Doc": "Sass deprecated PageHeader styles removed",
       "reason": "It targets deprecated PageHeader markup that v12 removes. Stable PageHeader elements carry the __next class, so the override silently stops applying.",
       "remedies": [
         "Re-target the rule at the stable PageHeader markup (.cds--page-header__next) after checking the rendered DOM.",

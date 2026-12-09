@@ -14,6 +14,9 @@
  * the test name, and the fix — snapshot, class-map or task — when
  * expected.json gives them). Missing expected entries fail
  * the scenario; extras are warnings, except in clean-control, where they fail.
+ * The format is checked too: a blocked finding without `reason`, or a finding
+ * without `v12Doc` where the skill's finding has one, fails; a `v12Doc` that
+ * differs from the skill's is a warning.
  * Writes reports/migration-skill-score.json and exits 1 on any failure.
  */
 import fs from 'node:fs/promises';
@@ -81,6 +84,20 @@ for (const rel of scenarios) {
     if (!a) failures.push(`missing finding: ${show(e)}`);
     else {
       matched.add(findingKey(e));
+      // Format: blocked needs a reason; v12Doc wherever the skill has one.
+      if (e.outcome === 'blocked' && !e.reason)
+        failures.push(`blocked finding without reason: ${show(e)}`);
+      if (a.v12Doc && !e.v12Doc)
+        failures.push(
+          `missing v12Doc for ${e.symbol} (the skill gives ${JSON.stringify(a.v12Doc)})`
+        );
+      else if (
+        a.v12Doc &&
+        JSON.stringify([e.v12Doc].flat()) !== JSON.stringify([a.v12Doc].flat())
+      )
+        warnings.push(
+          `v12Doc for ${e.symbol} differs from the skill's: ${JSON.stringify(a.v12Doc)}`
+        );
       if (e.codemod && a.codemod !== e.codemod)
         failures.push(
           `wrong codemod for ${e.symbol}: ${a.codemod ?? 'none'} (expected ${e.codemod})`
