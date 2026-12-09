@@ -8,15 +8,15 @@
   "dependencies": {
     "@carbon/icons-react": "latest",
     "@carbon/react": "latest",
-    "react": "latest",
-    "react-dom": "latest"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "@vitejs/plugin-react": "latest",
-    "sass": "latest",
-    "typescript": "latest",
-    "vite": "latest"
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.0.3",
+    "sass": "1.93.2",
+    "typescript": "6.0.3",
+    "vite": "8.3.8"
   }
 }

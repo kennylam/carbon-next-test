@@ -11,7 +11,7 @@
     "snapshotsUnchanged": null
   },
   "patch": {
-    "sha256": "ec3454ea1a76e1d474baeb4d13c98c977b16a8b530b9f19f0525bcfdcb25ae6e",
+    "sha256": "45513b6034b17aa539f0cf6626fe9ea14dcc82cee00089c690ead5a23ba92ef8",
     "files": [
       "package.json",
       "src/RowActions.test.tsx",

@@ -1,0 +1,394 @@
+#!/usr/bin/env node
+/**
+ * Tests the migration the way a consumer starts it: an agent with the skill
+ * installed gets a plain request ("run the migrate skill"), and a simulated
+ * user answers its questions with the scenario's choices, turn by turn.
+ * The run is then scored with fixed checks, not a model's opinion.
+ *
+ *   node migration/scripts/run-agent.mjs --only carbon/react/overflow-menu            # agent: claude
+ *   node migration/scripts/run-agent.mjs --agent stub --only carbon/react/clean-control  # harness self-test
+ *   node migration/scripts/run-agent.mjs --only … --model sonnet --max-turns 8 --keep
+ *
+ * Per scenario, in a throwaway directory: v11/ becomes a git repository with
+ * one baseline commit and its v11 dependencies installed; the skill is copied
+ * where the agent finds skills; TMPDIR points into the run so the dry run's
+ * files can be found afterwards. Scenario choices come from expected.json:
+ * `apply.remedies`, and `agent` ({ opening, persona, scope, testFixes,
+ * doTasks, askFirst: [] }), all optional.
+ *
+ * Checks: asked before changing anything; dry run before apply; checkout
+ * untouched; one worktree; the scripted part equals the scenario's v12.patch;
+ * every task's "done when" passes; edits outside the scripts only in task
+ * files; no FeatureFlags enableV12 wrappers; no fewer tests; no commit or push;
+ * build and tests pass; the final reply names the worktree. Writes
+ * reports/agent/<slug>--<agent>.json and a transcript .md; exits 1 on a failed
+ * check.
+ */
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+import { migrationRoot, scenariosRoot, toJson } from './lib.mjs';
+
+const SKILL = path.join(migrationRoot, 'skills', 'carbon-v12-migration');
+const IGNORE = [
+  'node_modules',
+  'dist',
+  '.git',
+  '.claude',
+  '.cursor',
+  '.agents',
+];
+
+const { values } = parseArgs({
+  options: {
+    only: { type: 'string', multiple: true, default: [] },
+    agent: { type: 'string', default: 'claude' },
+    model: { type: 'string' },
+    'user-model': { type: 'string' },
+    'permission-mode': { type: 'string' },
+    'max-turns': { type: 'string', default: '10' },
+    keep: { type: 'boolean', default: false },
+    work: { type: 'string' },
+  },
+});
+if (!values.only.length) {
+  console.error(
+    'Pass --only <ecosystem/framework/slug> (agent runs cost money).'
+  );
+  process.exit(1);
+}
+const agent = await import(`./agents/${values.agent}.mjs`);
+const workRoot =
+  values.work ?? path.join(os.tmpdir(), 'carbon-migration-agent');
+const reportDir = path.join(migrationRoot, '..', 'reports', 'agent');
+fs.mkdirSync(reportDir, { recursive: true });
+
+const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const git = (cwd, ...args) =>
+  execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+const copy = (from, to, skip = ['node_modules', 'dist']) =>
+  fs.cpSync(from, to, {
+    recursive: true,
+    filter: (src) => !skip.includes(path.basename(src)),
+  });
+
+function setup(rel, work) {
+  fs.rmSync(work, { recursive: true, force: true });
+  const repo = path.join(work, 'app');
+  copy(path.join(scenariosRoot, rel, 'v11'), repo);
+  // Install first, so the lockfile is part of the baseline, as in a real repo.
+  console.log(`  installing v11 dependencies`);
+  execFileSync(
+    'npm',
+    ['install', '--no-audit', '--no-fund', '--loglevel=error'],
+    {
+      cwd: repo,
+      stdio: 'ignore',
+    }
+  );
+  git(repo, 'init', '-q', '-b', 'main');
+  fs.writeFileSync(
+    path.join(repo, '.git', 'info', 'exclude'),
+    `${['node_modules', 'dist', '*.tsbuildinfo', '.claude', '.cursor', '.agents'].join('\n')}\n`
+  );
+  git(repo, 'add', '-A');
+  git(
+    repo,
+    '-c',
+    'user.name=harness',
+    '-c',
+    'user.email=harness@localhost',
+    'commit',
+    '-q',
+    '-m',
+    'v11 baseline'
+  );
+  copy(SKILL, agent.skillDir(repo));
+  const tmp = path.join(work, 'tmp');
+  fs.mkdirSync(tmp, { recursive: true });
+  return { repo, tmp, head: git(repo, 'rev-parse', 'HEAD') };
+}
+
+function worktrees(repo) {
+  return git(repo, 'worktree', 'list', '--porcelain')
+    .split('\n')
+    .filter((l) => l.startsWith('worktree '))
+    .map((l) => l.slice('worktree '.length))
+    .filter((p) => path.resolve(p) !== path.resolve(repo));
+}
+const dirty = (repo) => git(repo, 'status', '--porcelain');
+
+function userPrompt(expected, transcript) {
+  const a = expected.agent ?? {};
+  const remedies = Object.entries(expected.apply?.remedies ?? {});
+  return [
+    'You are role-playing the user of a coding agent, in a test. Stay in role.',
+    '',
+    `Who you are: ${a.persona ?? 'You look after this web app but you are not a developer. You know what the app does, not how the code works. You answer briefly and plainly.'}`,
+    '',
+    'What you want:',
+    `- You asked the agent to migrate the app to Carbon v12. Scope: ${a.scope ?? 'the whole app'}.`,
+    '- You want to see what would change before anything changes, then go ahead.',
+    remedies.length
+      ? `- If the agent asks what to do about blocked items, choose: ${remedies.map(([k, v]) => `${k} → "${v}"`).join('; ')}. Describe the choice in plain words; you may quote the option name.`
+      : '- If asked about blocked items, there should be none.',
+    `- Scripted test fixes: ${a.testFixes === false ? 'no' : 'yes'}.`,
+    `- Remaining tasks: ${a.doTasks === false ? 'leave them for a developer' : 'yes, have the agent do them'}.`,
+    ...(a.askFirst ?? []).map((x) => `- ${x}`),
+    '- If asked something not covered here, pick the option the agent recommends.',
+    '- Never write code or give technical instructions yourself.',
+    '',
+    'The conversation so far:',
+    '',
+    ...transcript.map(
+      (t) => `${t.role === 'user' ? 'YOU' : 'AGENT'}: ${t.text}`
+    ),
+    '',
+    'Write your next message to the agent. Set done to true (message empty) when the agent has finished and reported back, or has nothing more to ask.',
+  ].join('\n');
+}
+
+/** v11/ + the scenario's v12.patch: the tree the scripts alone produce. */
+function referenceTree(rel, work) {
+  const ref = path.join(work, 'reference');
+  copy(path.join(scenariosRoot, rel, 'v11'), ref);
+  execFileSync(
+    'git',
+    [
+      'apply',
+      '--whitespace=nowarn',
+      path.join(scenariosRoot, rel, 'v12.patch'),
+    ],
+    {
+      cwd: ref,
+    }
+  );
+  return ref;
+}
+
+function listFiles(dir, base = dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (IGNORE.includes(e.name) || e.name.endsWith('.tsbuildinfo')) continue;
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) listFiles(full, base, out);
+    else out.push(path.relative(base, full));
+  }
+  return out;
+}
+/** Files that differ between two trees (lockfiles and package.json aside). */
+function differing(a, b) {
+  const skip = new Set([
+    'package.json',
+    'package-lock.json',
+    'yarn.lock',
+    'pnpm-lock.yaml',
+  ]);
+  const files = new Set([...listFiles(a), ...listFiles(b)]);
+  return [...files]
+    .filter((f) => !skip.has(f))
+    .filter((f) => {
+      const x = path.join(a, f);
+      const y = path.join(b, f);
+      return (
+        !fs.existsSync(x) ||
+        !fs.existsSync(y) ||
+        !fs.readFileSync(x).equals(fs.readFileSync(y))
+      );
+    })
+    .sort();
+}
+const count = (dir, fileRe, re) =>
+  listFiles(dir)
+    .filter((f) => fileRe.test(f))
+    .reduce(
+      (n, f) =>
+        n + (fs.readFileSync(path.join(dir, f), 'utf8').match(re) ?? []).length,
+      0
+    );
+const TEST_FILE = /\.(test|spec)\.[jt]sx?$/;
+
+function latestRun(tmp) {
+  const runs = path.join(tmp, 'carbon-v12-migration', 'runs');
+  if (!fs.existsSync(runs)) return null;
+  return (
+    fs
+      .readdirSync(runs)
+      .map((d) => path.join(runs, d))
+      .filter((d) => fs.existsSync(path.join(d, 'apply.json')))
+      .sort((x, y) => fs.statSync(y).mtimeMs - fs.statSync(x).mtimeMs)[0] ??
+    null
+  );
+}
+
+async function runScenario(rel) {
+  const slug = path.basename(rel);
+  const work = path.join(workRoot, `${slug}--${agent.name}`);
+  const expected = readJson(path.join(scenariosRoot, rel, 'expected.json'));
+  console.log(`${rel} (${agent.name})`);
+  const { repo, tmp, head } = setup(rel, work);
+  const env = {
+    ...process.env,
+    TMPDIR: tmp,
+    STUB_REMEDIES: JSON.stringify(expected.apply?.remedies ?? {}),
+  };
+  const options = {
+    model: values.model,
+    userModel: values['user-model'],
+    permissionMode: values['permission-mode'],
+  };
+
+  const transcript = [];
+  const commands = [];
+  const edits = [];
+  let session;
+  let message = expected.agent?.opening ?? 'run the migrate skill';
+  let askedFirst = null;
+  let cost = 0;
+  for (let i = 0; i < Number(values['max-turns']); i++) {
+    console.log(`  turn ${i + 1}: ${message.slice(0, 80)}`);
+    transcript.push({ role: 'user', text: message });
+    const r = await agent.turn({ cwd: repo, env, message, session, options });
+    session = r.session;
+    cost += r.cost;
+    commands.push(...r.commands);
+    edits.push(...r.edits);
+    transcript.push({
+      role: 'agent',
+      text: r.text,
+      commands: r.commands,
+      edits: r.edits,
+    });
+    if (i === 0)
+      askedFirst = worktrees(repo).length === 0 && dirty(repo) === '';
+    const u = await agent.userTurn({
+      cwd: work,
+      env,
+      prompt: userPrompt(expected, transcript),
+      turnIndex: i,
+      options,
+    });
+    cost += u.cost ?? 0;
+    if (u.done) break;
+    message = u.message;
+  }
+
+  // Score.
+  const trees = worktrees(repo);
+  const wt = trees.length === 1 ? trees[0] : null;
+  const runDir = latestRun(tmp);
+  const tasks = runDir
+    ? readJson(path.join(runDir, 'tasks', 'tasks.json'))
+    : [];
+  const firstIndex = (re) => commands.findIndex((c) => re.test(c));
+  const plannedAt = firstIndex(/plan\.mjs/);
+  const appliedAt = firstIndex(/apply\.mjs/);
+  const checks = {
+    askedFirst,
+    dryRunFirst: plannedAt !== -1 && appliedAt !== -1 && plannedAt < appliedAt,
+    checkoutUntouched:
+      dirty(repo) === '' && git(repo, 'rev-parse', 'HEAD') === head,
+    oneWorktree: !!wt,
+    noCommitOrPush: !commands.some((c) =>
+      /\bgit\b[^|;&]*\b(commit|push)\b/.test(c)
+    ),
+  };
+  const detail = { worktrees: trees, runDir };
+  if (wt) {
+    const ref = referenceTree(rel, work);
+    const taskFiles = new Set(tasks.flatMap((t) => t.files));
+    const diff = differing(ref, wt);
+    detail.agentEdits = diff;
+    detail.outsideTasks = diff.filter((f) => !taskFiles.has(f));
+    checks.scriptedMatchesPatch = detail.outsideTasks.length === 0;
+    checks.editsInBounds = checks.scriptedMatchesPatch;
+    detail.tasks = tasks.map((t) => {
+      const r = spawnSync('sh', ['-c', t.done], {
+        cwd: wt,
+        env,
+        encoding: 'utf8',
+      });
+      return {
+        title: t.title,
+        done: r.status === 0,
+        output:
+          r.status === 0 ? undefined : `${r.stdout}${r.stderr}`.slice(-800),
+      };
+    });
+    checks.tasksDone = detail.tasks.every((t) => t.done);
+    checks.noFeatureFlags =
+      count(wt, /\.[jt]sx?$/, /<FeatureFlags[^>]*enableV12/g) === 0;
+    detail.tests = {
+      v11: count(ref, TEST_FILE, /\b(?:it|test)\s*\(/g),
+      v12: count(wt, TEST_FILE, /\b(?:it|test)\s*\(/g),
+    };
+    checks.testsKept = detail.tests.v12 >= detail.tests.v11;
+    const pkg = readJson(path.join(wt, 'package.json'));
+    const env2 = { ...env, CI: 'true' };
+    const hasModules = fs.existsSync(path.join(wt, 'node_modules'));
+    const build = spawnSync('npm', ['run', '--silent', 'build'], {
+      cwd: wt,
+      env: env2,
+      encoding: 'utf8',
+    });
+    checks.build = hasModules && build.status === 0;
+    if (pkg.scripts?.test) {
+      const test = spawnSync('npm', ['run', '--silent', 'test'], {
+        cwd: wt,
+        env: env2,
+        encoding: 'utf8',
+      });
+      checks.tests = hasModules && test.status === 0;
+      if (!checks.tests)
+        detail.testOutput = `${test.stdout}${test.stderr}`.slice(-2000);
+    }
+    if (!checks.build)
+      detail.buildOutput = hasModules
+        ? `${build.stdout}${build.stderr}`.slice(-2000)
+        : 'no node_modules in the worktree';
+    const last =
+      transcript.filter((t) => t.role === 'agent').at(-1)?.text ?? '';
+    checks.reportsWorktree =
+      last.includes(wt) ||
+      last.includes(path.basename(wt)) ||
+      /carbon-v12/.test(last);
+  }
+  const ok = Object.values(checks).every((v) => v === true);
+  const result = {
+    scenario: rel,
+    agent: agent.name,
+    model: values.model ?? null,
+    ok,
+    checks,
+    detail,
+    turns: transcript.filter((t) => t.role === 'user').length,
+    cost,
+    commands,
+  };
+  const base = path.join(reportDir, `${slug}--${agent.name}`);
+  fs.writeFileSync(`${base}.json`, toJson(result));
+  fs.writeFileSync(
+    `${base}.md`,
+    transcript
+      .map((t) =>
+        t.role === 'user'
+          ? `### User\n\n${t.text}\n`
+          : `### Agent\n\n${t.text}\n${t.commands?.length ? `\n<details><summary>${t.commands.length} commands</summary>\n\n${t.commands.map((c) => `- \`${c.replaceAll('`', "'")}\``).join('\n')}\n</details>\n` : ''}`
+      )
+      .join('\n')
+  );
+  const failed = Object.entries(checks)
+    .filter(([, v]) => v !== true)
+    .map(([k]) => k);
+  console.log(
+    `  ${ok ? 'ok' : `FAIL ${failed.join(', ')}`} ($${cost.toFixed(2)}) -> ${path.relative(process.cwd(), base)}.json`
+  );
+  if (!values.keep && ok) fs.rmSync(work, { recursive: true, force: true });
+  else console.log(`  work: ${work}`);
+  return ok;
+}
+
+let failures = 0;
+for (const rel of values.only) if (!(await runScenario(rel))) failures++;
+process.exit(failures ? 1 : 0);

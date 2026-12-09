@@ -46,13 +46,17 @@ produces, either from the skill or from upstream (a re-recorded `.snap` shows
 new v12 markup). `--check` writes nothing and fails on a difference other than
 versions.
 
-`v11/` must build and pass its own tests on v11 `latest`:
+`v11/` must build and pass its own tests on v11 `latest` (Carbon packages only;
+everything else is pinned, see `dependencies.json` and
+`node migration/scripts/pin-scenarios.mjs`):
 `node migration/scripts/verify-examples.mjs --scenarios`. Snapshot files are
 committed; regenerate them with `--write-snapshots` only when a scenario
 changes. Builds run `tsc --noEmit`, so APIs removed in v12 fail the v12 build.
 
 New scenarios start from
-`node migration/scripts/new-scenario.mjs <ecosystem>/<framework> <slug>`.
+`node migration/scripts/new-scenario.mjs <ecosystem>/<framework> <slug>`, which
+writes the same pins and `.npmrc`. A dependency Carbon doesn't resolve stops it
+until `dependencies.json` has a pin and reason for it.
 
 ## expected.json
 

@@ -91,7 +91,14 @@ the `expected.json` format.
   `inputs.lock.json` `dependencies` records each version and where it came from.
   A package Carbon doesn't resolve fails the example instead of getting a
   version picked for it. Examples have no lockfile; results record the resolved
-  Carbon versions.
+  Carbon versions. Scenarios follow the same rule. `scripts/pin-scenarios.mjs`
+  pins every scenario's `v11/package.json` (`--check` fails if one has drifted)
+  and records the versions in `examples/scenarios/dependencies.json`. The few
+  packages Carbon doesn't resolve (Vitest, jsdom, `@types/react-dom`) are pinned
+  there once, each with its reason. Each scenario's `v11/.npmrc` sets
+  `legacy-peer-deps`, because Carbon's pairings come from Yarn, which only warns
+  on peer mismatches (`@testing-library/react` 16.0.0 with React 19). As a
+  result, peers such as `@testing-library/dom` are declared explicitly.
 - **Examples are standalone.** Imports stay inside the example's `v11/`, and
   every package it imports is declared in its `package.json`
   (`check-standalone.mjs`).
@@ -112,6 +119,7 @@ node migration/scripts/verify-examples.mjs              # build one story per co
 node migration/scripts/verify-examples.mjs --all        # build every story
 node migration/scripts/verify-examples.mjs --scenarios  # build and test every scenario on v11 latest
 node migration/scripts/new-scenario.mjs carbon/react my-slug   # scaffold a scenario
+node migration/scripts/pin-scenarios.mjs               # pin scenario deps to Carbon's resolutions (--check)
 node migration/scripts/refresh-data.mjs                 # API data for v11 latest vs v12 newest prerelease
 node migration/scripts/score-skill.mjs                  # score the skill's audit against scenario expectations
 node migration/scripts/run-scenario.mjs                 # migrate each scenario end to end; write v12.patch + result.json

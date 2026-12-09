@@ -1,0 +1,46 @@
+{
+  "$comment": "Versions for scenario dependencies that aren't Carbon packages (Carbon packages stay on latest). `resolved` is written by scripts/pin-scenarios.mjs from Carbon's own yarn.lock at `carbonTag` (the carbon/react generated source's release tag). `notResolvedByCarbon` is maintained by hand: the scenarios' test stack (Vitest), which Carbon doesn't use; change a version only deliberately.",
+  "notResolvedByCarbon": {
+    "vitest": {
+      "version": "5.1.2",
+      "reason": "Carbon tests with Jest. The version the scenarios were verified on; peer range accepts Carbon's Vite 8."
+    },
+    "jsdom": {
+      "version": "31.0.1",
+      "reason": "Vitest's test environment; Carbon only has it through jest-environment-jsdom. The version the scenarios were verified on."
+    },
+    "@types/react-dom": {
+      "version": "19.3.0",
+      "reason": "Not in Carbon's lockfile (react-dom 19 ships no types; tsc needs them). The release paired with Carbon's @types/react ~19.3.0."
+    }
+  },
+  "resolved": {
+    "carbonTag": "v11.122.1",
+    "versions": {
+      "@testing-library/dom": "10.4.2",
+      "@testing-library/jest-dom": "8.0.0",
+      "@testing-library/react": "16.0.0",
+      "@testing-library/user-event": "14.6.12",
+      "@types/react": "19.3.0",
+      "@vitejs/plugin-react": "6.0.3",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "sass": "1.93.2",
+      "typescript": "6.0.3",
+      "vite": "8.3.8"
+    },
+    "from": {
+      "@testing-library/dom": "v11.122.1 yarn.lock (root ^10.1.0)",
+      "@testing-library/jest-dom": "v11.122.1 yarn.lock (root ^8.0.0)",
+      "@testing-library/react": "v11.122.1 yarn.lock (root ^16.0.0)",
+      "@testing-library/user-event": "v11.122.1 yarn.lock (root ^14.4.3)",
+      "@types/react": "v11.122.1 yarn.lock (root resolutions ~19.3.0)",
+      "@vitejs/plugin-react": "v11.122.1 yarn.lock (packages/react ^6.0.0)",
+      "react": "v11.122.1 yarn.lock (root resolutions ~19.3.0)",
+      "react-dom": "v11.122.1 yarn.lock (root resolutions ~19.3.0)",
+      "sass": "v11.122.1 yarn.lock (packages/react ^1.93.2)",
+      "typescript": "v11.122.1 yarn.lock (packages/react ^6.0.3)",
+      "vite": "v11.122.1 yarn.lock (packages/react ^8.0.0)"
+    }
+  }
+}

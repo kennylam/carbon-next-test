@@ -124,9 +124,19 @@ function sharedV12Install(key, manifests) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(file, manifest);
     console.log(`${key}: installing ${Object.keys(deps).length} packages`);
-    must('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], {
-      cwd: dir,
-    });
+    must(
+      'npm',
+      [
+        'install',
+        '--no-audit',
+        '--no-fund',
+        '--loglevel=error',
+        '--legacy-peer-deps',
+      ],
+      {
+        cwd: dir,
+      }
+    );
   }
   return dir;
 }

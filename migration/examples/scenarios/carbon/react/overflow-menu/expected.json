@@ -115,5 +115,11 @@
       "src/RowActions.tsx:OverflowMenu[onOpen]": "remove",
       "src/RowActions.tsx:OverflowMenu[menuOptionsClass]": "remove"
     }
+  },
+  "agent": {
+    "$comment": "run-agent.mjs: the simulated user's answers beyond apply.remedies.",
+    "askFirst": [
+      "If asked whether the analytics hook (onOpen / onMenuOpen) is dropped on purpose or replaced: it is dropped on purpose; only the assertion on it should go."
+    ]
   }
 }

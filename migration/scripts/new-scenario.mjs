@@ -10,12 +10,17 @@
  * Writes scenario.json, a stub expected.json and a v11/ project: Vite +
  * strict TypeScript (`build` = `tsc --noEmit && vite build`, so APIs removed
  * in v12 fail the build) and, for React, Vitest + Testing Library (`test`).
- * Every dependency is `latest`. Refuses to overwrite an existing scenario.
+ * Carbon packages are `latest`; every other dependency is pinned like the
+ * other scenarios (pin-scenarios.mjs: Carbon's own resolution, else
+ * examples/scenarios/dependencies.json). Refuses to overwrite an existing
+ * scenario, and fails on a dependency neither pins.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { scenariosRoot, toJson } from './lib.mjs';
+import { NPMRC, scenarioVersions } from './pin-scenarios.mjs';
+import { pinDependencies } from './resolutions.mjs';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -42,41 +47,56 @@ try {
 }
 
 const react = framework === 'react';
+// Placeholder versions; pinDependencies below sets the real ones.
 const latest = (names) =>
   Object.fromEntries(names.sort().map((name) => [name, 'latest']));
 
+const pkg = {
+  name: `scenario-${ecosystem}-${framework}-${slug}`,
+  private: true,
+  type: 'module',
+  scripts: {
+    build: 'tsc --noEmit && vite build',
+    ...(react ? { test: 'vitest run' } : {}),
+  },
+  dependencies: latest(
+    react
+      ? ['@carbon/react', 'react', 'react-dom', ...values.deps]
+      : ['@carbon/styles', ...values.deps]
+  ),
+  devDependencies: latest(
+    react
+      ? [
+          '@testing-library/jest-dom',
+          '@testing-library/react',
+          '@testing-library/user-event',
+          '@types/react',
+          '@types/react-dom',
+          '@vitejs/plugin-react',
+          'jsdom',
+          'sass',
+          'typescript',
+          'vite',
+          'vitest',
+        ]
+      : ['sass', 'typescript', 'vite']
+  ),
+};
+const names = ['dependencies', 'devDependencies'].flatMap((f) =>
+  Object.keys(pkg[f])
+);
+const { versions, unresolved, file } = await scenarioVersions(names);
+if (unresolved.length) {
+  console.error(
+    `Not resolved by Carbon and not in ${path.relative(process.cwd(), file)} notResolvedByCarbon: ${unresolved.join(', ')}. Add a pin there (with its reason) first.`
+  );
+  process.exit(1);
+}
+pinDependencies(pkg, versions);
+
 const files = {
-  'package.json': toJson({
-    name: `scenario-${ecosystem}-${framework}-${slug}`,
-    private: true,
-    type: 'module',
-    scripts: {
-      build: 'tsc --noEmit && vite build',
-      ...(react ? { test: 'vitest run' } : {}),
-    },
-    dependencies: latest(
-      react
-        ? ['@carbon/react', 'react', 'react-dom', ...values.deps]
-        : ['@carbon/styles', ...values.deps]
-    ),
-    devDependencies: latest(
-      react
-        ? [
-            '@testing-library/jest-dom',
-            '@testing-library/react',
-            '@testing-library/user-event',
-            '@types/react',
-            '@types/react-dom',
-            '@vitejs/plugin-react',
-            'jsdom',
-            'sass',
-            'typescript',
-            'vite',
-            'vitest',
-          ]
-        : ['sass', 'typescript', 'vite']
-    ),
-  }),
+  'package.json': toJson(pkg),
+  '.npmrc': NPMRC,
   'index.html': `<!doctype html>
 <html lang="en">
   <head>

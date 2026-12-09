@@ -1,5 +1,5 @@
 diff --git a/package.json b/package.json
-index 907d63b..d8cf6c7 100644
+index 1339302..c740aac 100644
 --- a/package.json
 +++ b/package.json
 @@ -7,8 +7,8 @@
@@ -10,8 +10,8 @@ index 907d63b..d8cf6c7 100644
 -    "@carbon/react": "latest",
 +    "@carbon/icons-react": "v12-alpha",
 +    "@carbon/react": "v12-alpha",
-     "react": "latest",
-     "react-dom": "latest"
+     "react": "19.3.1",
+     "react-dom": "19.3.1"
    },
 diff --git a/src/RegionList.tsx b/src/RegionList.tsx
 index bab7e6e..65fb8e6 100644

@@ -201,7 +201,13 @@ async function sharedInstall(key, examples) {
     );
     await run(
       'npm',
-      ['install', '--no-audit', '--no-fund', '--loglevel=error'],
+      [
+        'install',
+        '--no-audit',
+        '--no-fund',
+        '--loglevel=error',
+        '--legacy-peer-deps',
+      ],
       {
         cwd: dir,
         maxBuffer: 64 * 1024 * 1024,

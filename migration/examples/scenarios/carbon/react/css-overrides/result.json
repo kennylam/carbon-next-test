@@ -11,7 +11,7 @@
     "snapshotsUnchanged": null
   },
   "patch": {
-    "sha256": "876b5c1720cf3b0158afe974f0cae44ef9faee10a4259041fd1b5154e1044f60",
+    "sha256": "e1bb876cfa537a568d1774f55e793a5d2705689d4930e25f6af487edf6f068c6",
     "files": [
       "package.json",
       "src/overrides.scss"

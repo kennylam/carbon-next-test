@@ -1,5 +1,5 @@
 diff --git a/package.json b/package.json
-index dbe0d19..d025846 100644
+index c681cc8..eca3850 100644
 --- a/package.json
 +++ b/package.json
 @@ -7,7 +7,7 @@
@@ -8,6 +8,6 @@ index dbe0d19..d025846 100644
    "dependencies": {
 -    "@carbon/react": "latest",
 +    "@carbon/react": "v12-alpha",
-     "react": "latest",
-     "react-dom": "latest"
+     "react": "19.3.1",
+     "react-dom": "19.3.1"
    },

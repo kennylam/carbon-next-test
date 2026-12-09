@@ -11,7 +11,7 @@
     "snapshotsUnchanged": null
   },
   "patch": {
-    "sha256": "fb258333559d6e63fe444d6e24d937725fd5c04e71ccc5e5e2d012e2528bd4a0",
+    "sha256": "260eeec9735d9a7d60414247e5fce1d887ade2231c9505418cba5f8c3afd94c3",
     "files": [
       "package.json"
     ]

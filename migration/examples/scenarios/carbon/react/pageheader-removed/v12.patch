@@ -1,5 +1,5 @@
 diff --git a/package.json b/package.json
-index a2a64f3..fb02140 100644
+index 61e340d..04dc58c 100644
 --- a/package.json
 +++ b/package.json
 @@ -7,7 +7,7 @@
@@ -8,8 +8,8 @@ index a2a64f3..fb02140 100644
    "dependencies": {
 -    "@carbon/react": "latest",
 +    "@carbon/react": "v12-alpha",
-     "react": "latest",
-     "react-dom": "latest"
+     "react": "19.3.1",
+     "react-dom": "19.3.1"
    },
 diff --git a/src/ProjectHeader.tsx b/src/ProjectHeader.tsx
 index 251c4c7..082878a 100644
