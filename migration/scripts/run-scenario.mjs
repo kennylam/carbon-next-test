@@ -217,7 +217,7 @@ function finish(s, shared) {
       path.join(run, 'plan.json'),
       '--class-map',
       '--snapshots',
-      '--element-internals',
+      '--test-env',
     ])
   );
   const env = { ...process.env, CI: 'true' };
@@ -335,6 +335,11 @@ function finish(s, shared) {
         classes: x.classes,
       })),
       snapshots: updateTests.snapshots.map((x) => ({ test: x.test, ok: x.ok })),
+      testEnv: updateTests.testEnv.map((x) => ({
+        kind: x.kind,
+        ok: x.ok,
+        ...(x.why ? { why: x.why } : {}),
+      })),
     },
     tasks: tasks.map((t) => ({ kind: t.kind, title: t.title, where: t.where })),
     build: build.ok ? 'pass' : { fail: build.out.slice(-2000) },

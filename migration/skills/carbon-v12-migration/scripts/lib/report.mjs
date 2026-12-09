@@ -1,4 +1,5 @@
 /** Renders plan.json as the dry-run report (Markdown). */
+import { describeTestEnvFix } from './test-env.mjs';
 
 const GUIDE =
   'https://github.com/carbon-design-system/carbon/blob/next/docs/migration/v12.md';
@@ -122,16 +123,19 @@ export function renderReport(plan, { outDir }) {
     push('');
   }
 
-  for (const fix of plan.testEnvFixes ?? []) {
+  if (plan.testEnvFixes?.length) {
     push('## Test setup', '');
-    push(
-      `The tests run in jsdom and the app uses v12 form controls (${fix.components.map((c) => code(c)).join(', ')}). ${fix.reason}`,
-      '',
-      fix.setupFile
-        ? `Scripted fix: a small stub for the missing methods goes into ${code(fix.setupFile)} (${code('update-tests.mjs --element-internals')}).`
-        : `No test setup file was found, so this is a task: create one with the stub and register it in ${code(fix.config ?? 'the test config')}.`,
-      ''
-    );
+    for (const fix of plan.testEnvFixes) {
+      const { title, file } = describeTestEnvFix(fix);
+      push(
+        `**${title}.** ${fix.reason} (${fix.components.map((c) => code(c)).join(', ')})`,
+        '',
+        file
+          ? `Scripted (${code('update-tests.mjs --test-env')}): goes into ${code(file)}.`
+          : `No ${fix.kind === 'vitest-inline' ? 'Vitest config' : 'test setup file'} was found, so this is a task with the exact code.`,
+        ''
+      );
+    }
   }
 
   if (plan.testGaps.length) {

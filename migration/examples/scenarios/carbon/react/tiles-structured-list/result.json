@@ -39,7 +39,8 @@
         "test": "selected plan markup matches the snapshot",
         "ok": true
       }
-    ]
+    ],
+    "testEnv": []
   },
   "tasks": [
     {

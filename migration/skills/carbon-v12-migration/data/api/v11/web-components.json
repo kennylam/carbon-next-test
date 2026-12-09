@@ -1994,6 +1994,195 @@
       "feature-flags"
     ]
   },
+  "barrelTestNeeds": {
+    "index.js": {
+      "globals": [
+        "IntersectionObserver",
+        "ResizeObserver"
+      ],
+      "extensionless": [
+        "@carbon/icons/es/arrow--left/16",
+        "@carbon/icons/es/chevron--down/20",
+        "@carbon/icons/es/chevron--up/20",
+        "@carbon/icons/es/close/16",
+        "@carbon/icons/es/draggable/16",
+        "lodash-es/throttle"
+      ]
+    },
+    "components/accordion/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/add-select/index.js": {
+      "extensionless": [
+        "@carbon/icons/es/chevron--right/16",
+        "@carbon/icons/es/close/16",
+        "@carbon/icons/es/edit/16",
+        "@carbon/icons/es/subtract--alt/16",
+        "@carbon/icons/es/view/16"
+      ]
+    },
+    "components/big-number/index.js": {
+      "extensionless": [
+        "@carbon/icons/es/arrow--up/16",
+        "@carbon/icons/es/arrow--up/20",
+        "@carbon/icons/es/arrow--up/24"
+      ]
+    },
+    "components/card/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/coachmark/index.js": {
+      "extensionless": [
+        "@carbon/icons/es/close/16",
+        "@carbon/icons/es/draggable/16"
+      ]
+    },
+    "components/code-snippet/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/combo-box/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/dialog/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/dropdown/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/edit-in-place/index.js": {
+      "extensionless": [
+        "@carbon/icons/es/checkmark/16",
+        "@carbon/icons/es/close/16",
+        "@carbon/icons/es/edit--off/16",
+        "@carbon/icons/es/edit/16",
+        "@carbon/icons/es/warning--filled/16"
+      ]
+    },
+    "components/floating-menu/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/fluid-textarea/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/guide-banner/index.js": {
+      "extensionless": [
+        "@carbon/icons/es/close/16",
+        "@carbon/icons/es/idea/20"
+      ]
+    },
+    "components/interstitial-screen/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/modal/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/multi-select/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/notification-panel/index.js": {
+      "extensionless": [
+        "@carbon/icons/es/checkmark--filled/16",
+        "@carbon/icons/es/close/16",
+        "@carbon/icons/es/error--filled/16",
+        "@carbon/icons/es/information--square--filled/16",
+        "@carbon/icons/es/settings/16",
+        "@carbon/icons/es/warning--alt--filled/16"
+      ]
+    },
+    "components/options-tile/index.js": {
+      "extensionless": [
+        "@carbon/icons/es/chevron--down/16",
+        "@carbon/icons/es/locked/16",
+        "@carbon/icons/es/warning--alt--filled/16"
+      ]
+    },
+    "components/overflow-menu/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/page-header/index.js": {
+      "globals": [
+        "IntersectionObserver",
+        "ResizeObserver"
+      ],
+      "extensionless": [
+        "@carbon/icons/es/chevron--down/20",
+        "@carbon/icons/es/chevron--up/20"
+      ]
+    },
+    "components/side-panel/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ],
+      "extensionless": [
+        "@carbon/icons/es/arrow--left/16",
+        "@carbon/icons/es/close/16"
+      ]
+    },
+    "components/slider/index.js": {
+      "extensionless": [
+        "lodash-es/throttle"
+      ]
+    },
+    "components/tabs/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/tearsheet/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ],
+      "extensionless": [
+        "@carbon/icons/es/arrow--left/16",
+        "@carbon/icons/es/chevron--up/20",
+        "@carbon/icons/es/close/16"
+      ]
+    },
+    "components/textarea/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/tree-view/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/truncated-text/index.js": {
+      "globals": [
+        "ResizeObserver"
+      ]
+    },
+    "components/user-avatar/index.js": {
+      "extensionless": [
+        "@carbon/icons/es/user/16"
+      ]
+    }
+  },
   "manifestFormat": "web-component-analyzer",
   "elements": {
     "cds-accordion": {

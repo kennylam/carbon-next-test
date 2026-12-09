@@ -1,0 +1,111 @@
+{
+  "findings": [
+    {
+      "id": "next-import",
+      "file": "src/main.ts",
+      "symbol": "import:@carbon/web-components/es/components/text-input/next/index.js",
+      "outcome": "codemod",
+      "codemod": "v12-wc-imports",
+      "note": "Becomes the text-input barrel."
+    },
+    {
+      "id": "page-header-deprecated",
+      "file": "src/main.ts",
+      "symbol": "import:@carbon/web-components/es/components/page-header-deprecated/index.js",
+      "outcome": "codemod",
+      "codemod": "v12-wc-imports",
+      "note": "Becomes the page-header barrel; the cds-page-header* markup is unchanged."
+    },
+    {
+      "id": "preview-tag",
+      "file": "index.html",
+      "symbol": "<cds-preview-text-input>",
+      "outcome": "codemod",
+      "codemod": "v12-wc-preview-tags",
+      "note": "Also renamed in src/main.test.ts, which queries the tag."
+    },
+    {
+      "id": "overflow-menu-autoalign",
+      "file": "index.html",
+      "symbol": "<cds-overflow-menu>",
+      "outcome": "no-change"
+    },
+    {
+      "id": "overflow-menu-body",
+      "file": "index.html",
+      "symbol": "<cds-overflow-menu-body>",
+      "outcome": "blocked",
+      "remedies": ["rewrite"]
+    },
+    {
+      "id": "overflow-menu-item",
+      "file": "index.html",
+      "symbol": "<cds-overflow-menu-item>",
+      "outcome": "blocked",
+      "remedies": ["rewrite"]
+    },
+    {
+      "id": "feature-flag-off",
+      "file": "index.html",
+      "symbol": "<feature-flags>[enable-v12-toggle-reduced-label-spacing]",
+      "outcome": "blocked",
+      "remedies": ["remove", "keep"]
+    },
+    {
+      "id": "toggle-visual",
+      "file": "index.html",
+      "symbol": "<cds-toggle>",
+      "outcome": "no-change"
+    }
+  ],
+  "testGaps": [
+    {
+      "id": "visual",
+      "file": "src/main.test.ts",
+      "breaks": false,
+      "reason": "PageHeader and Toggle change visually; the tests only check that elements upgrade.",
+      "suggestion": "Visual regression coverage for the header and the toggle."
+    }
+  ],
+  "mustNotContain": [
+    {
+      "pattern": "cds-preview-",
+      "files": "{index.html,src/**/*.ts}",
+      "reason": "preview tags are removed in v3"
+    },
+    {
+      "pattern": "components/(page-header-deprecated|text-input/next)/",
+      "files": "src/**/*.ts",
+      "reason": "removed modules"
+    }
+  ],
+  "mustContain": [
+    {
+      "pattern": "components/text-input/index.js",
+      "files": "src/main.ts",
+      "reason": "the text-input barrel registers cds-text-input"
+    },
+    {
+      "pattern": "components/page-header/index.js",
+      "files": "src/main.ts",
+      "reason": "the page-header barrel registers cds-page-header*"
+    },
+    {
+      "pattern": "enable-v12-toggle-reduced-label-spacing=\"false\"",
+      "files": "index.html",
+      "reason": "the user chose to keep the opt-out"
+    }
+  ],
+  "apply": {
+    "$comment": "Remedies run-scenario.mjs passes to apply.mjs (file:symbol = remedy id from plan.json blocked[]).",
+    "remedies": {
+      "index.html:<cds-overflow-menu-body>": "rewrite",
+      "index.html:<cds-overflow-menu-item>": "rewrite",
+      "index.html:<feature-flags>[enable-v12-toggle-reduced-label-spacing]": "keep"
+    }
+  },
+  "verify": {
+    "build": true,
+    "test": true
+  }
+}

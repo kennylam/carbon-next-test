@@ -7,10 +7,9 @@
  *                rename (data/test-class-map.json), inside that test only
  *   --snapshots  re-record that test's snapshots only (runner -u -t <name>);
  *                run after installing v12
- *   --element-internals
- *                add the ElementInternals stub to the test setup file when
- *                the plan lists it (plan.testEnvFixes: jsdom + v12 Web
- *                Components form controls)
+ *   --test-env   apply the plan's test-environment fixes (plan.testEnvFixes,
+ *                lib/test-env.mjs): jsdom stubs in the test setup file, the
+ *                Vitest inline setting in its config
  *
  *   node update-tests.mjs <app-dir-in-worktree> --plan <run>/plan.json [--class-map] [--snapshots]
  *
@@ -31,13 +30,13 @@ const { values, positionals } = parseArgs({
     plan: { type: 'string' },
     'class-map': { type: 'boolean', default: false },
     snapshots: { type: 'boolean', default: false },
-    'element-internals': { type: 'boolean', default: false },
+    'test-env': { type: 'boolean', default: false },
     'in-place': { type: 'boolean', default: false },
   },
 });
 if (!positionals[0] || !values.plan) {
   console.error(
-    'Usage: update-tests.mjs <app-dir> --plan plan.json [--class-map] [--snapshots] [--element-internals]'
+    'Usage: update-tests.mjs <app-dir> --plan plan.json [--class-map] [--snapshots] [--test-env]'
   );
   process.exit(1);
 }
@@ -53,7 +52,7 @@ if (dir === plan.target && !values['in-place']) {
 const breaking = plan.testGaps.filter((g) => g.breaks);
 const out = { classMap: [], snapshots: [], testEnv: [], remaining: [] };
 
-if (values['element-internals'])
+if (values['test-env'])
   for (const fix of plan.testEnvFixes ?? [])
     out.testEnv.push(applyTestEnvFix(dir, fix));
 

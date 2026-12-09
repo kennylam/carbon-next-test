@@ -1,0 +1,97 @@
+diff --git a/index.html b/index.html
+index c8f4e66..e02f082 100644
+--- a/index.html
++++ b/index.html
+@@ -21,11 +21,11 @@
+ 
+     <form id="settings">
+       <!-- The preview text input is a real form control. -->
+-      <cds-preview-text-input
++      <cds-text-input
+         name="email"
+         label="Email"
+         type="email"
+-      ></cds-preview-text-input>
++      ></cds-text-input>
+ 
+       <!-- Keep the v11 label spacing until design signs off. -->
+       <feature-flags enable-v12-toggle-reduced-label-spacing="false">
+diff --git a/package.json b/package.json
+index 490f0f0..4ce848b 100644
+--- a/package.json
++++ b/package.json
+@@ -7,8 +7,8 @@
+     "test": "vitest run"
+   },
+   "dependencies": {
+-    "@carbon/styles": "latest",
+-    "@carbon/web-components": "latest",
++    "@carbon/styles": "v12-beta",
++    "@carbon/web-components": "v12-beta",
+     "lit": "3.3.3"
+   },
+   "devDependencies": {
+diff --git a/src/main.test.ts b/src/main.test.ts
+index a1b8bc7..094364d 100644
+--- a/src/main.test.ts
++++ b/src/main.test.ts
+@@ -22,6 +22,6 @@ it('upgrades the Carbon elements on the page', () => {
+ });
+ 
+ it('renders the email field as the preview text input', () => {
+-  const email = document.querySelector('cds-preview-text-input');
++  const email = document.querySelector('cds-text-input');
+   expect(email?.getAttribute('label')).toBe('Email');
+ });
+diff --git a/src/main.ts b/src/main.ts
+index e3ad915..2f8e866 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,6 +1,6 @@
+ import './index.scss';
+-import '@carbon/web-components/es/components/text-input/next/index.js';
+-import '@carbon/web-components/es/components/page-header-deprecated/index.js';
++import '@carbon/web-components/es/components/text-input/index.js';
++import '@carbon/web-components/es/components/page-header/index.js';
+ import '@carbon/web-components/es/components/overflow-menu/index.js';
+ import '@carbon/web-components/es/components/toggle/index.js';
+ import '@carbon/web-components/es/components/feature-flags/index.js';
+diff --git a/src/setup-tests.ts b/src/setup-tests.ts
+index 313a826..da9cd79 100644
+--- a/src/setup-tests.ts
++++ b/src/setup-tests.ts
+@@ -10,3 +10,22 @@ globalThis.ResizeObserver ??= class {
+   unobserve() {}
+   disconnect() {}
+ };
++
++// carbon-v12-migration: browser APIs jsdom lacks.
++// Carbon v12 Web Components use these; jsdom doesn't implement them, so
++// elements that observe their size or visibility throw when connected.
++for (const name of ['IntersectionObserver']) {
++  if (!(name in globalThis))
++    Object.defineProperty(globalThis, name, {
++      configurable: true,
++      writable: true,
++      value: class {
++        observe() {}
++        unobserve() {}
++        disconnect() {}
++        takeRecords() {
++          return [];
++        }
++      },
++    });
++}
+diff --git a/vite.config.ts b/vite.config.ts
+index d6cb795..857f77f 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -2,6 +2,7 @@ import { defineConfig } from 'vitest/config';
+ 
+ export default defineConfig({
+   test: {
++    server: { deps: { inline: ['@carbon/web-components'] } },
+     environment: 'jsdom',
+     globals: true,
+     setupFiles: ['./src/setup-tests.ts'],

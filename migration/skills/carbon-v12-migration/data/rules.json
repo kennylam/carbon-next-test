@@ -926,8 +926,19 @@
       }
     ],
     "testEnv": {
-      "v12Doc": "Web Components v3 migration guide: Form participation moves to ElementInternals",
-      "reason": "v12 form controls are form-associated: they call ElementInternals form methods (setFormValue, setValidity, …) while upgrading. jsdom implements attachInternals() but none of those methods, so the element throws during upgrade and stays inert in tests (its properties read undefined). Carbon's docs don't cover this yet."
+      "$comment": "Test-environment fixes by kind (scripts/lib/test-env.mjs). reason: why the tests fail without it.",
+      "element-internals": {
+        "v12Doc": "Web Components v3 migration guide: Form participation moves to ElementInternals",
+        "reason": "v12 form controls are form-associated: they call ElementInternals form methods (setFormValue, setValidity, …) while upgrading. jsdom implements attachInternals() but none of those methods, so the element throws during upgrade and stays inert in tests (its properties read undefined). Carbon's docs don't cover this yet."
+      },
+      "jsdom-globals": {
+        "v12Doc": null,
+        "reason": "Carbon elements the app imports use browser APIs jsdom doesn't implement (ResizeObserver, IntersectionObserver), so they throw when connected in tests. The v12 barrels the migration moves the app to use them."
+      },
+      "vitest-inline": {
+        "v12Doc": null,
+        "reason": "Some Carbon barrels import @carbon/icons (or lodash-es) subpaths without a file extension. Vite's build resolves them, but Vitest loads node_modules with Node's resolver, which rejects them because those packages have no exports map, so the test file fails to load. Inlining @carbon/web-components has Vite resolve them in tests too. Not a v12 change: the migration can move the app onto a barrel that does this (e.g. page-header-deprecated → page-header)."
+      }
     }
   }
 }

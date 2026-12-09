@@ -1,0 +1,105 @@
+{
+  "scenario": "carbon/web-components/preview-and-deprecated",
+  "ok": true,
+  "checks": {
+    "build": true,
+    "test": true,
+    "content": true,
+    "patchApplies": true,
+    "reproduces": true,
+    "onlyDependencyChanges": null,
+    "snapshotsUnchanged": null
+  },
+  "patch": {
+    "sha256": "934e3375afc6b7d1eec7b9479fc4d916f9c5173866a62b708185b3e23d3a0703",
+    "files": [
+      "index.html",
+      "package.json",
+      "src/main.test.ts",
+      "src/main.ts",
+      "src/setup-tests.ts",
+      "vite.config.ts"
+    ]
+  },
+  "versions": {
+    "@carbon/styles": {
+      "tag": "v12-beta",
+      "planned": "2.0.0-beta.0",
+      "installed": "2.0.0-beta.0"
+    },
+    "@carbon/web-components": {
+      "tag": "v12-beta",
+      "planned": "3.0.0-beta.0",
+      "installed": "3.0.0-beta.0"
+    }
+  },
+  "remedies": {
+    "index.html:<cds-overflow-menu-body>": "rewrite",
+    "index.html:<cds-overflow-menu-item>": "rewrite",
+    "index.html:<feature-flags>[enable-v12-toggle-reduced-label-spacing]": "keep"
+  },
+  "notCovered": [],
+  "scriptedTestFixes": {
+    "classMap": [],
+    "snapshots": [],
+    "testEnv": [
+      {
+        "kind": "jsdom-globals",
+        "ok": true
+      },
+      {
+        "kind": "vitest-inline",
+        "ok": true
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "kind": "blocked",
+      "title": "<cds-overflow-menu-body>: rewrite",
+      "where": "index.html:12"
+    },
+    {
+      "kind": "blocked",
+      "title": "<cds-overflow-menu-item>: rewrite",
+      "where": "index.html:13"
+    }
+  ],
+  "build": "pass",
+  "tests": {
+    "total": 2,
+    "failed": []
+  },
+  "content": [
+    {
+      "kind": "mustContain",
+      "pattern": "components/text-input/index.js",
+      "files": "src/main.ts",
+      "ok": true
+    },
+    {
+      "kind": "mustContain",
+      "pattern": "components/page-header/index.js",
+      "files": "src/main.ts",
+      "ok": true
+    },
+    {
+      "kind": "mustContain",
+      "pattern": "enable-v12-toggle-reduced-label-spacing=\"false\"",
+      "files": "index.html",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "cds-preview-",
+      "files": "{index.html,src/**/*.ts}",
+      "ok": true
+    },
+    {
+      "kind": "mustNotContain",
+      "pattern": "components/(page-header-deprecated|text-input/next)/",
+      "files": "src/**/*.ts",
+      "ok": true
+    }
+  ]
+}

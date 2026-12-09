@@ -510,6 +510,16 @@ export async function audit(targetDir, { components, paths } = {}) {
       under.some((p) => f.file === p || f.file.startsWith(`${p}/`))
     );
 
+  // Tag renames are the same edit in tests that name the tag.
+  for (const f of list) {
+    if (f.codemod !== 'v12-wc-preview-tags') continue;
+    const tag = /^<([a-z][\w-]*)>$/.exec(f.symbol)?.[1];
+    const inTests = tests
+      .filter((t) => read(t.file).includes(tag))
+      .map((t) => t.file);
+    if (inTests.length) f.codemodAlsoIn = inTests;
+  }
+
   const testGaps = findTestGaps(list, tests, scans, fileSet, files, root, {
     classMap: testClassMap(data, prefix),
   });
@@ -521,18 +531,7 @@ export async function audit(targetDir, { components, paths } = {}) {
   }
 
   const testInfo = detectTests(root, tests);
-  // Test-environment fixes: jsdom has attachInternals() but none of the form
-  // methods v12's form-associated Web Components call while upgrading.
-  const testEnvFixes = [];
-  if (wc?.formControls.length && testInfo.environment === 'jsdom')
-    testEnvFixes.push({
-      kind: 'element-internals',
-      setupFile: testInfo.setupFile,
-      config: testInfo.config,
-      components: wc.formControls,
-      v12Doc: data.rules.wc.testEnv.v12Doc,
-      reason: data.rules.wc.testEnv.reason,
-    });
+  const testEnvFixes = wc ? findTestEnvFixes(root, wc, testInfo, data) : [];
 
   return {
     target: root,
@@ -550,6 +549,54 @@ export async function audit(targetDir, { components, paths } = {}) {
     ),
     testGaps,
   };
+}
+
+/**
+ * Test-environment fixes for a Web Components app (lib/test-env.mjs): what the
+ * v12 barrels it imports need under jsdom/Vitest that its setup and config
+ * don't already provide.
+ */
+function findTestEnvFixes(root, wc, testInfo, data) {
+  const rules = data.rules.wc.testEnv;
+  const needs = data.api.v12.webComponents.barrelTestNeeds ?? {};
+  const readIf = (f) =>
+    f && fs.existsSync(path.join(root, f))
+      ? fs.readFileSync(path.join(root, f), 'utf8')
+      : '';
+  const setup = readIf(testInfo.setupFile);
+  const config = readIf(testInfo.config);
+  const where = { setupFile: testInfo.setupFile, config: testInfo.config };
+  const fix = (kind, extra) => ({
+    kind,
+    ...where,
+    ...extra,
+    v12Doc: rules[kind].v12Doc,
+    reason: rules[kind].reason,
+  });
+  const out = [];
+  const jsdom = testInfo.environment === 'jsdom';
+  if (jsdom && wc.formControls.length && !/\bsetFormValue\b/.test(setup))
+    out.push(fix('element-internals', { components: wc.formControls }));
+  const globals = [
+    ...new Set(wc.barrels.flatMap((b) => needs[b]?.globals ?? [])),
+  ]
+    .filter((g) => !new RegExp(`\\b${g}\\b`).test(setup))
+    .sort();
+  if (jsdom && globals.length)
+    out.push(
+      fix('jsdom-globals', {
+        globals,
+        components: wc.barrels.filter((b) => needs[b]?.globals),
+      })
+    );
+  const extensionless = wc.barrels.filter((b) => needs[b]?.extensionless);
+  if (
+    testInfo.runners.includes('vitest') &&
+    extensionless.length &&
+    !/['"]@carbon\/web-components['"]/.test(config)
+  )
+    out.push(fix('vitest-inline', { components: extensionless }));
+  return out;
 }
 
 function detectTests(root, tests) {
@@ -652,15 +699,19 @@ function findTestGaps(
     const text = fs.readFileSync(path.join(root, t.file), 'utf8');
     for (const imp of t.scan.imports) {
       const src = resolveRelative(t.file, imp.source, fileSet);
-      if (!src || !imp.local) continue;
+      // Side-effect imports (`import './main'`) cover a file too: Web
+      // Components apps register and render that way.
+      if (!src) continue;
       const entry = coverage.get(src) ?? new Map();
       const c = entry.get(t.file) ?? {
         test: t,
         locals: new Set(),
         renders: false,
       };
-      c.locals.add(imp.local);
-      if (text.includes(`<${imp.local}`)) c.renders = true;
+      if (imp.local) {
+        c.locals.add(imp.local);
+        if (text.includes(`<${imp.local}`)) c.renders = true;
+      }
       entry.set(t.file, c);
       coverage.set(src, entry);
     }
@@ -683,7 +734,10 @@ function findTestGaps(
     if (!covering) continue;
     for (const { test, locals, renders } of covering.values()) {
       for (const block of test.scan.tests) {
+        // Web Components findings (tags, imports) have no JSX or locals to
+        // follow; their testPatterns decide.
         const involved =
+          /^(<|import:@carbon\/web-components|register:)/.test(f.symbol) ||
           block.jsx.some((j) => locals.has(j)) ||
           (block.jsx.length === 0 && renders) ||
           [...locals].some((l) => word(l).test(block.text));

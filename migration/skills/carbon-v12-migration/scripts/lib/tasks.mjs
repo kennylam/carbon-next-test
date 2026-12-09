@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { skillRoot } from './data.mjs';
-import { ELEMENT_INTERNALS_STUB } from './test-env.mjs';
+import { describeTestEnvFix } from './test-env.mjs';
 
 const GUIDE =
   'https://github.com/carbon-design-system/carbon/blob/next/docs/migration/v12.md';
@@ -87,18 +87,25 @@ export function renderTasks(
 
   for (const fix of plan.testEnvFixes ?? []) {
     if (envFixed.has(fix.kind)) continue;
-    const where = fix.setupFile ?? fix.config ?? 'package.json';
+    const d = describeTestEnvFix(fix);
+    const where = d.file ?? fix.config ?? 'package.json';
+    const scripted = d.file
+      ? ' (scripted: `update-tests.mjs --test-env`; do it by hand only if the user declined the script or it failed)'
+      : '';
     tasks.push({
       kind: 'test-env',
-      title: 'Test setup: ElementInternals form methods for jsdom',
+      title: d.title,
       where,
       symbol: fix.components.join(', '),
       why: fix.reason,
       v12Doc: fix.v12Doc,
-      target: fix.setupFile
-        ? `Append this to \`${fix.setupFile}\` (scripted: \`update-tests.mjs --element-internals\`; do it by hand only if the user declined the script or it failed):\n\n\`\`\`ts\n${ELEMENT_INTERNALS_STUB}\`\`\``
-        : `The tests run in jsdom without a setup file. Create one (e.g. \`src/setup-tests.ts\`) containing the code below, and register it in \`${where}\` (Vitest: \`test.setupFiles\`; Jest: \`setupFiles\`):\n\n\`\`\`ts\n${ELEMENT_INTERNALS_STUB}\`\`\``,
-      files: [where, ...(fix.setupFile ? [] : ['src/setup-tests.ts'])],
+      target: `${d.how}${scripted}:\n\n\`\`\`ts\n${d.code.replace(/\n?$/, '\n')}\`\`\``,
+      files: [
+        where,
+        ...(d.file || fix.kind === 'vitest-inline'
+          ? []
+          : ['src/setup-tests.ts']),
+      ],
       ask: null,
       mustNot: [
         'Change component or app code, or skip tests, to avoid the error.',

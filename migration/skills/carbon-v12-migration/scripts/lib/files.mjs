@@ -48,8 +48,12 @@ export function listSourceFiles(root) {
 /** Resolve a relative import from `fromFile` to a file in `files`. */
 export function resolveRelative(fromFile, specifier, files) {
   if (!specifier.startsWith('.')) return null;
+  // Bundler queries (`./page.html?raw`) name the same file.
   const base = path.posix.normalize(
-    path.posix.join(path.posix.dirname(fromFile), specifier)
+    path.posix.join(
+      path.posix.dirname(fromFile),
+      specifier.replace(/\?.*$/, '')
+    )
   );
   const candidates = [
     base,

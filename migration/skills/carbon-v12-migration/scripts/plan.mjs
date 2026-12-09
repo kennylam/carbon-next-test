@@ -73,7 +73,9 @@ export function planCodemods(findings, codemods) {
     if (!hits.length) continue;
     let options =
       hits.find((f) => f.codemodOptions)?.codemodOptions ?? t.options;
-    let files = [...new Set(hits.map((f) => f.file))].sort();
+    let files = [
+      ...new Set(hits.flatMap((f) => [f.file, ...(f.codemodAlsoIn ?? [])])),
+    ].sort();
     // Barrel imports go where the audit says (an HTML file's module script).
     if (t.name === 'v12-wc-register') {
       const imports = {};

@@ -301,9 +301,11 @@ function customElements(dir) {
     };
   for (const tag of Object.keys(elements))
     if (!registered.has(tag)) delete elements[tag];
+  const barrelInfo = barrels(path.join(dir, 'es'));
   return {
     esModules: esModules(path.join(dir, 'es')),
-    barrels: barrels(path.join(dir, 'es')),
+    barrels: barrelInfo.tags,
+    barrelTestNeeds: barrelInfo.testNeeds,
     manifestFormat: Array.isArray(manifest.modules)
       ? 'custom-elements-manifest'
       : 'web-component-analyzer',
@@ -334,10 +336,34 @@ function esModules(esDir) {
  * imported: the classes it passes to defineCustomElement (v3), or the class
  * files it imports, which register themselves (v2); plus whatever the barrels
  * and class files it imports register in turn.
+ *
+ * testNeeds: per barrel, what its module graph needs that jsdom tests lack,
+ * only for barrels that need something: `globals` (browser APIs jsdom doesn't
+ * implement) and `extensionless` (bare imports without a file extension, which
+ * Node's ESM resolver, and so Vitest's, rejects for packages without
+ * `exports`).
  */
+const JSDOM_MISSING = ['ResizeObserver', 'IntersectionObserver'];
 function barrels(esDir) {
   const tagOf = new Map(); // file -> tag it defines
   const importsOf = new Map(); // file -> imported files
+  const needsOf = new Map(); // file -> { globals, extensionless }
+  // A subpath import without an extension into a package without `exports`.
+  const nodeModules = path.resolve(esDir, '..', '..', '..');
+  const noExports = new Map();
+  const extensionless = (spec) => {
+    const m = /^((?:@[^/]+\/)?[^/@.][^/]*)\/(.+)$/.exec(spec);
+    if (!m || /\.[cm]?js$|\.json$/.test(m[2])) return false;
+    if (!noExports.has(m[1])) {
+      const pkg = path.join(nodeModules, m[1], 'package.json');
+      noExports.set(
+        m[1],
+        fsSync.existsSync(pkg) &&
+          !JSON.parse(fsSync.readFileSync(pkg, 'utf8')).exports
+      );
+    }
+    return noExports.get(m[1]);
+  };
   const read = (file) => {
     if (importsOf.has(file)) return;
     const p = path.join(esDir, file);
@@ -348,12 +374,16 @@ function barrels(esDir) {
         code
       )?.[1];
     if (tag) tagOf.set(file, tag);
-    const deps = [
+    const specs = [
       ...code.matchAll(
         /(?:^|\n)\s*import\s+(?:[^'";]*?\s+from\s+)?["']([^"']+)["']/g
       ),
-    ]
-      .map((m) => m[1])
+    ].map((m) => m[1]);
+    needsOf.set(file, {
+      globals: JSDOM_MISSING.filter((g) => new RegExp(`\\b${g}\\b`).test(code)),
+      extensionless: specs.filter(extensionless),
+    });
+    const deps = specs
       .filter((s) => s.startsWith('.'))
       .map((s) =>
         path.posix.normalize(path.posix.join(path.posix.dirname(file), s))
@@ -369,11 +399,33 @@ function barrels(esDir) {
       ...(importsOf.get(file) ?? []).flatMap((d) => registers(d, seen)),
     ];
   };
+  const needs = (file, seen = new Set()) => {
+    if (seen.has(file)) return [];
+    seen.add(file);
+    return [
+      needsOf.get(file) ?? { globals: [], extensionless: [] },
+      ...(importsOf.get(file) ?? []).flatMap((d) => needs(d, seen)),
+    ];
+  };
+  const testNeeds = {};
+  const recordNeeds = (file) => {
+    const all = needs(file);
+    const globals = [...new Set(all.flatMap((n) => n.globals))].sort();
+    const extensionless = [
+      ...new Set(all.flatMap((n) => n.extensionless)),
+    ].sort();
+    if (globals.length || extensionless.length)
+      testNeeds[file] = {
+        ...(globals.length ? { globals } : {}),
+        ...(extensionless.length ? { extensionless } : {}),
+      };
+  };
   const out = {};
   // The package entry (es/index.js): what importing the package root registers.
   if (fsSync.existsSync(path.join(esDir, 'index.js'))) {
     read('index.js');
     out['index.js'] = [...new Set(registers('index.js'))].sort();
+    recordNeeds('index.js');
   }
   const components = path.join(esDir, 'components');
   for (const name of fsSync.readdirSync(components).sort()) {
@@ -381,8 +433,9 @@ function barrels(esDir) {
     if (!fsSync.existsSync(path.join(esDir, file))) continue;
     read(file);
     out[file] = [...new Set(registers(file))].sort();
+    recordNeeds(file);
   }
-  return out;
+  return { tags: out, testNeeds };
 }
 
 /** Tags registered in es/: carbonElement(`tag`) / customElement('tag') (v2), this.is = `tag` (v3). */

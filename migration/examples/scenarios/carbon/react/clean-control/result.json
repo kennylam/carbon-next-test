@@ -27,7 +27,8 @@
   "notCovered": [],
   "scriptedTestFixes": {
     "classMap": [],
-    "snapshots": []
+    "snapshots": [],
+    "testEnv": []
   },
   "tasks": [],
   "build": "pass",

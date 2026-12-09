@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Account settings</title>
+  </head>
+  <body>
+    <cds-page-header>
+      <cds-page-header-content title="Account settings">
+        <cds-overflow-menu slot="page-actions">
+          <cds-overflow-menu-body>
+            <cds-overflow-menu-item>Export</cds-overflow-menu-item>
+            <cds-overflow-menu-item kind="danger" divider>
+              Delete account
+            </cds-overflow-menu-item>
+          </cds-overflow-menu-body>
+        </cds-overflow-menu>
+      </cds-page-header-content>
+    </cds-page-header>
+
+    <form id="settings">
+      <!-- The preview text input is a real form control. -->
+      <cds-preview-text-input
+        name="email"
+        label="Email"
+        type="email"
+      ></cds-preview-text-input>
+
+      <!-- Keep the v11 label spacing until design signs off. -->
+      <feature-flags enable-v12-toggle-reduced-label-spacing="false">
+        <cds-toggle name="updates" label-text="Email me updates"></cds-toggle>
+      </feature-flags>
+    </form>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

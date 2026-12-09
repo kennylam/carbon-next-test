@@ -25,9 +25,10 @@ const componentOf = (tag) => pascal(tag.replace(/^cds-(preview-)?/, ''));
  * @param {(f: string) => string} o.read
  * @param {object} o.data          loadData()
  * @param {Function} o.add         audit's add(file, line, symbol, component, rule, extra)
- * @returns {{formControls: string[]} | null} null when the app doesn't use
- *   @carbon/web-components; formControls: the form-associated v12 elements it
- *   renders (they need ElementInternals form methods, which jsdom lacks)
+ * @returns {{formControls: string[], barrels: string[]} | null} null when the
+ *   app doesn't use @carbon/web-components; formControls: the form-associated
+ *   v12 elements it renders (they need ElementInternals form methods, which
+ *   jsdom lacks); barrels: the v12 barrels it imports once the codemods ran
  */
 export function auditWebComponents({ files, scans, read, data, add }) {
   const rules = data.rules.wc;
@@ -256,5 +257,8 @@ export function auditWebComponents({ files, scans, read, data, add }) {
     auditMarkup(file, scanMarkup(html), script ?? null);
     auditDetectors(file, html);
   }
-  return { formControls: [...formControls].sort() };
+  return {
+    formControls: [...formControls].sort(),
+    barrels: [...barrelsImported].sort(),
+  };
 }

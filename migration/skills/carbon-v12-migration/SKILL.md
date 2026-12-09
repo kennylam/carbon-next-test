@@ -162,7 +162,7 @@ later part of the app (step 0.4), the dry run runs in the worktree's app and
 
 3. **Install** with the app's package manager (the lockfile says which).
 4. **Scripted test fixes**, if the user agreed:
-   `node <skill>/scripts/update-tests.mjs <app> --plan <run-dir>/plan.json --class-map --snapshots --element-internals`.
+   `node <skill>/scripts/update-tests.mjs <app> --plan <run-dir>/plan.json --class-map --snapshots --test-env`.
    It touches only the listed tests, then regenerates `tasks/SKILL.md` without
    them. Show the user the snapshot diffs
    (`git -C <worktree> diff -- '*.snap'`).

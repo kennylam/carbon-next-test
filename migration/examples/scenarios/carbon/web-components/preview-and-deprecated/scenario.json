@@ -1,0 +1,15 @@
+{
+  "slug": "preview-and-deprecated",
+  "ecosystem": "carbon",
+  "framework": "web-components",
+  "title": "Preview form controls, deprecated PageHeader, v11 OverflowMenu",
+  "description": "A plain HTML + Vite settings page: a cds-preview-text-input loaded from next/, the deprecated PageHeader, an OverflowMenu built from overflow-menu-body/-item, and a feature-flags opt-out of a v12 change. The test reads index.html raw and queries the preview tag.",
+  "exercises": [
+    "v12-wc-imports (next/ and page-header-deprecated)",
+    "v12-wc-preview-tags in markup and in the test that names the tag",
+    "markup audit of an HTML file and its module script",
+    "blocked: OverflowMenu composition (rewrite task)",
+    "blocked: feature-flags opt-out (keep)",
+    "jsdom ElementInternals stub"
+  ]
+}
