@@ -2,6 +2,7 @@
   "scenario": "carbon/react/clean-control",
   "ok": true,
   "checks": {
+    "done": true,
     "build": true,
     "test": true,
     "content": true,
@@ -31,6 +32,11 @@
     "testEnv": []
   },
   "tasks": [],
+  "done": {
+    "retained": [],
+    "open": [],
+    "unaccounted": []
+  },
   "build": "pass",
   "tests": {
     "total": 1,

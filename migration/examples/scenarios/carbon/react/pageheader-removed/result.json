@@ -2,6 +2,7 @@
   "scenario": "carbon/react/pageheader-removed",
   "ok": true,
   "checks": {
+    "done": true,
     "build": true,
     "test": true,
     "content": true,
@@ -41,6 +42,13 @@
       "where": "src/project-header.scss:8"
     }
   ],
+  "done": {
+    "retained": [],
+    "open": [
+      "src/project-header.scss:selector:.cds--page-header__breadcrumb-bar"
+    ],
+    "unaccounted": []
+  },
   "build": "pass",
   "tests": {
     "total": 1,

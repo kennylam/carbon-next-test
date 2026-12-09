@@ -44,7 +44,24 @@ export function renderReport(plan, { outDir }) {
     `v12 release line: \`${plan.dependencies.find((d) => d.tag)?.tag ?? plan.v12}\``,
     '',
     'Nothing has been changed. Reply to apply: the migration runs in a new git worktree, and this checkout stays as it is.',
-    '',
+    ''
+  );
+  const mismatches = plan.dataVersions?.mismatches ?? [];
+  if (mismatches.length)
+    push(
+      '## Warning: newer v12 than this skill knows',
+      '',
+      `This skill's data describes ${code(plan.dataVersions.builtFor)}. The migration would install a newer release:`,
+      '',
+      ...mismatches.map(
+        (m) =>
+          `- ${code(m.name)} ${code(m.target)} (the data has ${code(m.data)})`
+      ),
+      '',
+      `Changes made in those newer releases aren't in this report. To migrate to the versions this skill was built for, rerun the dry run with ${code('--target data')}; otherwise use a newer version of the skill if there is one.`,
+      ''
+    );
+  push(
     '## Summary',
     '',
     '| What happens | Count |',

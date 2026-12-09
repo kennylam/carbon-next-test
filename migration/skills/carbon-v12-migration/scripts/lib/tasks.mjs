@@ -39,6 +39,7 @@ function testCommand(plan, file, name) {
  * @param plan        plan.json
  * @param options.app the app directory in the worktree
  * @param options.skill the skill directory
+ * @param options.planFile the run's plan.json (for the final check-done)
  * @param options.manual blocked findings with the user's non-scripted remedy ({ ...finding, chosen })
  * @param options.testsUpdated gaps update-tests.mjs fixed ("<file>\0<test>")
  * @param options.envFixed     testEnvFixes kinds update-tests.mjs applied
@@ -46,7 +47,14 @@ function testCommand(plan, file, name) {
  */
 export function renderTasks(
   plan,
-  { app, skill, manual = [], testsUpdated = new Set(), envFixed = new Set() }
+  {
+    app,
+    skill,
+    planFile = null,
+    manual = [],
+    testsUpdated = new Set(),
+    envFixed = new Set(),
+  }
 ) {
   const audit = `node ${skill}/scripts/audit.mjs ${app}`;
   const tasks = [];
@@ -192,6 +200,11 @@ export function renderTasks(
     ...(keys.length
       ? [`${audit} ${keys.map((k) => `--check ${k}`).join(' ')}`]
       : []),
+    ...(planFile
+      ? [
+          `node ${skill}/scripts/check-done.mjs ${app} --plan ${planFile}  # every finding migrated, an open task, or retained with a reason`,
+        ]
+      : []),
     plan.tests?.script
       ? `# the app's test script (package.json "test": ${plan.tests.script}), with its package manager`
       : '# no test script found',
@@ -205,7 +218,11 @@ export function renderTasks(
 
 /** Writes <runDir>/tasks/SKILL.md and tasks.json. */
 export function writeTasks(runDir, plan, options) {
-  const out = renderTasks(plan, { skill: skillRoot, ...options });
+  const out = renderTasks(plan, {
+    skill: skillRoot,
+    planFile: path.join(runDir, 'plan.json'),
+    ...options,
+  });
   fs.mkdirSync(path.join(runDir, 'tasks'), { recursive: true });
   fs.writeFileSync(path.join(runDir, 'tasks', 'SKILL.md'), out.markdown);
   fs.writeFileSync(

@@ -14,7 +14,9 @@
  *                versions are written as their dist-tag (v12-alpha, v12-beta),
  *                so a new prerelease doesn't change the patch by itself.
  *   result.json  exact versions, step results, failing tests and the task each
- *                maps to, tasks, not-covered findings, the expected.json checks.
+ *                maps to, tasks, not-covered findings, the done check
+ *                (check-done.mjs: nothing in scope unaccounted), the
+ *                expected.json checks.
  *
  * Each run also checks that `git apply` of the patch on a clean v11/ copy
  * reproduces the migrated tree. --check writes nothing and exits 1 when the
@@ -297,8 +299,25 @@ function finish(s, shared) {
     ...f,
     task: taskFor(f) ? taskFor(f).title : null,
   }));
+  // The skill's definition of done: nothing in scope unaccounted for.
+  const doneRun = spawnSync(
+    'node',
+    [
+      path.join(SKILL, 'check-done.mjs'),
+      app,
+      '--plan',
+      path.join(run, 'plan.json'),
+      '--json',
+    ],
+    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
+  );
+  const done =
+    doneRun.status === 0 || doneRun.status === 1
+      ? JSON.parse(doneRun.stdout)
+      : null;
   const want = s.expected.verify ?? {};
   const checks = {
+    done: !!done && done.unaccounted.length === 0,
     build: want.build ? build.ok : null,
     test:
       want.test === true
@@ -342,6 +361,13 @@ function finish(s, shared) {
       })),
     },
     tasks: tasks.map((t) => ({ kind: t.kind, title: t.title, where: t.where })),
+    done: done
+      ? {
+          retained: done.retained.map((x) => x.key),
+          open: done.open.map((x) => x.key),
+          unaccounted: done.unaccounted.map((x) => `${x.key}: ${x.why}`),
+        }
+      : { error: `${doneRun.stdout}${doneRun.stderr}`.slice(-2000) },
     build: build.ok ? 'pass' : { fail: build.out.slice(-2000) },
     tests: tests && {
       total: tests.total,

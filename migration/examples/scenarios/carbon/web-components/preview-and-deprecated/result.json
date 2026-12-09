@@ -2,6 +2,7 @@
   "scenario": "carbon/web-components/preview-and-deprecated",
   "ok": true,
   "checks": {
+    "done": true,
     "build": true,
     "test": true,
     "content": true,
@@ -65,6 +66,16 @@
       "where": "index.html:13"
     }
   ],
+  "done": {
+    "retained": [
+      "index.html:<feature-flags>[enable-v12-toggle-reduced-label-spacing]"
+    ],
+    "open": [
+      "index.html:<cds-overflow-menu-body>",
+      "index.html:<cds-overflow-menu-item>"
+    ],
+    "unaccounted": []
+  },
   "build": "pass",
   "tests": {
     "total": 2,

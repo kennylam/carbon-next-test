@@ -2,6 +2,7 @@
   "scenario": "carbon/react/css-overrides",
   "ok": true,
   "checks": {
+    "done": true,
     "build": true,
     "test": null,
     "content": true,
@@ -41,6 +42,13 @@
     "testEnv": []
   },
   "tasks": [],
+  "done": {
+    "retained": [
+      "src/overrides.scss:selector:.cds--tag[border-radius]"
+    ],
+    "open": [],
+    "unaccounted": []
+  },
   "build": "pass",
   "tests": null,
   "content": [

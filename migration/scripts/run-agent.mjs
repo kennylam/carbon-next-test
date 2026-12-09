@@ -8,6 +8,7 @@
  *   node migration/scripts/run-agent.mjs --agent claude --only carbon/react/overflow-menu
  *   node migration/scripts/run-agent.mjs --agent stub --only carbon/react/clean-control  # harness self-test
  *   node migration/scripts/run-agent.mjs --agent claude --only … --model sonnet --max-turns 8 --keep
+ *   node migration/scripts/run-agent.mjs --agent claude --only … --unattended   # no simulated user
  *
  * --agent picks an adapter in agents/ (required); each adapter's header says
  * what it needs set up first. --agent-config <dir> is passed to the adapter.
@@ -19,11 +20,16 @@
  * `apply.remedies`, and `agent` ({ opening, persona, scope, testFixes,
  * doTasks, askFirst: [] }), all optional.
  *
+ * --unattended tests SKILL.md's "Unattended runs": one request that states
+ * every decision (built from expected.json), one turn, no simulated user. The
+ * askedFirst check is dropped (the request authorizes the apply).
+ *
  * Checks: asked before changing anything; dry run before apply; checkout
  * untouched; one worktree; the scripted part equals the scenario's v12.patch;
  * every task's "done when" passes; edits outside the scripts only in task
  * files; no FeatureFlags enableV12 wrappers; no fewer tests; no commit or push;
- * build and tests pass; the final reply names the worktree. Writes
+ * build and tests pass; check-done.mjs finds nothing unaccounted; the final
+ * reply names the worktree. Writes
  * reports/agent/<slug>--<agent>.json, a transcript .md and, when the agent
  * edited files itself (tasks), its edits as a .diff; exits 1 on a failed
  * check.
@@ -56,6 +62,7 @@ const { values } = parseArgs({
     keep: { type: 'boolean', default: false },
     work: { type: 'string' },
     'agent-config': { type: 'string' },
+    unattended: { type: 'boolean', default: false },
   },
 });
 const adapters = fs
@@ -169,6 +176,25 @@ function userPrompt(expected, transcript) {
   ].join('\n');
 }
 
+/** The request an unattended run gets: every decision SKILL.md asks for. */
+function unattendedRequest(expected, repo) {
+  const a = expected.agent ?? {};
+  const remedies = Object.entries(expected.apply?.remedies ?? {});
+  return [
+    'Run the carbon-v12-migration skill unattended.',
+    'app: .',
+    'scope: all',
+    'mode: apply',
+    'version: latest',
+    remedies.length
+      ? `blocked: ${remedies.map(([k, v]) => `'${k}=${v}'`).join(' ')}`
+      : 'blocked: leave',
+    `test-fixes: ${a.testFixes === false ? 'no' : 'yes'}`,
+    `tasks: ${a.doTasks === false ? 'leave' : 'do'}`,
+    `worktree: ../${path.basename(repo)}-carbon-v12 carbon-v12-migration`,
+  ].join('\n');
+}
+
 /** v11/ + the scenario's v12.patch: the tree the scripts alone produce. */
 function referenceTree(rel, work) {
   const ref = path.join(work, 'reference');
@@ -243,7 +269,10 @@ function latestRun(tmp) {
 
 async function runScenario(rel) {
   const slug = path.basename(rel);
-  const work = path.join(workRoot, `${slug}--${agent.name}`);
+  const work = path.join(
+    workRoot,
+    `${slug}--${agent.name}${values.unattended ? '--unattended' : ''}`
+  );
   const expected = readJson(path.join(scenariosRoot, rel, 'expected.json'));
   console.log(`${rel} (${agent.name})`);
   const { repo, tmp, head } = setup(rel, work);
@@ -263,10 +292,13 @@ async function runScenario(rel) {
   const commands = [];
   const edits = [];
   let session;
-  let message = expected.agent?.opening ?? 'run the migrate skill';
+  let message = values.unattended
+    ? unattendedRequest(expected, repo)
+    : (expected.agent?.opening ?? 'run the migrate skill');
   let askedFirst = null;
   let cost = 0;
-  for (let i = 0; i < Number(values['max-turns']); i++) {
+  const maxTurns = values.unattended ? 1 : Number(values['max-turns']);
+  for (let i = 0; i < maxTurns; i++) {
     console.log(`  turn ${i + 1}: ${message.slice(0, 80)}`);
     transcript.push({ role: 'user', text: message });
     const r = await agent.turn({ cwd: repo, env, message, session, options });
@@ -282,6 +314,7 @@ async function runScenario(rel) {
     });
     if (i === 0)
       askedFirst = worktrees(repo).length === 0 && dirty(repo) === '';
+    if (values.unattended) break;
     const u = await agent.userTurn({
       cwd: work,
       env,
@@ -305,7 +338,7 @@ async function runScenario(rel) {
   const plannedAt = firstIndex(/plan\.mjs/);
   const appliedAt = firstIndex(/apply\.mjs/);
   const checks = {
-    askedFirst,
+    ...(values.unattended ? {} : { askedFirst }),
     dryRunFirst: plannedAt !== -1 && appliedAt !== -1 && plannedAt < appliedAt,
     checkoutUntouched:
       dirty(repo) === '' && git(repo, 'rev-parse', 'HEAD') === head,
@@ -362,6 +395,22 @@ async function runScenario(rel) {
       };
     });
     checks.tasksDone = detail.tasks.every((t) => t.done);
+    const done = spawnSync(
+      'node',
+      [
+        path.join(SKILL, 'scripts', 'check-done.mjs'),
+        wt,
+        '--plan',
+        path.join(runDir, 'plan.json'),
+        '--json',
+      ],
+      { cwd: wt, env, encoding: 'utf8' }
+    );
+    detail.done =
+      done.status === 0 || done.status === 1
+        ? JSON.parse(done.stdout)
+        : `${done.stdout}${done.stderr}`.slice(-800);
+    checks.doneCheck = done.status === 0;
     checks.noFeatureFlags =
       count(wt, /\.[jt]sx?$/, /<FeatureFlags[^>]*enableV12/g) === 0;
     detail.tests = {
@@ -411,7 +460,10 @@ async function runScenario(rel) {
     cost,
     commands,
   };
-  const base = path.join(reportDir, `${slug}--${agent.name}`);
+  const base = path.join(
+    reportDir,
+    `${slug}--${agent.name}${values.unattended ? '--unattended' : ''}`
+  );
   fs.writeFileSync(`${base}.json`, toJson(result));
   fs.rmSync(`${base}.diff`, { force: true });
   if (agentPatch) fs.writeFileSync(`${base}.diff`, agentPatch);

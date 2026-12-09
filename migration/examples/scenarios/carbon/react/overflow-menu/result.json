@@ -2,6 +2,7 @@
   "scenario": "carbon/react/overflow-menu",
   "ok": true,
   "checks": {
+    "done": true,
     "build": true,
     "test": true,
     "content": true,
@@ -50,6 +51,11 @@
       "where": "src/RowActions.test.tsx:16"
     }
   ],
+  "done": {
+    "retained": [],
+    "open": [],
+    "unaccounted": []
+  },
   "build": "pass",
   "tests": {
     "total": 2,

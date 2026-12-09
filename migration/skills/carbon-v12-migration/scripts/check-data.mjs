@@ -2,10 +2,12 @@
 /**
  * Checks the curated data can produce good tasks: every rule that can make a
  * test break says why and what the v12 target is, and every blocked rule has
- * a reason and remedies with ids. Exits 1 with the problems.
+ * a reason and remedies with ids, and SKILL.md's `metadata.built-for` names
+ * the versions data/versions.json was generated against. Exits 1 with the
+ * problems.
  */
 import path from 'node:path';
-import { loadData } from './lib/data.mjs';
+import { builtFor, loadData, readBuiltFor } from './lib/data.mjs';
 
 export function checkData(data = loadData()) {
   const problems = [];
@@ -50,6 +52,11 @@ export function checkData(data = loadData()) {
   }
   for (const c of data.testClassMap.classes)
     if (!c.evidence) problems.push(`test-class-map ${c.from}: no evidence`);
+  const stamp = readBuiltFor();
+  if (stamp !== builtFor(data.versions))
+    problems.push(
+      `SKILL.md metadata.built-for is ${stamp === null ? 'missing' : `"${stamp}"`}; data/versions.json says "${builtFor(data.versions)}" (refresh-data.mjs writes it)`
+    );
   return problems;
 }
 

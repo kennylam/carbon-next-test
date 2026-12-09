@@ -2,6 +2,7 @@
   "scenario": "carbon/web-components/class-imports",
   "ok": true,
   "checks": {
+    "done": true,
     "build": true,
     "test": true,
     "content": true,
@@ -44,6 +45,11 @@
     ]
   },
   "tasks": [],
+  "done": {
+    "retained": [],
+    "open": [],
+    "unaccounted": []
+  },
   "build": "pass",
   "tests": {
     "total": 2,

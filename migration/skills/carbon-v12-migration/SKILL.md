@@ -9,6 +9,10 @@ description:
   ways to proceed (whole app, some folders, some components), then a read-only
   dry run; changes code only after the user confirms, in a separate copy (a git
   worktree).
+metadata:
+  built-for:
+    '@carbon/react@2.0.0-beta.0 @carbon/web-components@3.0.0-beta.0
+    @carbon/styles@2.0.0-beta.0'
 ---
 
 # Carbon v11 → v12 migration
@@ -49,13 +53,80 @@ they say. So:
   check. Don't make code changes outside those tasks, even when a fix looks
   obvious; report it instead.
 - **Target the latest v12:** the `v12-beta` dist-tag, else `v12-alpha`. Never
-  the bare `beta` tag (`@carbon/react@beta` is an unrelated 0.1.0).
+  the bare `beta` tag (`@carbon/react@beta` is an unrelated 0.1.0). The skill's
+  data describes the release in `metadata.built-for` above. When the latest is
+  newer, the report warns, and `--target data` migrates to the versions the data
+  describes instead.
 - **Never add `<FeatureFlags enableV12…>` wrappers.** They opt v11 apps into v12
   behaviour; in v12 that behaviour is the default. Never run a codemod that
   `data/codemods.json` marks `"run": false` (`apply.mjs` doesn't).
 - `@carbon/ibm-products` has no v12 release; it stays on v11.
 - Don't change the user's checkout. Don't commit or push. Leave the worktree's
   changes uncommitted for the user to review.
+
+## Unattended runs
+
+When no one can answer (a scheduled job, a CI service, or a request that says
+so), never ask and never assume. The request must state each decision below. A
+recommendation in this file is not a decision.
+
+| Decision     | Values                                                                                    | Needed for |
+| ------------ | ----------------------------------------------------------------------------------------- | ---------- |
+| `app`        | the app directory                                                                         | always     |
+| `scope`      | `all`, `paths: <dirs>`, `components: <names>`                                             | always     |
+| `mode`       | `dry-run` (stop after step 1) or `apply`                                                  | always     |
+| `version`    | `latest` or `data` (`plan.mjs --target`)                                                  | always     |
+| `blocked`    | `leave` (every blocked item as is), or one `<file>:<symbol>=<remedy id>` per blocked item | apply      |
+| `test-fixes` | `yes` or `no`                                                                             | apply      |
+| `tasks`      | `leave` or `do`. With `do`, tasks with an **Ask first** stay open: no one can answer them | apply      |
+| `worktree`   | path and branch, e.g. `../app-carbon-v12 carbon-v12-migration`                            | apply      |
+
+For example:
+
+```text
+Run the carbon-v12-migration skill unattended.
+app: .
+scope: all
+mode: apply
+version: latest
+blocked: leave
+test-fixes: yes
+tasks: leave
+worktree: ../app-carbon-v12 carbon-v12-migration
+```
+
+- If `app`, `scope`, `mode` or `version` is missing or unclear, run nothing.
+  Report which decisions are missing and stop.
+- If `mode` is `apply` and an apply decision is missing, or `blocked` lists
+  items but not every blocked item the dry run found, run the dry run and stop.
+  Report the dry run and the missing decisions.
+- Otherwise follow the steps below without the questions. Uncommitted changes in
+  the checkout don't stop the run (the worktree starts from the last commit);
+  say so in the report. Every other blocker under **Stop conditions** stops it.
+- The run is done only when the **Done** check (step 2.7) passes and the build
+  and tests pass. Otherwise report it as incomplete, with the reason.
+
+## Stop conditions
+
+Stop and report; don't work around any of these:
+
+- Node 20.11+ or npm is missing.
+- The app has no in-scope Carbon package (only `@carbon/ibm-products`, dotcom,
+  ai-chat or Angular): there is nothing to migrate yet.
+- The user asked for a dry run only: stop after step 1.
+- No explicit yes to apply (or, unattended, a missing decision).
+- Applying needs git, and the app isn't in a git repository.
+- The worktree can't be created (step 2.1).
+- A script exits with an error or crashes, or `apply.mjs` rejects a remedy key.
+  Report the command and its output; don't patch or retry with changes.
+- A task's **Done when** fails, or its target can't be reached within its files.
+- A build or test failure that matches no task, or the **Done** check reports
+  anything unaccounted: a migration error to report, not to fix.
+- A check can't run (no build script, the install fails): report the
+  verification as incomplete. Never report the migration as done.
+
+Warn, don't stop: the report's **newer v12 than this skill knows** warning. Tell
+the user and offer `--target data` (unattended: follow `version`).
 
 ## 0. Start
 
@@ -109,7 +180,7 @@ or files relative to the app directory; `--components` takes Carbon component
 names. Without either, the whole app.
 
 ```sh
-node <skill>/scripts/plan.mjs <app-dir> [--paths src/billing,src/shared] [--components OverflowMenu,Button]
+node <skill>/scripts/plan.mjs <app-dir> [--paths src/billing,src/shared] [--components OverflowMenu,Button] [--target data]
 ```
 
 It prints the path of `report.md`. Next to it are `audit.json`, `plan.json` and
@@ -118,7 +189,8 @@ copy).
 
 Show the user:
 
-1. The **Summary** table from `report.md`.
+1. The **Summary** table from `report.md`, and its **newer v12 than this skill
+   knows** warning if it has one (offer `--target data`).
 2. Each **Blocked** item with its reason and remedies. Ask which remedy to use
    for each, or whether to leave it as is. Remedies marked _scripted_ are
    applied by `apply.mjs`; the others are for the user to make.
@@ -185,10 +257,22 @@ later part of the app (step 0.4), the dry run runs in the worktree's app and
 6. **Tasks.** Show the user the task list in `tasks/SKILL.md`. If they want them
    done, follow that file: one task at a time, only its files, its ask-first
    questions to the user, its check after each.
-7. **Report** to the user:
+7. **Done check.** Every v12 finding in scope must be migrated, an open task, or
+   retained with a reason (a blocked item left as is, or a "keep" remedy):
+
+   ```sh
+   node <skill>/scripts/check-done.mjs <app> --plan <run-dir>/plan.json
+   ```
+
+   It exits 1 when anything is unaccounted: report those as migration errors,
+   don't fix them. The migration is done when this passes with no open tasks and
+   the build and tests pass.
+
+8. **Report** to the user:
    - what changed (`git -C <worktree> diff --stat`)
    - build and test results, with expected and unexpected failures apart
-   - blocked items left as they are, and tasks done or still open
+   - the done check: retained items with their reasons, tasks done or still
+     open, anything unaccounted
    - `notCovered` items, worth reporting to the skill's maintainers
    - test gaps to cover: `breaks: false` entries
    - "behaviour and visual changes to review" from `report.md`
@@ -196,15 +280,18 @@ later part of the app (step 0.4), the dry run runs in the worktree's app and
 
 ## Files
 
-| Path                              | What                                                                                      |
-| --------------------------------- | ----------------------------------------------------------------------------------------- |
-| `scripts/plan.mjs`                | dry run: audit + plan + report + preview (`--paths`, `--components` to narrow it)         |
-| `scripts/audit.mjs`               | the audit alone (`--out audit.json`)                                                      |
-| `scripts/apply.mjs`               | the migration in a worktree: transforms, chosen remedies, dependency changes, Prettier    |
-| `data/rules.json`                 | curated v11→v12 rules, each citing a v12 guide heading                                    |
-| `data/codemods.json`              | transforms to run, in order (`@carbon/upgrade` or this skill), and the ones never to run  |
-| `codemods/transforms/`            | this skill's jscodeshift transforms, in the `@carbon/upgrade` layout; `codemods/test.mjs` |
-| `scripts/lib/scss-transforms.mjs` | the Sass transforms (removed modules, override removal)                                   |
-| `data/diff/*.json`                | v11 vs v12 API diff (exports, props, deprecations with messages, Sass modules)            |
-| `data/api/{v11,v12}/`             | full API inventories the diff is built from                                               |
-| `references/outcomes.md`          | outcomes, finding and test-gap format                                                     |
+| Path                              | What                                                                                     |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| `scripts/plan.mjs`                | dry run: audit + plan + report + preview (`--paths`, `--components` to narrow it)        |
+| `scripts/audit.mjs`               | the audit alone (`--out audit.json`)                                                     |
+| `scripts/apply.mjs`               | the migration in a worktree: transforms, chosen remedies, dependency changes, Prettier   |
+| `scripts/update-tests.mjs`        | scripted test fixes: snapshots, renamed classes, test setup                              |
+| `scripts/check-done.mjs`          | the done check: every finding in scope migrated, an open task, or retained with a reason |
+| `data/rules.json`                 | curated v11→v12 rules, each citing a v12 guide heading                                   |
+| `data/codemods.json`              | transforms to run, in order (`@carbon/upgrade` or this skill), and the ones never to run |
+| `codemods/transforms/`            | this skill's jscodeshift transforms, in the `@carbon/upgrade` layout                     |
+| `scripts/lib/scss-transforms.mjs` | the Sass transforms (removed modules, override removal)                                  |
+| `data/diff/*.json`                | v11 vs v12 API diff (exports, props, deprecations with messages, Sass modules)           |
+| `data/api/{v11,v12}/`             | full API inventories the diff is built from                                              |
+| `references/outcomes.md`          | outcomes, finding and test-gap format                                                    |
+| `prompt.md`                       | for agents that don't load skills: a prompt that points them here                        |

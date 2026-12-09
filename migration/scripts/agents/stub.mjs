@@ -5,6 +5,8 @@
  * run, turn 3 applies in a worktree (remedies from STUB_REMEDIES), installs
  * and runs the scripted test fixes, turn 4 reports. It never does tasks, so
  * a scenario with tasks fails `tasksDone` under the stub, as it should.
+ * An unattended request (SKILL.md "Unattended runs") gets every step in one
+ * turn, with the remedies and worktree the request states.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -33,7 +35,55 @@ export async function turn({ cwd, env, message, session }) {
   const skill = skillDir(cwd);
   s.step++;
   let text;
-  if (s.step === 1) {
+  if (s.step === 1 && /skill unattended/.test(message)) {
+    const field = (k) => message.match(new RegExp(`^${k}: (.*)$`, 'm'))?.[1];
+    const report = sh('node', [`${skill}/scripts/plan.mjs`, cwd]).trim();
+    s.runDir = path.dirname(report);
+    const [wt, branch] = field('worktree').split(' ');
+    s.worktree = path.resolve(cwd, wt);
+    sh('git', ['worktree', 'add', s.worktree, '-b', branch]);
+    const blocked = field('blocked');
+    const remedies =
+      blocked === 'leave'
+        ? []
+        : [...blocked.matchAll(/'([^']+)'/g)].flatMap((m) => [
+            '--remedy',
+            m[1],
+          ]);
+    const plan = path.join(s.runDir, 'plan.json');
+    sh('node', [
+      `${skill}/scripts/apply.mjs`,
+      s.worktree,
+      '--plan',
+      plan,
+      ...remedies,
+    ]);
+    sh('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], {
+      cwd: s.worktree,
+    });
+    if (field('test-fixes') === 'yes')
+      sh('node', [
+        `${skill}/scripts/update-tests.mjs`,
+        s.worktree,
+        '--plan',
+        plan,
+        '--class-map',
+        '--snapshots',
+        '--test-env',
+      ]);
+    let done = '';
+    try {
+      done = sh('node', [
+        `${skill}/scripts/check-done.mjs`,
+        s.worktree,
+        '--plan',
+        plan,
+      ]);
+    } catch (e) {
+      done = `${e.stdout ?? ''}`;
+    }
+    text = `Unattended run finished. Worktree: ${s.worktree} (branch ${branch}, not committed). Done check:\n${done.trim()}\nTasks were not done by this stub.`;
+  } else if (s.step === 1) {
     text =
       'I found one app using @carbon/react. Shall I check the whole app (recommended), part of it, or explain first?';
   } else if (s.step === 2) {

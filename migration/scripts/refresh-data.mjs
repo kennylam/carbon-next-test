@@ -10,6 +10,7 @@
  *   versions.json                resolved versions per side
  *   api/{v11,v12}/<package>.json normalized API per package
  *   diff/<package>.json          removed/added/deprecated between the two
+ * and SKILL.md's `metadata.built-for` (the v12 versions the data describes).
  *
  * v12 resolves `v12-beta`, falling back to `v12-alpha` until a beta exists.
  * Never the bare `beta` tag: `@carbon/react@beta` is 0.1.0.
@@ -19,6 +20,7 @@ import fsSync from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { readApi } from '../../tests/contract/src/api.js';
+import { writeBuiltFor } from '../skills/carbon-v12-migration/scripts/lib/data.mjs';
 import { fetchJson, migrationRoot, toJson, writeIfChanged } from './lib.mjs';
 
 const { values } = parseArgs({
@@ -610,6 +612,8 @@ async function main() {
     versions.v12Tag ??= v12Tag;
   }
   await writeIfChanged(path.join(dataDir, 'versions.json'), toJson(versions));
+  if (writeBuiltFor(versions))
+    console.log('SKILL.md metadata.built-for updated');
 
   const apis = { v11: {}, v12: {} };
   for (const side of ['v11', 'v12']) {

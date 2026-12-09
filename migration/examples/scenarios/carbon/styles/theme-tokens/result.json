@@ -2,6 +2,7 @@
   "scenario": "carbon/styles/theme-tokens",
   "ok": true,
   "checks": {
+    "done": true,
     "build": true,
     "test": null,
     "content": true,
@@ -32,6 +33,11 @@
     "testEnv": []
   },
   "tasks": [],
+  "done": {
+    "retained": [],
+    "open": [],
+    "unaccounted": []
+  },
   "build": "pass",
   "tests": null,
   "content": [

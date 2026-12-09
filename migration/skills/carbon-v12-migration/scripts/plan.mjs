@@ -3,7 +3,12 @@
  * Dry run: audits a v11 app and writes the migration plan, a report and a
  * preview diff. Changes nothing in the app.
  *
- *   node plan.mjs <app-dir> [--components Button,OverflowMenu] [--paths src/billing,src/shared] [--out dir] [--no-preview]
+ *   node plan.mjs <app-dir> [--components Button,OverflowMenu] [--paths src/billing,src/shared] [--target latest|data] [--out dir] [--no-preview]
+ *
+ * --target latest (default) installs the newest v12 (v12-beta, else
+ * v12-alpha); --target data installs the exact versions the skill's data was
+ * generated against. plan.json `dataVersions.mismatches` lists where the two
+ * differ.
  *
  * Writes to --out (default: <tmp>/carbon-v12-migration/runs/<app>-<time>/):
  *   audit.json    findings and test gaps (audit.mjs)
@@ -18,7 +23,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { audit } from './audit.mjs';
-import { loadData } from './lib/data.mjs';
+import { builtFor, loadData } from './lib/data.mjs';
 import { distTag, ensureTools, runCodemod } from './lib/tools.mjs';
 import { renderReport } from './lib/report.mjs';
 
@@ -30,8 +35,14 @@ const COPY_SKIP = new Set([
   'coverage',
 ]);
 
-/** v12 version for each @carbon/* dependency: v12-beta, else v12-alpha. */
-export function planDependencies(root) {
+/**
+ * v12 version for each @carbon/* dependency: v12-beta, else v12-alpha. With
+ * target 'data', the exact version data/versions.json was generated against
+ * (the dist-tag for packages the data doesn't list).
+ */
+export function planDependencies(root, { target = 'latest' } = {}) {
+  const { versions } = loadData();
+  const pinned = target === 'data' ? versions.v12 : {};
   const pkg = JSON.parse(
     fs.readFileSync(path.join(root, 'package.json'), 'utf8')
   );
@@ -39,6 +50,17 @@ export function planDependencies(root) {
   for (const field of ['dependencies', 'devDependencies', 'peerDependencies']) {
     for (const [name, range] of Object.entries(pkg[field] ?? {})) {
       if (!name.startsWith('@carbon/')) continue;
+      if (pinned[name]) {
+        changes.push({
+          field,
+          name,
+          from: range,
+          to: pinned[name],
+          tag: versions.v12Tag,
+          pinned: 'data',
+        });
+        continue;
+      }
       const tag = distTag(name, 'v12-beta')
         ? 'v12-beta'
         : distTag(name, 'v12-alpha')
@@ -60,6 +82,21 @@ export function planDependencies(root) {
     }
   }
   return changes;
+}
+
+/**
+ * Compares the v12 versions the plan installs with the ones the skill's data
+ * describes (data/versions.json, stamped in SKILL.md as metadata.built-for).
+ * A mismatch means v12 has moved since the data was generated: the audit may
+ * miss a change in the newer release, so the report says so.
+ */
+export function checkDataVersions(dependencies, versions) {
+  const mismatches = dependencies
+    .filter(
+      (d) => !d.keep && versions.v12[d.name] && d.to !== versions.v12[d.name]
+    )
+    .map((d) => ({ name: d.name, target: d.to, data: versions.v12[d.name] }));
+  return { builtFor: builtFor(versions), mismatches };
 }
 
 /** Codemod steps in data/codemods.json order, each on the files that need it. */
@@ -158,6 +195,7 @@ export function buildPlan(result, data, dependencies) {
     prefix: result.prefix,
     v12: data.codemods.tag,
     dependencies,
+    dataVersions: checkDataVersions(dependencies, data.versions),
     codemods: planCodemods(result.findings, data.codemods).filter((s) => s.run),
     blocked: by('blocked'),
     notCovered: by('not-covered'),
@@ -301,11 +339,21 @@ function applyResidual(plan, audited) {
  */
 export async function dryRun(
   target,
-  { components, paths, outDir, preview: doPreview = true } = {}
+  {
+    components,
+    paths,
+    outDir,
+    preview: doPreview = true,
+    target: versionTarget = 'latest',
+  } = {}
 ) {
   const data = loadData();
   const result = await audit(target, { components, paths });
-  const plan = buildPlan(result, data, planDependencies(target));
+  const plan = buildPlan(
+    result,
+    data,
+    planDependencies(target, { target: versionTarget })
+  );
   const dir =
     outDir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'carbon-v12-dryrun-'));
   fs.mkdirSync(dir, { recursive: true });
@@ -334,12 +382,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
       components: { type: 'string' },
       paths: { type: 'string' },
       out: { type: 'string' },
+      target: { type: 'string', default: 'latest' },
       'no-preview': { type: 'boolean', default: false },
     },
   });
-  if (!positionals[0]) {
+  if (!positionals[0] || !['latest', 'data'].includes(values.target)) {
     console.error(
-      'Usage: plan.mjs <app-dir> [--components A,B] [--paths dir,dir] [--out dir] [--no-preview]'
+      'Usage: plan.mjs <app-dir> [--components A,B] [--paths dir,dir] [--target latest|data] [--out dir] [--no-preview]'
     );
     process.exit(1);
   }
@@ -357,6 +406,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   await dryRun(target, {
     outDir,
     preview: !values['no-preview'],
+    target: values.target,
     components: values.components
       ?.split(',')
       .map((s) => s.trim())
