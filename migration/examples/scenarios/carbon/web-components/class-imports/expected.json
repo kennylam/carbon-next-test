@@ -5,7 +5,8 @@
       "file": "src/main.ts",
       "symbol": "import:@carbon/web-components/es/components/button/button.js",
       "outcome": "codemod",
-      "codemod": "wc-add-barrel-imports"
+      "codemod": "wc-add-barrel-imports",
+      "v12Doc": "Web Components v3 migration guide: What changes"
     },
     {
       "id": "text-input-value-import",
@@ -13,6 +14,7 @@
       "symbol": "import:@carbon/web-components/es/components/text-input/text-input.js",
       "outcome": "codemod",
       "codemod": "wc-add-barrel-imports",
+      "v12Doc": "Web Components v3 migration guide: What changes",
       "note": "Value import: kept, with the barrel imported beside it."
     },
     {
@@ -20,19 +22,25 @@
       "file": "src/status-badge.ts",
       "symbol": "import:@carbon/web-components/es/globals/decorators/carbon-element.js",
       "outcome": "codemod",
-      "codemod": "wc-carbon-element-to-lit"
+      "codemod": "wc-carbon-element-to-lit",
+      "v12Doc": "Web Components v3 migration guide: The carbonElement decorator is removed"
     },
     {
       "id": "button-visual",
       "file": "src/main.ts",
       "symbol": "<cds-button>",
-      "outcome": "no-change"
+      "outcome": "no-change",
+      "v12Doc": [
+        "Web Components Button structure",
+        "Web Components Button radius"
+      ]
     }
   ],
   "testGaps": [
     {
       "id": "button-visual",
       "file": "src/main.test.ts",
+      "component": "Button",
       "breaks": false,
       "reason": "cds-button padding and radius change; the tests only check registration.",
       "suggestion": "Visual regression coverage for the button."

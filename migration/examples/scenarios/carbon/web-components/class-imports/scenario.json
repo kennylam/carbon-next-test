@@ -3,11 +3,12 @@
   "ecosystem": "carbon",
   "framework": "web-components",
   "title": "Class-file imports and carbonElement",
-  "description": "A Vite + Lit app that registers Carbon elements the v11 way: side-effect and value imports of component class files, a defs import, and an app element built with Carbon's carbonElement decorator. In v3 class files register nothing, so without the migration nothing renders.",
+  "description": "Vite + Lit app registering Carbon elements the v11 way: class-file and value imports, a defs import, and an app element built with carbonElement. v3 class files register nothing.",
   "exercises": [
-    "wc-add-barrel-imports (side-effect and value imports)",
-    "defs imports left alone",
-    "wc-carbon-element-to-lit",
-    "registration checked at run time (customElements.get)"
+    "codemod:wc-add-barrel-imports",
+    "value-import",
+    "defs-import",
+    "codemod:wc-carbon-element-to-lit",
+    "test-env:element-internals"
   ]
 }

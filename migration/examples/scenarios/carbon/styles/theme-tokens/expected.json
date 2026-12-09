@@ -59,6 +59,7 @@
     {
       "id": "animation-timing",
       "file": "src/main.ts",
+      "component": "Motion",
       "breaks": false,
       "reason": "Drawer and toast animation timing changes. The app has no tests.",
       "suggestion": "Check animations by eye or with visual tests that capture motion end states."

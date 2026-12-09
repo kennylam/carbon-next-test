@@ -6,6 +6,7 @@
       "symbol": "import:@carbon/web-components/es/components/text-input/next/index.js",
       "outcome": "codemod",
       "codemod": "v12-wc-imports",
+      "v12Doc": "Web Components v3 migration guide: Form participation moves to ElementInternals",
       "note": "Becomes the text-input barrel."
     },
     {
@@ -14,6 +15,7 @@
       "symbol": "import:@carbon/web-components/es/components/page-header-deprecated/index.js",
       "outcome": "codemod",
       "codemod": "v12-wc-imports",
+      "v12Doc": "Web Components deprecated PageHeader removed",
       "note": "Becomes the page-header barrel; the cds-page-header* markup is unchanged."
     },
     {
@@ -22,19 +24,26 @@
       "symbol": "<cds-preview-text-input>",
       "outcome": "codemod",
       "codemod": "v12-wc-preview-tags",
+      "v12Doc": "Web Components v3 migration guide: What changes when it becomes the default",
       "note": "Also renamed in src/main.test.ts, which queries the tag."
     },
     {
       "id": "overflow-menu-autoalign",
       "file": "index.html",
       "symbol": "<cds-overflow-menu>",
-      "outcome": "no-change"
+      "outcome": "no-change",
+      "v12Doc": [
+        "Web Components autoalign default",
+        "Web Components dynamic floating styles"
+      ]
     },
     {
       "id": "overflow-menu-body",
       "file": "index.html",
       "symbol": "<cds-overflow-menu-body>",
       "outcome": "blocked",
+      "v12Doc": "Web Components OverflowMenu composition",
+      "reason": "v12 cds-overflow-menu expects a direct cds-menu child; the cds-overflow-menu-body / cds-overflow-menu-item composition is deprecated and no longer builds the menu.",
       "remedies": ["rewrite"]
     },
     {
@@ -42,6 +51,8 @@
       "file": "index.html",
       "symbol": "<cds-overflow-menu-item>",
       "outcome": "blocked",
+      "v12Doc": "Web Components OverflowMenu composition",
+      "reason": "v12 cds-overflow-menu expects a direct cds-menu child; the cds-overflow-menu-body / cds-overflow-menu-item composition is deprecated and no longer builds the menu.",
       "remedies": ["rewrite"]
     },
     {
@@ -49,19 +60,23 @@
       "file": "index.html",
       "symbol": "<feature-flags>[enable-v12-toggle-reduced-label-spacing]",
       "outcome": "blocked",
+      "v12Doc": "Web Components v3 migration guide: What changes",
+      "reason": "Set to false: this subtree opts out of a v12 behaviour that is now the default. Whether to keep the opt-out is a product decision.",
       "remedies": ["remove", "keep"]
     },
     {
       "id": "toggle-visual",
       "file": "index.html",
       "symbol": "<cds-toggle>",
-      "outcome": "no-change"
+      "outcome": "no-change",
+      "v12Doc": "Web Components Toggle label spacing"
     }
   ],
   "testGaps": [
     {
       "id": "visual",
       "file": "src/main.test.ts",
+      "component": "PageHeaderDeprecated, Toggle",
       "breaks": false,
       "reason": "PageHeader and Toggle change visually; the tests only check that elements upgrade.",
       "suggestion": "Visual regression coverage for the header and the toggle."
@@ -96,6 +111,10 @@
       "reason": "the user chose to keep the opt-out"
     }
   ],
+  "verify": {
+    "build": true,
+    "test": true
+  },
   "apply": {
     "$comment": "Remedies run-scenario.mjs passes to apply.mjs (file:symbol = remedy id from plan.json blocked[]).",
     "remedies": {
@@ -103,9 +122,5 @@
       "index.html:<cds-overflow-menu-item>": "rewrite",
       "index.html:<feature-flags>[enable-v12-toggle-reduced-label-spacing]": "keep"
     }
-  },
-  "verify": {
-    "build": true,
-    "test": true
   }
 }
