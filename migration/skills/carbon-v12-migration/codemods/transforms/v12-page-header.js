@@ -22,7 +22,7 @@
 
 'use strict';
 
-const { defaultPrintOptions, CARBON_REACT } = require('./v12-utils');
+const { printOptionsFor, CARBON_REACT } = require('./v12-utils');
 
 const NAMESPACES = new Set(['preview__PageHeader', 'unstable__PageHeader']);
 
@@ -36,7 +36,7 @@ const memberName = (m) =>
 function transform(fileInfo, api, options) {
   const j = api.jscodeshift;
   const root = j(fileInfo.source);
-  const printOptions = options.printOptions || defaultPrintOptions;
+  const printOptions = options.printOptions || printOptionsFor(fileInfo.source);
 
   const specs = root
     .find(j.ImportDeclaration, { source: { value: CARBON_REACT } })

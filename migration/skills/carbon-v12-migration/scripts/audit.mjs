@@ -28,6 +28,7 @@ import { scanScss } from './lib/scss.mjs';
 const require = createRequire(import.meta.url);
 /** The transform's own table decides what it covers. */
 const deprecatedProps = require('../codemods/transforms/v12-deprecated-props.js');
+const featureFlags = require('../codemods/transforms/v12-feature-flags.js');
 
 const REACT = '@carbon/react';
 const STYLE_PACKAGES = ['@carbon/react', '@carbon/styles'];
@@ -177,9 +178,53 @@ export async function audit(targetDir, { components } = {}) {
         e.attrs.some((a) => a.name === 'selection')
     );
 
+    const flagRule = (id) =>
+      rules.react.detectors.find((d) => d.detector === id);
+    for (const call of scan.calls) {
+      if (
+        carbon.get(call.callee) !== 'useFeatureFlag' ||
+        !featureFlags.isV12Flag(call.arg)
+      )
+        continue;
+      add(
+        file,
+        call.line,
+        `useFeatureFlag(${call.arg})`,
+        'FeatureFlags',
+        flagRule('v12-flag-check')
+      );
+    }
+    // A v12 flag on <FeatureFlags>, in flags={{…}} or as an enableV12* prop.
+    function v12Flags(file, el) {
+      const flag = (name, stat, line) => {
+        if (!featureFlags.isV12Flag(name)) return;
+        const rule =
+          stat.literal === true
+            ? flagRule('v12-flag-on')
+            : name === featureFlags.RELEASE
+              ? flagRule('v12-release-off')
+              : flagRule('v12-flag-off');
+        add(
+          file,
+          line,
+          `FeatureFlags[${name}]`,
+          'FeatureFlags',
+          withProp(rule, name)
+        );
+      };
+      for (const attr of el.attrs) {
+        if (attr.name === 'flags')
+          for (const e of attr.entries ?? []) flag(e.key, e.static, e.line);
+        else if (/^enable[A-Z]/.test(attr.name))
+          flag(featureFlags.flagOfProp(attr.name), attr.static, attr.line);
+      }
+    }
+
     for (const el of scan.elements) {
       const component = carbon.get(el.local);
       if (!component || el.member) continue;
+
+      if (component === 'FeatureFlags') v12Flags(file, el);
 
       for (const rule of rules.react.elements)
         if (rule.components.includes(component))

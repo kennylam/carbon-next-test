@@ -19,11 +19,19 @@
       "behaviour": "Removes light and wraps each element in its own <Layer>, adding the Layer import. Output is unformatted; apply.mjs runs the app's Prettier."
     },
     {
+      "name": "v12-feature-flags",
+      "source": "skill",
+      "run": true,
+      "verified": "2026-12-08",
+      "behaviour": "Removes v12 flags set to true from FeatureFlags (flags object or enableV12* props), unwraps a FeatureFlags left empty, and folds useFeatureFlag('enable-v12-*') to true with its conditions. Flags set to false or dynamic values are left unless named in --remove."
+    },
+    {
       "name": "featureflag-deprecate-flags-prop",
       "source": "upgrade",
-      "run": true,
-      "verified": null,
-      "behaviour": "Not yet run against a scenario. The preview's residual check reports anything it leaves as not-covered."
+      "run": false,
+      "verified": "2026-12-08",
+      "supersededBy": "v12-feature-flags",
+      "reason": "Not needed for v12 (flags still works there, deprecated), and it drops every flag that isn't literally true, so an explicit false (e.g. enable-css-grid: false) silently flips. Handoff bug 11."
     },
     {
       "name": "unstable-pagination-to-pagination",

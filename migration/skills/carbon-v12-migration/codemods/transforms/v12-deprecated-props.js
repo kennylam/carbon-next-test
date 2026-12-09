@@ -21,7 +21,7 @@
 'use strict';
 
 const {
-  defaultPrintOptions,
+  printOptionsFor,
   carbonImports,
   componentOf,
   attrName,
@@ -152,7 +152,7 @@ function covers(component, prop, value, element) {
 function transform(fileInfo, api, options) {
   const j = api.jscodeshift;
   const root = j(fileInfo.source);
-  const printOptions = options.printOptions || defaultPrintOptions;
+  const printOptions = options.printOptions || printOptionsFor(fileInfo.source);
   const locals = carbonImports(j, root);
   if (!locals.size) return null;
 

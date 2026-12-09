@@ -108,6 +108,7 @@ node migration/scripts/new-scenario.mjs carbon/react my-slug   # scaffold a scen
 node migration/scripts/refresh-data.mjs                 # API data for v11 latest vs v12 newest prerelease
 node migration/scripts/score-skill.mjs                  # score the skill's audit against scenario expectations
 node migration/scripts/run-scenario.mjs                 # migrate each scenario end to end; write v12.patch + result.json
+node migration/scripts/sweep-generated.mjs --build      # dry run + apply + v12 build on every generated example
 ```
 
 `generate-examples.mjs` takes `--source carbon/react`, `--only <story-id>` and
@@ -132,6 +133,16 @@ a task, and that `v12.patch` reproduces the migrated tree on a clean `v11/`;
 then writes `v12.patch` and `result.json` beside `v11/`. `--check` compares with
 the committed files instead (exact versions excluded), `--only`, `--fresh` and
 `--keep` (keep the work copies) as above.
+
+`sweep-generated.mjs` runs the skill's dry run on every generated example of a
+source (`--source carbon/react` by default, `--only <id>`, `--jobs <n>`). It
+totals not-covered and blocked findings by symbol, transform errors, and the
+size of each example's change. With `--build` it also applies each plan to a
+copy, installs the migrated dependencies once, and runs `vite build` on every
+copy (`--fresh` reinstalls). It writes `reports/migration-sweep-<source>.json`
+and exits 1 on a crash, a transform error or a failed build. Generated examples
+have no tests, and Vite doesn't type-check, so the build catches imports v12 no
+longer exports, not removed props.
 
 ## The skill
 

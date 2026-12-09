@@ -18,6 +18,25 @@ const defaultPrintOptions = {
   trailingComma: true,
 };
 
+/**
+ * Print options for a file. recast guesses the indent width from every line,
+ * so the ` * ` lines of doc comments can make it 1: take it from code lines.
+ */
+function printOptionsFor(source) {
+  let tabWidth = 0;
+  let useTabs = false;
+  for (const line of source.split('\n')) {
+    const m = /^([ \t]+)(\S)/.exec(line);
+    if (!m || m[2] === '*' || line.trimStart().startsWith('//')) continue;
+    if (m[1].includes('\t')) {
+      useTabs = true;
+      break;
+    }
+    if (!tabWidth || m[1].length < tabWidth) tabWidth = m[1].length;
+  }
+  return { ...defaultPrintOptions, tabWidth: tabWidth || 2, useTabs };
+}
+
 /** Local name -> imported name, for named imports from @carbon/react. */
 function carbonImports(j, root, source = CARBON_REACT) {
   const locals = new Map();
@@ -150,10 +169,26 @@ function removeUnusedImports(j, root, source, names) {
     );
     if (p.node.specifiers.length !== before) {
       changed = true;
-      if (p.node.specifiers.length === 0) j(p).remove();
+      if (p.node.specifiers.length === 0) {
+        keepLeadingComments(p);
+        j(p).remove();
+      }
     }
   });
   return changed;
+}
+
+/**
+ * Before a statement is removed: moves its leading comments (a licence
+ * header, say) to the next statement, so they aren't removed with it.
+ */
+function keepLeadingComments(path) {
+  const leading = (path.node.comments ?? []).filter((c) => c.leading);
+  if (!leading.length) return;
+  const body = path.parent.node.body;
+  const next = Array.isArray(body) ? body[body.indexOf(path.node) + 1] : null;
+  if (!next) return;
+  next.comments = [...leading, ...(next.comments ?? [])];
 }
 
 /** Adds named imports to the first `source` import (or a new one). */
@@ -181,6 +216,7 @@ function addNamedImports(j, root, source, names) {
 module.exports = {
   CARBON_REACT,
   defaultPrintOptions,
+  printOptionsFor,
   carbonImports,
   componentOf,
   attrName,
@@ -191,5 +227,6 @@ module.exports = {
   renameAttr,
   isReferenced,
   removeUnusedImports,
+  keepLeadingComments,
   addNamedImports,
 };

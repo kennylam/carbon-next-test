@@ -46,9 +46,8 @@
         "props": [
           "flags"
         ],
-        "outcome": "codemod",
-        "codemod": "featureflag-deprecate-flags-prop",
-        "note": "The flags object becomes one boolean prop per flag. Then remove any enableV12* flags: v12 behaviour is the default."
+        "outcome": "no-change",
+        "note": "The flags prop still works in v12 (deprecated for the individual enable* props). Its v12 flags are handled per flag."
       },
       {
         "components": [
@@ -189,7 +188,7 @@
         "pattern": "^(top|bottom|left|right)-(left|right|top|bottom)$",
         "outcome": "codemod",
         "codemod": "v12-deprecated-props",
-        "note": "Deprecated alignment value, replaced with the logical form (top-left to top-start, \u2026)."
+        "note": "Deprecated alignment value, replaced with the logical form (top-left to top-start, …)."
       },
       {
         "components": [
@@ -510,6 +509,58 @@
         ],
         "testReason": "Assumes the decorator (e.g. AILabel) is inside the label or legend; v12 renders it beside them.",
         "testSuggestion": "Find the decorator from the field's container or by its own role and name, not within the label (no within(label) or 'label .cds--ai-label')."
+      },
+      {
+        "detector": "v12-flag-on",
+        "outcome": "codemod",
+        "codemod": "v12-feature-flags",
+        "note": "v12 turns this flag on by default, so setting it does nothing; removed (an empty FeatureFlags is replaced by its children). docs/feature-flags.md: with enable-v12-release (on by default in v12) every enable-v12-* flag is on, whatever the app sets."
+      },
+      {
+        "detector": "v12-flag-check",
+        "outcome": "codemod",
+        "codemod": "v12-feature-flags",
+        "note": "Always true in v12; becomes true and the condition keeps only its v12 branch. docs/feature-flags.md: with enable-v12-release (on by default in v12) every enable-v12-* flag is on, whatever the app sets."
+      },
+      {
+        "detector": "v12-flag-off",
+        "outcome": "blocked",
+        "reason": "This v12 flag is turned off (or set to a non-literal value), but v12 ignores that: enable-v12-release turns every enable-v12-* flag on, so the v12 behaviour applies here anyway. docs/feature-flags.md: with enable-v12-release (on by default in v12) every enable-v12-* flag is on, whatever the app sets.",
+        "remedies": [
+          {
+            "id": "remove",
+            "text": "Remove the setting and accept the v12 behaviour.",
+            "codemod": "v12-feature-flags",
+            "options": {
+              "remove": "$prop"
+            }
+          },
+          {
+            "id": "keep",
+            "text": "Leave it in place (it has no effect in v12).",
+            "noop": true
+          }
+        ]
+      },
+      {
+        "detector": "v12-release-off",
+        "outcome": "blocked",
+        "reason": "enable-v12-release is turned off here (or set to a non-literal value), which turns v12 behaviour off for this part of the tree. The migration doesn't remove an opt-out from v12 itself. docs/feature-flags.md: with enable-v12-release (on by default in v12) every enable-v12-* flag is on, whatever the app sets.",
+        "remedies": [
+          {
+            "id": "remove",
+            "text": "Remove the setting so this part of the tree gets v12 behaviour.",
+            "codemod": "v12-feature-flags",
+            "options": {
+              "remove": "$prop"
+            }
+          },
+          {
+            "id": "keep",
+            "text": "Keep v11 behaviour here for now, deliberately.",
+            "noop": true
+          }
+        ]
       }
     ]
   },

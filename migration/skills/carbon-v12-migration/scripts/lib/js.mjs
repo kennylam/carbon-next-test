@@ -46,6 +46,7 @@ function scriptKind(file) {
  * @returns {{
  *   imports: {source, imported, local, line}[],
  *   elements: {tag, local, member, line, attrs, childrenText, selfClosing}[],
+ *   calls: {callee, arg, line}[],   // f('string', …) with an identifier callee
  *   tests: {name, line, text, jsx: string[]}[],
  * }}
  */
@@ -62,6 +63,16 @@ export function scanJs(file, code) {
   const imports = [];
   const elements = [];
   const tests = [];
+  const calls = [];
+
+  function staticOf(expr) {
+    if (ts.isStringLiteral(expr) || ts.isNoSubstitutionTemplateLiteral(expr))
+      return { literal: expr.text };
+    if (ts.isNumericLiteral(expr)) return { literal: Number(expr.text) };
+    if (expr.kind === ts.SyntaxKind.TrueKeyword) return { literal: true };
+    if (expr.kind === ts.SyntaxKind.FalseKeyword) return { literal: false };
+    return { dynamic: true };
+  }
 
   function attrsOf(attributes) {
     const out = [];
@@ -70,6 +81,7 @@ export function scanJs(file, code) {
       const name = a.name.getText(sf);
       let value = null;
       let identifier = null;
+      let entries = null;
       // Static value, the same shape the skill's transforms use (v12-utils
       // staticValue): { bare, literal } | { literal } | { dynamic }.
       let stat = { bare: true, literal: true };
@@ -85,6 +97,18 @@ export function scanJs(file, code) {
           const expr = a.initializer.expression;
           value = expr.getText(sf);
           if (ts.isIdentifier(expr)) identifier = expr.text;
+          // Object literal entries: { key, line, static } ({ dynamic } for spreads/computed keys).
+          if (ts.isObjectLiteralExpression(expr))
+            entries = expr.properties.map((p) =>
+              ts.isPropertyAssignment(p) &&
+              (ts.isStringLiteral(p.name) || ts.isIdentifier(p.name))
+                ? {
+                    key: p.name.text,
+                    line: lineOf(p),
+                    static: staticOf(p.initializer),
+                  }
+                : { key: null, line: lineOf(p), static: { dynamic: true } }
+            );
           else if (ts.isPropertyAccessExpression(expr))
             identifier = expr.name.text;
           if (
@@ -105,6 +129,7 @@ export function scanJs(file, code) {
         line: lineOf(a),
         value,
         identifier,
+        entries,
         static: stat,
         jsx:
           !!a.initializer &&
@@ -193,6 +218,17 @@ export function scanJs(file, code) {
     } else if (ts.isJsxSelfClosingElement(node)) {
       element(node, node, '', true);
     } else if (ts.isCallExpression(node)) {
+      const [first] = node.arguments;
+      if (
+        ts.isIdentifier(node.expression) &&
+        first &&
+        ts.isStringLiteral(first)
+      )
+        calls.push({
+          callee: node.expression.text,
+          arg: first.text,
+          line: lineOf(node),
+        });
       const name = testName(node);
       if (name) {
         const jsx = new Set();
@@ -213,5 +249,5 @@ export function scanJs(file, code) {
     ts.forEachChild(node, visit);
   }
   visit(sf);
-  return { imports, elements, tests };
+  return { imports, elements, calls, tests };
 }
