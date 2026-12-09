@@ -1,0 +1,10 @@
+@use '@carbon/styles/scss/components/page-header/page-header' as ph;
+@use '@carbon/styles/scss/components/pagination/unstable_pagination';
+@use '@carbon/styles/scss/components/button';
+
+@include ph.page-header;
+@include unstable_pagination.unstable_pagination;
+
+.app {
+  @include button.button;
+}

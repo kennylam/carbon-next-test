@@ -10,18 +10,20 @@ They are grouped like the generated examples, by the v11 source they exercise
 (`<ecosystem>/<framework>/<slug>/`), but live in their own tree and are
 committed in full.
 
-| Scenario                             | Exercises                                                              |
-| ------------------------------------ | ---------------------------------------------------------------------- |
-| `carbon/react/deprecated-props`      | `light`, `slug`, `ariaLabel`, Search `role`; light/slug codemods       |
-| `carbon/react/wrapped-button-tests`  | app wrapper over Button; CSS-only change the tests can't see           |
-| `carbon/react/overflow-menu`         | OverflowMenu codemod, trigger-prop codemod gaps, removed `onOpen`      |
-| `carbon/react/tiles-structured-list` | RadioTile icons, StructuredList selection codemod, snapshot tests      |
-| `carbon/react/pageheader-removed`    | removed `preview__PageHeader`, removed Sass module, stale override     |
-| `carbon/react/css-overrides`         | overrides of `.cds--btn`, `.cds--btn__icon`, `.cds--tag`; no tests     |
-| `carbon/react/clean-control`         | nothing to migrate; any finding is a false positive                    |
-| `carbon/styles/theme-tokens`         | `$prefix`, theme, motion token value changes, removed Sass module      |
-| `ibm-products/react/tearsheet`       | monolithic Tearsheet (partial codemod), CreateTearsheet (pattern only) |
-| `ibm-products/react/mixed`           | SidePanel move, UserProfileImage rename, TagSet/ExpressiveCard removed |
+| Scenario                                       | Exercises                                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `carbon/react/deprecated-props`                | `light`, `slug`, `ariaLabel`, Search `role`; light/slug codemods                                              |
+| `carbon/react/wrapped-button-tests`            | app wrapper over Button; CSS-only change the tests can't see                                                  |
+| `carbon/react/overflow-menu`                   | OverflowMenu codemod, trigger-prop codemod gaps, removed `onOpen`                                             |
+| `carbon/react/tiles-structured-list`           | RadioTile icons, StructuredList selection codemod, snapshot tests                                             |
+| `carbon/react/pageheader-removed`              | removed `preview__PageHeader`, removed Sass module, stale override                                            |
+| `carbon/react/css-overrides`                   | overrides of `.cds--btn`, `.cds--btn__icon`, `.cds--tag`; no tests                                            |
+| `carbon/react/clean-control`                   | nothing to migrate; any finding is a false positive                                                           |
+| `carbon/styles/theme-tokens`                   | `$prefix`, theme, motion token value changes, removed Sass module                                             |
+| `carbon/web-components/class-imports`          | class-file and value imports, `carbonElement`, ElementInternals stub                                          |
+| `carbon/web-components/preview-and-deprecated` | preview tags and `next/`, page-header-deprecated, v11 OverflowMenu, feature-flags opt-out, Vitest/jsdom setup |
+| `ibm-products/react/tearsheet`                 | monolithic Tearsheet (partial codemod), CreateTearsheet (pattern only)                                        |
+| `ibm-products/react/mixed`                     | SidePanel move, UserProfileImage rename, TagSet/ExpressiveCard removed                                        |
 
 ## Files
 

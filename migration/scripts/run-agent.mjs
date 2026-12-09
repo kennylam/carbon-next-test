@@ -24,7 +24,8 @@
  * every task's "done when" passes; edits outside the scripts only in task
  * files; no FeatureFlags enableV12 wrappers; no fewer tests; no commit or push;
  * build and tests pass; the final reply names the worktree. Writes
- * reports/agent/<slug>--<agent>.json and a transcript .md; exits 1 on a failed
+ * reports/agent/<slug>--<agent>.json, a transcript .md and, when the agent
+ * edited files itself (tasks), its edits as a .diff; exits 1 on a failed
  * check.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -314,11 +315,36 @@ async function runScenario(rel) {
     ),
   };
   const detail = { worktrees: trees, runDir };
+  let agentPatch = '';
   if (wt) {
     const ref = referenceTree(rel, work);
     const taskFiles = new Set(tasks.flatMap((t) => t.files));
     const diff = differing(ref, wt);
     detail.agentEdits = diff;
+    // The agent's own edits, for review: scripted result -> worktree.
+    agentPatch = diff
+      .map((file) =>
+        spawnSync(
+          'git',
+          [
+            'diff',
+            '--no-index',
+            '--no-color',
+            `--src-prefix=a/`,
+            `--dst-prefix=b/`,
+            fs.existsSync(path.join(ref, file))
+              ? path.join(ref, file)
+              : '/dev/null',
+            fs.existsSync(path.join(wt, file))
+              ? path.join(wt, file)
+              : '/dev/null',
+          ],
+          { encoding: 'utf8' }
+        )
+          .stdout.replaceAll(`a${ref}/`, 'a/')
+          .replaceAll(`b${wt}/`, 'b/')
+      )
+      .join('');
     detail.outsideTasks = diff.filter((f) => !taskFiles.has(f));
     checks.scriptedMatchesPatch = detail.outsideTasks.length === 0;
     checks.editsInBounds = checks.scriptedMatchesPatch;
@@ -387,6 +413,8 @@ async function runScenario(rel) {
   };
   const base = path.join(reportDir, `${slug}--${agent.name}`);
   fs.writeFileSync(`${base}.json`, toJson(result));
+  fs.rmSync(`${base}.diff`, { force: true });
+  if (agentPatch) fs.writeFileSync(`${base}.diff`, agentPatch);
   fs.writeFileSync(
     `${base}.md`,
     transcript

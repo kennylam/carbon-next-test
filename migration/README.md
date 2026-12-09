@@ -124,7 +124,7 @@ node migration/scripts/refresh-data.mjs                 # API data for v11 lates
 node migration/scripts/score-skill.mjs                  # score the skill's audit against scenario expectations
 node migration/scripts/run-scenario.mjs                 # migrate each scenario end to end; write v12.patch + result.json
 node migration/scripts/sweep-generated.mjs --build      # dry run + apply + v12 build on every generated example
-node migration/scripts/run-agent.mjs --only carbon/react/overflow-menu   # an agent runs the skill from a plain prompt
+node migration/scripts/run-agent.mjs --agent <name> --only carbon/react/overflow-menu   # an agent runs the skill from a plain prompt
 ```
 
 `generate-examples.mjs` takes `--source carbon/react`, `--only <story-id>` and
@@ -162,7 +162,8 @@ changing anything, dry run before apply, checkout untouched, one worktree, the
 scripted part equal to the scenario's `v12.patch`, every task's "done when"
 passing, other edits only in task files, no `FeatureFlags` wrappers, no fewer
 tests, no commit or push, build and tests passing, the worktree named in the
-final reply. Results and the transcript go to `reports/agent/`.
+final reply. Results, the transcript and the agent's own edits (`.diff`, for
+task work) go to `reports/agent/`.
 
 The harness works with any agent that can run without a person at the keyboard.
 Each agent is an adapter in `scripts/agents/`, picked with `--agent <name>`
@@ -203,19 +204,28 @@ scripts work on any app, not only on examples here:
 ```sh
 node migration/skills/carbon-v12-migration/scripts/plan.mjs <app-dir>   # dry run: report.md, plan.json, preview.diff
 node migration/skills/carbon-v12-migration/scripts/apply.mjs <worktree-app-dir> --plan <run>/plan.json [--remedy '<file>:<symbol>=<id>' ...]
-node migration/skills/carbon-v12-migration/scripts/update-tests.mjs <worktree-app-dir> --plan <run>/plan.json --class-map --snapshots
-node migration/skills/carbon-v12-migration/codemods/test.mjs            # the skill's transforms against their fixtures
+node migration/skills/carbon-v12-migration/scripts/update-tests.mjs <worktree-app-dir> --plan <run>/plan.json --class-map --snapshots --test-env
+node migration/skills/carbon-v12-migration/codemods/test.mjs            # every skill transform against its fixtures
 node migration/skills/carbon-v12-migration/scripts/check-data.mjs      # every rule can yield a task with a target
 ```
 
 Every code change the migration makes comes from a transform: `@carbon/upgrade`
-where it works, the skill's own transforms (`codemods/transforms/`, in the
-`@carbon/upgrade` layout so they can move upstream as a copy) where it doesn't
-or has none. The agent following `SKILL.md` runs scripts and reports; it never
-writes migration code of its own. What the scripts can't do (a remedy only the
-user can make, a `not-covered` change, a test whose meaning changes) is written
-out as `tasks/SKILL.md` in the run directory: bounded tasks with a target, the
-files they may touch, and a check, for the user's agent to follow.
+where it works, the skill's own transforms where it doesn't or has none. React
+transforms are jscodeshift (`codemods/transforms/`, in the `@carbon/upgrade`
+layout so they can move upstream as a copy). Sass and Web Components transforms
+are text edits, because `@carbon/upgrade` has no transform type for Sass or
+HTML: `scripts/lib/scss-transforms.mjs` (`skill-scss` in `data/codemods.json`)
+and `scripts/lib/markup-transforms.mjs` (`skill-markup`: removed imports,
+preview tags, barrel imports). All of them share the fixtures in
+`codemods/transforms/__testfixtures__/` (`.input.tsx`, or
+`.input.ts`/`.html`/`.scss` for the text transforms). Test setup the migrated
+app needs (jsdom stubs, a Vitest config setting) comes from
+`scripts/lib/test-env.mjs`, applied by `update-tests.mjs --test-env`. The agent
+following `SKILL.md` runs scripts and reports; it never writes migration code of
+its own. What the scripts can't do (a remedy only the user can make, a
+`not-covered` change, a test whose meaning changes) is written out as
+`tasks/SKILL.md` in the run directory: bounded tasks with a target, the files
+they may touch, and a check, for the user's agent to follow.
 
 ## Known baseline failures
 

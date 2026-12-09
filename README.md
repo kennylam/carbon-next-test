@@ -107,11 +107,16 @@ every change that can be made reliably. Anything else becomes a written task
 with a check that shows when the task is done, so the agent follows steps
 instead of improvising.
 
+**What it covers:** `@carbon/react`, `@carbon/styles` (and the token packages)
+and `@carbon/web-components`, in code, Sass, HTML and tests, including test
+setup that v12 needs (for example jsdom stand-ins for browser features Carbon's
+components use). `@carbon/ibm-products` stays on v11.
+
 **How it's tested**, from widest to most realistic:
 
 | Tier                                                         | What it is                                                                                              | What it shows                                                                                                                      |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [Generated examples](migration/README.md#inputs-and-history) | Every Carbon v11 story turned into a standalone app (527 for `@carbon/react`)                           | The dry run finds every change, and every example still builds after migration                                                     |
+| [Generated examples](migration/README.md#inputs-and-history) | Every Carbon v11 story turned into a standalone app (527 React, 446 Web Components)                     | The dry run finds every change, and every example still builds after migration                                                     |
 | [Scenarios](migration/README.md#scenarios)                   | Small hand-written apps, each covering one hard case (removed components, wrapped tests, CSS overrides) | The full migration end to end; the result is committed as `v12.patch`, so changes show up in review                                |
 | [Agent runs](migration/README.md#scripts)                    | A real agent with the skill installed gets a plain request; a simulated user answers its questions      | The skill works from a vague prompt; fixed checks score the run (asked first, nothing committed, tasks done, build and tests pass) |
 

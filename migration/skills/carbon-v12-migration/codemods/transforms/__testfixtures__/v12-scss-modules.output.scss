@@ -1,0 +1,6 @@
+@use '@carbon/styles/scss/components/page-header';
+@use '@carbon/styles/scss/components/button';
+
+.app {
+  @include button.button;
+}

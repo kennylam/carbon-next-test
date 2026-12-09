@@ -1,0 +1,7 @@
+{
+  "imports": {
+    "v12-wc-register-no-imports.input.ts": [
+      "@carbon/web-components/es/components/button/index.js"
+    ]
+  }
+}
