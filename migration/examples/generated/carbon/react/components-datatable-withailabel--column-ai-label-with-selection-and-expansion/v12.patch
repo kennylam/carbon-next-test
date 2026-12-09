@@ -1,0 +1,13 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index f921b7c..d04fc18 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -53,7 +53,7 @@ const columnAILabelHeaders = [
+       <AILabel
+         className="ai-label-container"
+         autoAlign={false}
+-        align="bottom-right">
++        align="bottom-end">
+         <AILabelContent>
+           <div>
+             <p className="secondary">AI Explained</p>

@@ -2,7 +2,7 @@
 /**
  * Audits a v11 app for the v12 migration. Read-only.
  *
- *   node audit.mjs <app-dir> [--components Button,OverflowMenu] [--out audit.json]
+ *   node audit.mjs <app-dir> [--components Button,OverflowMenu] [--paths src/billing,src/shared] [--out audit.json]
  *
  * Finds what the app uses from @carbon/react and Carbon Sass, classifies each
  * use with data/rules.json and data/diff/*.json (codemod, blocked, no-change,
@@ -90,7 +90,7 @@ function fromRule(rule) {
   return out;
 }
 
-export async function audit(targetDir, { components } = {}) {
+export async function audit(targetDir, { components, paths } = {}) {
   const root = path.resolve(targetDir);
   loadTypeScript(root);
   const data = loadData();
@@ -426,6 +426,12 @@ export async function audit(targetDir, { components } = {}) {
     const wanted = new Set(components.map((c) => c.toLowerCase()));
     list = list.filter((f) => wanted.has(String(f.component).toLowerCase()));
   }
+  // --paths: folders or files, relative to the app directory.
+  const under = normalizePaths(paths);
+  if (under)
+    list = list.filter((f) =>
+      under.some((p) => f.file === p || f.file.startsWith(`${p}/`))
+    );
 
   const testGaps = findTestGaps(list, tests, scans, fileSet, files, root, {
     classMap: testClassMap(data, prefix),
@@ -440,6 +446,7 @@ export async function audit(targetDir, { components } = {}) {
   return {
     target: root,
     scope: components?.length ? components : 'all',
+    paths: under,
     prefix,
     files: files.length,
     tests: detectTests(root, tests),
@@ -636,26 +643,41 @@ function findTestGaps(
   }));
 }
 
+/** `./src/billing/` -> `src/billing`; null when no paths are given. */
+export function normalizePaths(paths) {
+  const list = (paths ?? [])
+    .map((p) =>
+      path.posix.normalize(p.replaceAll('\\', '/')).replace(/^\.\/|\/$/g, '')
+    )
+    .filter((p) => p && p !== '.');
+  return list.length ? list : null;
+}
+
+const csv = (value) =>
+  value
+    ?.split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
       components: { type: 'string' },
+      paths: { type: 'string' },
       out: { type: 'string' },
       check: { type: 'string', multiple: true, default: [] },
     },
   });
   if (!positionals[0]) {
     console.error(
-      "Usage: audit.mjs <app-dir> [--components A,B] [--out file] [--check '<file>:<symbol>' ...]"
+      "Usage: audit.mjs <app-dir> [--components A,B] [--paths dir,dir] [--out file] [--check '<file>:<symbol>' ...]"
     );
     process.exit(1);
   }
   const result = await audit(positionals[0], {
-    components: values.components
-      ?.split(',')
-      .map((s) => s.trim())
-      .filter(Boolean),
+    components: csv(values.components),
+    paths: csv(values.paths),
   });
   // --check: a task's "done when". Exits 1 while any named finding remains
   // (outcome no-change aside: that one is information, not work).

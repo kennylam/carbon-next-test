@@ -12,6 +12,14 @@
  * the migrated dependencies once (shared), and runs `vite build` on every
  * copy: an import v12 no longer exports fails the build.
  *
+ * A full --build run (no --only) also records the result for commit:
+ *   <id>/v12.patch  the source changes (package.json left out), only for
+ *                   examples the migration changes; `git apply` in a v11/
+ *                   generated from inputs.lock.json
+ *   history/<version>.json `migration`: patch hashes, blocked, not-covered
+ *                   and build failures, compared with the
+ *                   previous release's entry
+ *
  * Needs the examples written by generate-examples.mjs. Writes
  * reports/migration-sweep-<source>.json (per example and totals), keeps each
  * example's plan.json/report.md/preview.diff under --out (default: the OS temp
@@ -22,7 +30,14 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { parseArgs, promisify } from 'node:util';
-import { generatedRoot, mapLimit, migrationRoot, toJson } from './lib.mjs';
+import { createHash } from 'node:crypto';
+import {
+  generatedRoot,
+  mapLimit,
+  migrationRoot,
+  toJson,
+  writeIfChanged,
+} from './lib.mjs';
 
 const run = promisify(execFile);
 const PLAN = path.join(
@@ -78,6 +93,14 @@ function changedLines(diff) {
 }
 
 const buildInfo = {};
+/** The preview diff without package.json (its versions live in history). */
+function sourcePatch(diff) {
+  return diff
+    .split(/(?=^diff --git )/m)
+    .filter((part) => !part.startsWith('diff --git a/package.json '))
+    .join('');
+}
+
 let done = 0;
 const results = await mapLimit(ids, Number(values.jobs), async (id) => {
   const out = path.join(outRoot, id);
@@ -124,6 +147,7 @@ const results = await mapLimit(ids, Number(values.jobs), async (id) => {
         .map((m) => m[1])
         .filter((f) => f !== 'package.json'),
       changedLines: changedLines(diff),
+      patch: sourcePatch(diff),
     });
   } catch (error) {
     result.ok = false;
@@ -299,6 +323,82 @@ const summary = {
       }
     : {}),
 };
+
+// Only a full --build run is a complete record.
+if (values.build && !values.only.length) await recordMigration(ok);
+
+/** Writes <id>/v12.patch and the `migration` block of history/<version>.json. */
+async function recordMigration(rows) {
+  const lock = await readJson(path.join(root, 'inputs.lock.json')).catch(
+    () => null
+  );
+  if (!lock) return;
+  const sha = (text) =>
+    createHash('sha256').update(text).digest('hex').slice(0, 16);
+  const changed = {};
+  const blocked = {};
+  const notCovered = {};
+  const buildFailed = {};
+  for (const r of rows) {
+    const file = path.join(root, r.id, 'v12.patch');
+    if (r.patch) {
+      changed[r.id] = sha(r.patch);
+      await writeIfChanged(file, r.patch);
+    } else await fs.rm(file, { force: true });
+    if (r.blocked.length)
+      blocked[r.id] = [...new Set(r.blocked.map((f) => f.symbol))];
+    if (r.notCovered.length)
+      notCovered[r.id] = [...new Set(r.notCovered.map((f) => f.symbol))];
+    if (r.build && r.build !== 'pass') buildFailed[r.id] = r.build.error;
+  }
+  const historyPath = path.join(
+    root,
+    'history',
+    `${lock.package.version}.json`
+  );
+  const history = (await readJson(historyPath).catch(() => null)) ?? {
+    package: lock.package.name,
+    version: lock.package.version,
+    gitTag: lock.gitTag,
+    previous: null,
+  };
+  const before = history.previous
+    ? ((
+        await readJson(
+          path.join(root, 'history', `${history.previous}.json`)
+        ).catch(() => null)
+      )?.migration ?? null)
+    : null;
+  const keys = (o) => Object.keys(o ?? {});
+  const compare = (now, then) => ({
+    new: keys(now).filter((id) => !(id in (then ?? {}))),
+    resolved: keys(then).filter((id) => !(id in now)),
+  });
+  history.migration = {
+    examples: rows.length,
+    v12: buildInfo.versions,
+    changed,
+    blocked,
+    notCovered,
+    buildFailed,
+    ...(before
+      ? {
+          vsPrevious: {
+            patchChanged: keys(changed).filter(
+              (id) => before.changed?.[id] && before.changed[id] !== changed[id]
+            ),
+            patch: compare(changed, before.changed),
+            notCovered: compare(notCovered, before.notCovered),
+            buildFailed: compare(buildFailed, before.buildFailed),
+          },
+        }
+      : {}),
+  };
+  await writeIfChanged(historyPath, toJson(history));
+  console.log(
+    `recorded: ${keys(changed).length} v12.patch files, ${path.relative(process.cwd(), historyPath)} migration`
+  );
+}
 
 const reportFile = path.join(
   migrationRoot,

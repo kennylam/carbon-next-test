@@ -1,0 +1,13 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index 190b2c9..1fa1143 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -138,7 +138,7 @@ const Default = {
+     const decorator = aiLabel ? (
+       <AILabel
+         className="ai-label-container"
+-        align="bottom-left"
++        align="bottom-start"
+         revertActive={revertActive}>
+         <AILabelContent>
+           <div>

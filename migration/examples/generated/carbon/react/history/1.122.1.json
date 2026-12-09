@@ -740,5 +740,70 @@
     "new": [],
     "persisting": [],
     "resolved": []
+  },
+  "migration": {
+    "examples": 527,
+    "v12": {
+      "@carbon/icons-react": "12.0.0-alpha.8",
+      "@carbon/react": "2.0.0-alpha.25",
+      "@carbon/styles": "2.0.0-alpha.21",
+      "@carbon/utilities": "1.0.0-alpha.7",
+      "@carbon/layout": "12.0.0-alpha.10",
+      "@carbon/utilities-react": "1.0.0-alpha.7",
+      "@carbon/pictograms-react": "12.0.0-alpha.9"
+    },
+    "changed": {
+      "components-breadcrumb--breadcrumb-with-overflow-menu": "18186235f25be81e",
+      "components-breadcrumb--breadcrumb-with-overflow-menu-size-small": "7cdde0469608e7d3",
+      "components-breadcrumb--breadcrumb-with-overflow-visual-snapshots": "237aa115594d3f18",
+      "components-composedmodal-feature-flags--enable-focus-wrap-without-sentinels": "c90f86708d5441ee",
+      "components-containedlist--usage-examples": "8c7a48cd9715013d",
+      "components-datatable-toolbar--with-overflow-menu": "a6d5d4cff9bdabac",
+      "components-datatable-withailabel--column-ai-label-sort": "7fd3afcc792104bf",
+      "components-datatable-withailabel--column-ai-label-with-selection-and-expansion": "ed9f3c6ba44aaab2",
+      "components-fluid-components-fluiddatepicker--range-with-calendar": "15ac8d6c8f7a8616",
+      "components-fluid-components-fluiddatepicker--simple": "4846e72aa84c16e8",
+      "components-fluid-components-fluiddatepicker--single": "00354f7e2516666b",
+      "components-fluid-components-fluidform--default": "46989b1899c237b6",
+      "components-fluid-components-fluidnumberinput--default": "81ac75e4378015c8",
+      "components-fluid-components-fluidselect--default": "45b5db681e8c1283",
+      "components-fluid-components-fluidtextarea--default-with-toggletip": "c3b2dfa5ef9b46cf",
+      "components-fluid-components-fluidtextinput--default-with-toggletip": "f6dc454ed6a40334",
+      "components-fluid-components-fluidtimepicker--default": "6bfb5f6995fb519b",
+      "components-form--default": "f41ab63c036c6287",
+      "components-form--with-ai-label": "f41ab63c036c6287",
+      "components-modal-feature-flags--enable-focus-wrap-without-sentinels": "ab410e26f59f0692",
+      "components-overflowmenu--default": "6c0c22cc5358eb31",
+      "components-overflowmenu--render-custom-icon": "61d36c1136771aac",
+      "components-overflowmenu-feature-flag--auto-align": "c25c87d84c6f0eb8",
+      "components-overflowmenu-feature-flag--default": "c25c87d84c6f0eb8",
+      "components-overflowmenu-feature-flag--floating-styles": "c25c87d84c6f0eb8",
+      "components-overflowmenu-feature-flag--nested": "d68a174a7e5c7e0c",
+      "components-overflowmenu-feature-flag--with-menu-alignment": "c25c87d84c6f0eb8",
+      "components-pageheader--compact": "7fe8e3c405f7911a",
+      "components-pageheader--content-with-contextual-actions": "b95c4cf773ce0ebc",
+      "components-pageheader--content-with-contextual-actions-and-page-actions": "ba60ee9a88fac8c5",
+      "components-pageheader--content-with-hero-image": "d2a5609947a8c87c",
+      "components-pageheader--content-with-icon": "48e0b874d41f8490",
+      "components-pageheader--custom-render-with-callbacks": "a67ad7f5c041a8fc",
+      "components-pageheader--default": "8e501f6fde611300",
+      "components-pageheader--tab-bar-with-tabs-and-tags": "267c127441798117",
+      "components-pageheader--with-disabled-sticky-tab-bar": "40e79432e23c25cf",
+      "components-structuredlist--initial-selection": "cc042b5f8f5e86ea",
+      "components-structuredlist--selection": "2df7fc9359dba8c4",
+      "components-structuredlist--with-background-layer": "1f6d8063ce32945a",
+      "components-structuredlist-feature-flag--selection": "5d8f7aea4dc4aff9",
+      "components-structuredlist-feature-flag--with-background-layer": "617dafa673aa85d9",
+      "components-tile--multi-select": "bfa339ba4bf88902",
+      "components-tile-feature-flag--multi-select": "4b78d0d2d8664fde",
+      "components-tile-feature-flag--selectable": "abf04463c6f8ad9e"
+    },
+    "blocked": {
+      "components-overflowmenu-feature-flag--nested": [
+        "FeatureFlags[enable-v12-dynamic-floating-styles]"
+      ]
+    },
+    "notCovered": {},
+    "buildFailed": {}
   }
 }

@@ -1,0 +1,41 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index ebc74d3..21cca30 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -1,9 +1,4 @@
+-import {
+-  OverflowMenu,
+-  OverflowMenuItem,
+-  MenuItem,
+-  useFeatureFlag,
+-} from '@carbon/react';
++import { OverflowMenu, MenuItem } from '@carbon/react';
+ import { Filter } from '@carbon/icons-react';
+ 
+ const args = {
+@@ -21,21 +16,12 @@ const meta = {
+ 
+ const RenderCustomIcon = {
+   render: (args) => {
+-    const enableV12OverflowMenu = useFeatureFlag('enable-v12-overflowmenu');
+-
+     return (
+       <OverflowMenu {...args} renderIcon={Filter}>
+-        {enableV12OverflowMenu ? (
+-          <>
+-            <MenuItem label="Filter A" />
+-            <MenuItem label="Filter B" />
+-          </>
+-        ) : (
+-          <>
+-            <OverflowMenuItem itemText="Filter A" />
+-            <OverflowMenuItem itemText="Filter B" />
+-          </>
+-        )}
++        <>
++          <MenuItem label="Filter A" />
++          <MenuItem label="Filter B" />
++        </>
+       </OverflowMenu>
+     );
+   },

@@ -1,0 +1,56 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index 0d64c37..f278ab9 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -1,11 +1,4 @@
+-import {
+-  Breadcrumb,
+-  BreadcrumbItem,
+-  OverflowMenu,
+-  OverflowMenuItem,
+-  MenuItem,
+-  useFeatureFlag,
+-} from '@carbon/react';
++import { Breadcrumb, BreadcrumbItem, OverflowMenu, MenuItem } from '@carbon/react';
+ 
+ const sharedArgs = {
+   noTrailingSlash: false,
+@@ -15,15 +8,9 @@ const sharedArgs = {
+ 
+ const BreadcrumbWithOverflowMenu = {
+   render: (args) => {
+-    const enableV12OverflowMenu = useFeatureFlag('enable-v12-overflowmenu');
+-    const overflowMenuProps = enableV12OverflowMenu
+-      ? {
++    const overflowMenuProps = {
+           label: 'Overflow menu in a breadcrumb',
+           tooltipAlignment: 'bottom',
+-        }
+-      : {
+-          align: 'bottom',
+-          'aria-label': 'Overflow menu in a breadcrumb',
+         };
+ 
+     return (
+@@ -34,20 +21,9 @@ const BreadcrumbWithOverflowMenu = {
+         <BreadcrumbItem href="#">Breadcrumb 2</BreadcrumbItem>
+         <BreadcrumbItem data-floating-menu-container>
+           <OverflowMenu {...overflowMenuProps}>
+-            {enableV12OverflowMenu
+-              ? [
++            {[
+                   <MenuItem key="breadcrumb-3" label="Breadcrumb 3" />,
+                   <MenuItem key="breadcrumb-4" label="Breadcrumb 4" />,
+-                ]
+-              : [
+-                  <OverflowMenuItem
+-                    key="breadcrumb-3"
+-                    itemText="Breadcrumb 3"
+-                  />,
+-                  <OverflowMenuItem
+-                    key="breadcrumb-4"
+-                    itemText="Breadcrumb 4"
+-                  />,
+                 ]}
+           </OverflowMenu>
+         </BreadcrumbItem>

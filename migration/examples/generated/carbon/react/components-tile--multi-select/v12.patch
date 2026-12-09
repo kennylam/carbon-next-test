@@ -1,0 +1,21 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index 88e85ab..83c5fcd 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -18,13 +18,13 @@ const MultiSelect = {
+   render: (args) => {
+     return (
+       <div role="group" aria-label="selectable tiles">
+-        <SelectableTile id="selectable-tile-1" name="tiles" {...args}>
++        <SelectableTile id="selectable-tile-1" {...args}>
+           Option 1
+         </SelectableTile>
+-        <SelectableTile id="selectable-tile-2" name="tiles" {...args}>
++        <SelectableTile id="selectable-tile-2" {...args}>
+           Option 2
+         </SelectableTile>
+-        <SelectableTile id="selectable-tile-3" name="tiles" {...args}>
++        <SelectableTile id="selectable-tile-3" {...args}>
+           Option 3
+         </SelectableTile>
+       </div>

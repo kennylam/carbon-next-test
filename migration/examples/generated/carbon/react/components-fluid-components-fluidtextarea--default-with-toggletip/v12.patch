@@ -1,0 +1,13 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index 90aaa2a..facec25 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -29,7 +29,7 @@ const DefaultWithToggletip = {
+     const { defaultWidth, ...textAreaArgs } = args;
+     const labelToggletip = (
+       <span className="fluid-text-area-story__toggletip">
+-        <Toggletip align="top-left">
++        <Toggletip align="top-start">
+           <ToggletipButton label="Show information">
+             <Information />
+           </ToggletipButton>

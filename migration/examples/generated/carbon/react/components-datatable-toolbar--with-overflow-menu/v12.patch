@@ -1,0 +1,46 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index d0f4251..a19875d 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -4,8 +4,6 @@ import {
+   Button,
+   MenuItem,
+   OverflowMenu,
+-  OverflowMenuItem,
+-  useFeatureFlag,
+   DataTable,
+   TableContainer,
+   Table,
+@@ -35,7 +33,6 @@ const meta = {
+ 
+ const WithOverflowMenu = {
+   render: ({ persistent, ...args }) => {
+-    const enableV12OverflowMenu = useFeatureFlag('enable-v12-overflowmenu');
+     const [searchValue, setSearchValue] = useState('');
+ 
+     const filteredRows = rows.filter((row) => {
+@@ -113,19 +110,11 @@ const WithOverflowMenu = {
+                           </TableCell>
+                         ))}
+                         <TableCell className="cds--table-column-menu">
+-                          {enableV12OverflowMenu ? (
+-                            <OverflowMenu label="Options">
+-                              <MenuItem label="Stop app" />
+-                              <MenuItem label="Restart app" />
+-                              <MenuItem label="Rename app" />
+-                            </OverflowMenu>
+-                          ) : (
+-                            <OverflowMenu size="sm" flipped>
+-                              <OverflowMenuItem itemText="Stop app" />
+-                              <OverflowMenuItem itemText="Restart app" />
+-                              <OverflowMenuItem itemText="Rename app" />
+-                            </OverflowMenu>
+-                          )}
++                          <OverflowMenu label="Options">
++                            <MenuItem label="Stop app" />
++                            <MenuItem label="Restart app" />
++                            <MenuItem label="Rename app" />
++                          </OverflowMenu>
+                         </TableCell>
+                       </TableRow>
+                     ))}

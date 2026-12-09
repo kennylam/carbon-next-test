@@ -22,7 +22,7 @@ migration/
     │   ├── history/<version>.json    # committed: what changed in each upstream release
     │   └── <id>/
     │       ├── example.json  v11/    # gitignored, written only by generate-examples.mjs
-    │       └── v12.patch  result.json    # committed, written only by the migration runner
+    │       └── v12.patch                 # committed if the migration changes source (sweep-generated.mjs --build)
     └── scenarios/<ecosystem>/<framework>/<slug>/   # hand-authored, committed in full
         ├── scenario.json  expected.json  v11/
         └── v12.patch  result.json                # committed, written only by run-scenario.mjs
@@ -140,9 +140,14 @@ totals not-covered and blocked findings by symbol, transform errors, and the
 size of each example's change. With `--build` it also applies each plan to a
 copy, installs the migrated dependencies once, and runs `vite build` on every
 copy (`--fresh` reinstalls). It writes `reports/migration-sweep-<source>.json`
-and exits 1 on a crash, a transform error or a failed build. Generated examples
-have no tests, and Vite doesn't type-check, so the build catches imports v12 no
-longer exports, not removed props.
+and exits 1 on a crash, a transform error or a failed build. A full `--build`
+run also writes, for commit, `<id>/v12.patch` for each example whose source the
+migration changes (`package.json` left out; applies to the `v11/` that
+`inputs.lock.json` generates) and a `migration` block in
+`history/<version>.json`: patch hashes, blocked, not-covered and build failures,
+compared with the previous release's entry. Generated examples have no tests,
+and Vite doesn't type-check, so the build catches imports v12 no longer exports,
+not removed props.
 
 ## The skill
 

@@ -39,7 +39,7 @@ export function renderReport(plan, { outDir }) {
     '# Carbon v11 → v12 migration: dry run',
     '',
     `Target: \`${plan.target}\`  `,
-    `Scope: ${Array.isArray(plan.scope) ? plan.scope.join(', ') : 'all components'}  `,
+    `Scope: ${Array.isArray(plan.scope) ? plan.scope.join(', ') : 'all components'}${plan.paths ? ` in ${plan.paths.map((p) => `\`${p}\``).join(', ')}` : ''}  `,
     `v12 release line: \`${plan.dependencies.find((d) => d.tag)?.tag ?? plan.v12}\``,
     '',
     'Nothing has been changed. Reply to apply: the migration runs in a new git worktree, and this checkout stays as it is.',

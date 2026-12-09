@@ -1,0 +1,61 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index 1e01f78..3b93097 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -3,10 +3,8 @@ import { Add } from '@carbon/icons-react';
+ import {
+   Button,
+   OverflowMenu,
+-  OverflowMenuItem,
+   MenuItem,
+   MenuItemDivider,
+-  useFeatureFlag,
+   ContainedList,
+   ContainedListItem,
+ } from '@carbon/react';
+@@ -22,17 +20,10 @@ const sharedArgs = {
+ const UsageExamples = {
+   render: (args) => {
+     const prefix = 'cds';
+-    const enableV12OverflowMenu = useFeatureFlag('enable-v12-overflowmenu');
+-    const overflowMenuProps = enableV12OverflowMenu
+-      ? {
++    const overflowMenuProps = {
+           label: 'List item options',
+           menuAlignment: 'bottom-end',
+           size: 'lg',
+-        }
+-      : {
+-          flipped: true,
+-          size: 'lg',
+-          ariaLabel: 'List item options',
+         };
+ 
+     return (
+@@ -52,25 +43,11 @@ const UsageExamples = {
+               key={i}
+               action={
+                 <OverflowMenu {...overflowMenuProps}>
+-                  {enableV12OverflowMenu
+-                    ? [
++                  {[
+                         <MenuItem key="view-details" label="View details" />,
+                         <MenuItem key="edit" label="Edit" />,
+                         <MenuItemDivider key="divider" />,
+                         <MenuItem key="remove" kind="danger" label="Remove" />,
+-                      ]
+-                    : [
+-                        <OverflowMenuItem
+-                          key="view-details"
+-                          itemText="View details"
+-                        />,
+-                        <OverflowMenuItem key="edit" itemText="Edit" />,
+-                        <OverflowMenuItem
+-                          key="remove"
+-                          itemText="Remove"
+-                          isDelete
+-                          hasDivider
+-                        />,
+                       ]}
+                 </OverflowMenu>
+               }>

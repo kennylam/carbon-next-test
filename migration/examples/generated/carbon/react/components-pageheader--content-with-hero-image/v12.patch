@@ -1,0 +1,30 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index aa9a62c..ef2564d 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -5,7 +5,7 @@ import {
+   Column,
+   BreadcrumbItem,
+   OverflowMenu,
+-  OverflowMenuItem,
++  MenuItem,
+ } from '@carbon/react';
+ import { breakpoints } from '@carbon/layout';
+ import image1 from './story-files/src/components/PageHeader/_story-assets/2x1.jpg';
+@@ -28,12 +28,12 @@ const ContentWithHeroImage = {
+                 renderOverflowBreadcrumb={(hiddenItems) => (
+                   <BreadcrumbItem data-floating-menu-container>
+                     <OverflowMenu
+-                      align="bottom"
+-                      aria-label="Overflow menu in a breadcrumb">
++                      tooltipAlignment="bottom"
++                      label="Overflow menu in a breadcrumb">
+                       {hiddenItems.map((el) => (
+-                        <OverflowMenuItem
++                        <MenuItem
+                           key={el.innerText}
+-                          itemText={el.innerText}
++                          label={el.innerText}
+                         />
+                       ))}
+                     </OverflowMenu>

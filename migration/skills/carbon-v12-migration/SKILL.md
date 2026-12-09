@@ -1,11 +1,13 @@
 ---
 name: carbon-v12-migration
 description:
-  Migrates an app from Carbon v11 to v12. Use when asked to run the Carbon v11
-  to v12 migration, upgrade @carbon/react to v12, or check what a v12 upgrade
-  would break. Starts with a read-only dry run (what migrates automatically,
-  what is blocked and why, which tests break) and only changes code after the
-  user confirms, in a new git worktree.
+  Migrates an app from Carbon v11 to v12. Use for any request to migrate,
+  upgrade or update Carbon (Carbon Design System, @carbon/react, Carbon Sass) to
+  v12, including vague ones such as "run the migrate skill", "migrate my app" or
+  "upgrade Carbon", and to check what a v12 upgrade would break. Starts by
+  looking at the project and offering the ways to proceed (whole app, some
+  folders, some components), then a read-only dry run; changes code only after
+  the user confirms, in a separate copy (a git worktree).
 ---
 
 # Carbon v11 → v12 migration
@@ -21,6 +23,21 @@ network access to the npm registry, and `typescript` (taken from the app, or
 `@carbon/styles`). Web Components, `@carbon/ibm-products`, dotcom, ai-chat and
 Angular aren't covered yet. If the app uses them, say so in the summary; don't
 migrate them.
+
+## Who you're talking to
+
+Assume the person may not be a developer; "run the migrate skill" may be all
+they say. So:
+
+- Use plain language. Explain a term the first time you use it: a **dry run** is
+  a check that changes nothing; a **worktree** is a separate copy of the project
+  on a new git branch, so their current files stay as they are.
+- Ask one decision at a time, with the option you recommend first and why.
+- Summarize; don't paste JSON or long logs. Offer the details (report, diff)
+  instead.
+- When something needs a developer (a manual remedy, a failing build you can't
+  explain), say so plainly, and say what to hand them: the report path and the
+  item.
 
 ## Rules
 
@@ -38,14 +55,58 @@ migrate them.
 - Don't change the user's checkout. Don't commit or push. Leave the worktree's
   changes uncommitted for the user to review.
 
+## 0. Start
+
+A vague request is the normal case. Don't ask questions you can answer by
+looking. Look first (read-only), then offer the paths.
+
+1. **Look.**
+   - **Apps:** `package.json` files (outside `node_modules`) that depend on
+     `@carbon/*`. A monorepo may have several.
+   - **Carbon packages** in each: in scope (`@carbon/react`, Carbon Sass) or not
+     yet (Web Components, `@carbon/ibm-products`, dotcom, ai-chat, Angular).
+   - **Git:** is it a repository; current branch; uncommitted changes
+     (`git status --short`).
+   - **Tests:** is there a `test` script.
+   - **Tools:** Node 20.11+ (`node --version`) and npm.
+2. **Tell the user what you found** in a few lines (which app, which Carbon
+   packages, anything that blocks), then offer:
+   1. **Check the whole app** (recommended): the dry run, which changes nothing
+      and takes about a minute.
+   2. **Check part of the app**: some folders (`--paths`), some components
+      (`--components`), or both. Ask which.
+   3. **Explain first**: what v12 changes and how this skill works; nothing
+      runs.
+
+   With several apps, ask which one first. If the request already says what to
+   check ("just the billing folder", "only OverflowMenu"), skip the question and
+   say what you're about to check. "Just do it" or "migrate everything" still
+   starts with the whole-app dry run: nothing changes until the user confirms.
+
+3. **Raise blockers now, not halfway through:**
+   - **Not a git repository:** the dry run works, but applying needs git (the
+     separate copy is a git worktree). Say so and ask how they want to proceed.
+     Don't initialize a repository or commit for them.
+   - **Uncommitted changes:** the separate copy starts from the last commit, so
+     uncommitted work won't be in it. Suggest they commit first (they do it, not
+     you), or go ahead knowing that.
+   - **Packages not covered yet:** say which, and that they stay as they are.
+   - **Node or npm missing or too old:** say what's needed; stop.
+4. **Part of the app?** Say this when they choose it: the `@carbon/*` versions
+   change for the whole app, so checking or migrating part of it is a way to go
+   in steps on one migration branch. The app is done only when every part is
+   migrated; until then the other parts may not build or may look and behave
+   differently. For the next part, run the dry run in the worktree's app and
+   apply there with `--in-place`.
+
 ## 1. Dry run
 
-Find the app directory (the one whose `package.json` depends on
-`@carbon/react`). If the user named components ("just OverflowMenu and Button"),
-pass them with `--components`; otherwise do all.
+Run it on the app directory with the scope from step 0. `--paths` takes folders
+or files relative to the app directory; `--components` takes Carbon component
+names. Without either, the whole app.
 
 ```sh
-node <skill>/scripts/plan.mjs <app-dir> [--components OverflowMenu,Button]
+node <skill>/scripts/plan.mjs <app-dir> [--paths src/billing,src/shared] [--components OverflowMenu,Button]
 ```
 
 It prints the path of `report.md`. Next to it are `audit.json`, `plan.json` and
@@ -72,7 +133,9 @@ components, or nothing. Don't start the apply phase without an explicit yes.
 
 ## 2. Apply (after the user confirms)
 
-Re-run the dry run if the user narrowed the scope, so `plan.json` matches.
+Re-run the dry run if the user narrowed the scope, so `plan.json` matches. For a
+later part of the app (step 0.4), the dry run runs in the worktree's app and
+`apply.mjs` / `update-tests.mjs` take `--in-place`.
 
 1. **Worktree.** From the app's git root, create a branch and worktree next to
    it, e.g. `git worktree add ../<repo>-carbon-v12 -b carbon-v12-migration`. All
@@ -121,7 +184,7 @@ Re-run the dry run if the user narrowed the scope, so `plan.json` matches.
 
 | Path                              | What                                                                                      |
 | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| `scripts/plan.mjs`                | dry run: audit + plan + report + preview                                                  |
+| `scripts/plan.mjs`                | dry run: audit + plan + report + preview (`--paths`, `--components` to narrow it)         |
 | `scripts/audit.mjs`               | the audit alone (`--out audit.json`)                                                      |
 | `scripts/apply.mjs`               | the migration in a worktree: transforms, chosen remedies, dependency changes, Prettier    |
 | `data/rules.json`                 | curated v11→v12 rules, each citing a v12 guide heading                                    |

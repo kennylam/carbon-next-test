@@ -1,0 +1,52 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index ee10599..0b6046d 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -1,6 +1,5 @@
+ import { WithLayer } from './story-files/.storybook/templates/WithLayer/index';
+ import {
+-  useFeatureFlag,
+   StructuredListWrapper,
+   StructuredListHead,
+   StructuredListBody,
+@@ -44,37 +43,26 @@ const structuredListBodyRowGenerator = (numRows) => {
+       <StructuredListCell>{row.environment}</StructuredListCell>
+       <StructuredListCell>{row.region}</StructuredListCell>
+       <StructuredListCell>{row.purpose}</StructuredListCell>
+-      <StructuredListInput
+-        id={`row-${i}`}
+-        value={`row-${i}`}
+-        title={`row-${i}`}
+-        name="row-0"
+-        aria-label={`row-${i}`}
+-      />
++      <StructuredListInput id={`row-${i}`} title={`row-${i}`} name="row-0" aria-label={`row-${i}`} />
+     </StructuredListRow>
+   ));
+ };
+ 
+ const WithBackgroundLayer = {
+   render: (args) => {
+-    const v12StructuredRadioIcons = useFeatureFlag(
+-      'enable-v12-structured-list-visible-icons'
+-    );
+     return (
+       <WithLayer>
+         <StructuredListWrapper {...args}>
+           <StructuredListHead>
+             <StructuredListRow head>
+-              {v12StructuredRadioIcons && (
+-                <StructuredListCell head></StructuredListCell>
+-              )}
++              <StructuredListCell head></StructuredListCell>
+               <StructuredListCell head>Environment</StructuredListCell>
+               <StructuredListCell head>Region</StructuredListCell>
+               <StructuredListCell head>Purpose</StructuredListCell>
+             </StructuredListRow>
+           </StructuredListHead>
+           <StructuredListBody>
+-            {structuredListBodyRowGenerator(4, v12StructuredRadioIcons)}
++            {structuredListBodyRowGenerator(4, true)}
+           </StructuredListBody>
+         </StructuredListWrapper>
+       </WithLayer>

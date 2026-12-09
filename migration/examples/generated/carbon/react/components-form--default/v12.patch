@@ -1,0 +1,13 @@
+diff --git a/src/story-files/src/components/Form/stories/form-demo.jsx b/src/story-files/src/components/Form/stories/form-demo.jsx
+index 04cd2b1..3dc6113 100644
+--- a/src/story-files/src/components/Form/stories/form-demo.jsx
++++ b/src/story-files/src/components/Form/stories/form-demo.jsx
+@@ -100,7 +100,7 @@ const FormDemo = (args) => {
+   const decorator = aiLabel ? (
+     <AILabel
+       className="ai-label-container"
+-      align="bottom-left"
++      align="bottom-start"
+       revertActive={revertActive}>
+       <AILabelContent>
+         <div>

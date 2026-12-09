@@ -3,7 +3,7 @@
  * Dry run: audits a v11 app and writes the migration plan, a report and a
  * preview diff. Changes nothing in the app.
  *
- *   node plan.mjs <app-dir> [--components Button,OverflowMenu] [--out dir] [--no-preview]
+ *   node plan.mjs <app-dir> [--components Button,OverflowMenu] [--paths src/billing,src/shared] [--out dir] [--no-preview]
  *
  * Writes to --out (default: <tmp>/carbon-v12-migration/runs/<app>-<time>/):
  *   audit.json    findings and test gaps (audit.mjs)
@@ -142,6 +142,7 @@ export function buildPlan(result, data, dependencies) {
   return {
     target: result.target,
     scope: result.scope,
+    paths: result.paths,
     prefix: result.prefix,
     v12: data.codemods.tag,
     dependencies,
@@ -236,6 +237,7 @@ async function preview(plan, outDir) {
 async function residualFindings(plan, dir) {
   const after = await audit(dir, {
     components: plan.scope === 'all' ? undefined : plan.scope,
+    paths: plan.paths ?? undefined,
   });
   const left = new Set(
     after.findings
@@ -286,10 +288,10 @@ function applyResidual(plan, audited) {
  */
 export async function dryRun(
   target,
-  { components, outDir, preview: doPreview = true } = {}
+  { components, paths, outDir, preview: doPreview = true } = {}
 ) {
   const data = loadData();
-  const result = await audit(target, { components });
+  const result = await audit(target, { components, paths });
   const plan = buildPlan(result, data, planDependencies(target));
   const dir =
     outDir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'carbon-v12-dryrun-'));
@@ -317,13 +319,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     allowPositionals: true,
     options: {
       components: { type: 'string' },
+      paths: { type: 'string' },
       out: { type: 'string' },
       'no-preview': { type: 'boolean', default: false },
     },
   });
   if (!positionals[0]) {
     console.error(
-      'Usage: plan.mjs <app-dir> [--components A,B] [--out dir] [--no-preview]'
+      'Usage: plan.mjs <app-dir> [--components A,B] [--paths dir,dir] [--out dir] [--no-preview]'
     );
     process.exit(1);
   }
@@ -342,6 +345,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
     outDir,
     preview: !values['no-preview'],
     components: values.components
+      ?.split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
+    paths: values.paths
       ?.split(',')
       .map((s) => s.trim())
       .filter(Boolean),

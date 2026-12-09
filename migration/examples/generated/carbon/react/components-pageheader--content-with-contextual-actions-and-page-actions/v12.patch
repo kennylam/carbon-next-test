@@ -1,0 +1,30 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index f15a3b2..94b8880 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -4,7 +4,7 @@ import {
+   Tag,
+   BreadcrumbItem,
+   OverflowMenu,
+-  OverflowMenuItem,
++  MenuItem,
+ } from '@carbon/react';
+ import { Bee, AiGenerate, CloudFoundry_1, Activity } from '@carbon/icons-react';
+ import { pageActionButtonItems } from './story-files/src/components/PageHeader/_story-assets/pageActionButtonItems';
+@@ -48,12 +48,12 @@ const ContentWithContextualActionsAndPageActions = {
+             renderOverflowBreadcrumb={(hiddenItems) => (
+               <BreadcrumbItem data-floating-menu-container>
+                 <OverflowMenu
+-                  align="bottom"
+-                  aria-label="Overflow menu in a breadcrumb">
++                  tooltipAlignment="bottom"
++                  label="Overflow menu in a breadcrumb">
+                   {hiddenItems.map((el) => (
+-                    <OverflowMenuItem
++                    <MenuItem
+                       key={el.innerText}
+-                      itemText={el.innerText}
++                      label={el.innerText}
+                     />
+                   ))}
+                 </OverflowMenu>

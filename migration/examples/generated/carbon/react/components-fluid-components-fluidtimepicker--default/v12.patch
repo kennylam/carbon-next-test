@@ -1,0 +1,13 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index b85df73..6d7e6da 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -13,7 +13,7 @@ const Default = {
+     function ClockToggletip({ className }) {
+       return (
+         <span className={`fluid-time-picker-story__toggletip ${className}`}>
+-          <Toggletip align="top-left">
++          <Toggletip align="top-start">
+             <ToggletipButton label="Show information">
+               <Information />
+             </ToggletipButton>

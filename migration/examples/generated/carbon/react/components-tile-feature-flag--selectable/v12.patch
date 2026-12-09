@@ -1,0 +1,17 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index a370ca2..6ae2c2d 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -20,11 +20,7 @@ const Selectable = {
+   render: (args) => {
+     return (
+       <div className={previewClassname}>
+-        <SelectableTile
+-          id="selectable-tile-1"
+-          name="tiles"
+-          value="selectable"
+-          {...args}>
++        <SelectableTile id="selectable-tile-1" {...args}>
+           Selectable
+         </SelectableTile>
+       </div>

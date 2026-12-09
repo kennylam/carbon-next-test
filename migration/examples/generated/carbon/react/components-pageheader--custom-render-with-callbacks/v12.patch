@@ -1,0 +1,30 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index 1083354..cc82653 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -9,7 +9,7 @@ import {
+   TabPanels,
+   TabPanel,
+   OverflowMenu,
+-  OverflowMenuItem,
++  MenuItem,
+ } from '@carbon/react';
+ import { Bee, AiGenerate, CloudFoundry_1, Activity } from '@carbon/icons-react';
+ import { pageActionButtonItems } from './story-files/src/components/PageHeader/_story-assets/pageActionButtonItems';
+@@ -90,12 +90,12 @@ const CustomRenderWithCallbacks = {
+                 renderOverflowBreadcrumb={(hiddenItems) => (
+                   <BreadcrumbItem data-floating-menu-container>
+                     <OverflowMenu
+-                      align="bottom"
+-                      aria-label="Overflow menu in a breadcrumb">
++                      tooltipAlignment="bottom"
++                      label="Overflow menu in a breadcrumb">
+                       {hiddenItems.map((el) => (
+-                        <OverflowMenuItem
++                        <MenuItem
+                           key={el.innerText}
+-                          itemText={el.innerText}
++                          label={el.innerText}
+                         />
+                       ))}
+                     </OverflowMenu>
