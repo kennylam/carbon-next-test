@@ -186,6 +186,22 @@ agent setup. `--model`, `--user-model`, `--permission-mode` and
 with no model, for testing the harness itself (it never does tasks). To test
 another agent, add an adapter with the same exports as an existing one.
 
+| `--agent` | CLI            | Skill installed at | Set up once                                                                          | `cost` in | Modes                |
+| --------- | -------------- | ------------------ | ------------------------------------------------------------------------------------ | --------- | -------------------- |
+| `claude`  | `claude`       | `.claude/skills/`  | `CLAUDE_CONFIG_DIR=~/.claude-migration-test claude`, then `/login`                   | dollars   | attended, unattended |
+| `codex`   | `codex`        | `.agents/skills/`  | `CODEX_HOME=~/.codex-migration-test codex login`, or `CODEX_API_KEY`                 | tokens    | attended, unattended |
+| `cursor`  | `cursor-agent` | `.cursor/skills/`  | `CURSOR_CONFIG_DIR=~/.cursor-migration-test cursor-agent login`, or `CURSOR_API_KEY` | tokens    | attended, unattended |
+| `bob`     | `bob`          | `.bob/skills/`     | `BOB_API_KEY` (Inference scope, from the Bob portal)                                 | Bobcoins  | unattended only      |
+| `stub`    | none           | `.claude/skills/`  | nothing                                                                              | none      | attended, unattended |
+
+Each adapter keeps every turn's raw event stream in `<work>/events/`, kept with
+`--keep` or when a check fails, because these CLIs don't document their event
+formats as stable. `--permission-mode` means the CLI's own setting: Claude's
+permission mode, Codex's sandbox mode (default `workspace-write` with the run
+directory writable and network on), Cursor's `--sandbox`. The codex, cursor and
+bob adapters have only been checked against fake CLIs; their first live runs
+should confirm the tool-call mapping.
+
 If you start the harness from inside your own agent, that agent needs permission
 to run it, because the harness starts another agent. Allow
 `node migration/scripts/run-agent.mjs` in your agent's permission settings.

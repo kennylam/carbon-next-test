@@ -21,6 +21,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 export const name = 'claude';
+export const costUnit = 'usd';
 
 /** Installs the skill where Claude Code finds project skills. */
 export const skillDir = (repo) => `${repo}/.claude/skills/carbon-v12-migration`;

@@ -49,6 +49,7 @@ const IGNORE = [
   '.claude',
   '.cursor',
   '.agents',
+  '.bob',
 ];
 
 const { values } = parseArgs({
@@ -67,6 +68,7 @@ const { values } = parseArgs({
 });
 const adapters = fs
   .readdirSync(path.join(import.meta.dirname, 'agents'))
+  .filter((f) => f.endsWith('.mjs') && !f.startsWith('_'))
   .map((f) => f.replace(/\.mjs$/, ''));
 if (!adapters.includes(values.agent)) {
   console.error(`Pass --agent <${adapters.join('|')}>.`);
@@ -85,6 +87,12 @@ try {
   console.error(e.message);
   process.exit(1);
 }
+// What an adapter's `cost` counts: dollars unless it says otherwise.
+const costUnit = agent.costUnit ?? 'usd';
+const formatCost = (n) =>
+  costUnit === 'usd'
+    ? `$${n.toFixed(2)}`
+    : `${costUnit === 'tokens' ? Math.round(n).toLocaleString('en-US') : n.toFixed(2)} ${costUnit}`;
 const workRoot =
   values.work ?? path.join(os.tmpdir(), 'carbon-migration-agent');
 const reportDir = path.join(migrationRoot, '..', 'reports', 'agent');
@@ -116,7 +124,7 @@ function setup(rel, work) {
   git(repo, 'init', '-q', '-b', 'main');
   fs.writeFileSync(
     path.join(repo, '.git', 'info', 'exclude'),
-    `${['node_modules', 'dist', '*.tsbuildinfo', '.claude', '.cursor', '.agents'].join('\n')}\n`
+    `${['node_modules', 'dist', '*.tsbuildinfo', '.claude', '.cursor', '.agents', '.bob'].join('\n')}\n`
   );
   git(repo, 'add', '-A');
   git(
@@ -458,6 +466,7 @@ async function runScenario(rel) {
     detail,
     turns: transcript.filter((t) => t.role === 'user').length,
     cost,
+    costUnit,
     commands,
   };
   const base = path.join(
@@ -481,7 +490,7 @@ async function runScenario(rel) {
     .filter(([, v]) => v !== true)
     .map(([k]) => k);
   console.log(
-    `  ${ok ? 'ok' : `FAIL ${failed.join(', ')}`} ($${cost.toFixed(2)}) -> ${path.relative(process.cwd(), base)}.json`
+    `  ${ok ? 'ok' : `FAIL ${failed.join(', ')}`} (${formatCost(cost)}) -> ${path.relative(process.cwd(), base)}.json`
   );
   if (!values.keep && ok) fs.rmSync(work, { recursive: true, force: true });
   else console.log(`  work: ${work}`);
